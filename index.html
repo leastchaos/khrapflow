@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F17">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="KhrapFlow — Standalone offline-capable conversational male Thai coach for leisure and business trips in Thailand. Speaking, listening, 5-tone contours, 2-turn Bangkok dialogues, 3-tier speech coaching, and a live covered-only OLED sleep player.">
+  <title>KhrapFlow — Conversational Thai</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header (Mobile brand bar + Desktop integrated nav) -->
+    <header id="app-header" class="top-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+              <rect width="36" height="36" rx="9" fill="#151D2F" stroke="rgba(242,184,75,0.32)" stroke-width="1.2"/>
+              <path d="M7 22 C 11 22, 12.5 26, 15.5 26 C 18.8 26, 20.5 11.5, 24.2 11.5 C 27 11.5, 27.6 17, 29.5 14.5"
+                    stroke="#F2B84B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24.2" cy="11.5" r="2.2" fill="#FB923C"/>
+              <circle cx="29.5" cy="14.5" r="2.2" fill="#34D399"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">KhrapFlow</span>
+            <span class="brand-tag" title="Male spoken Thai coach">male · khráp</span>
+          </div>
+        </div>
+
+        <!-- Desktop Top Navigation -->
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-btn active" data-tab="practice">Practice</button>
+          <button type="button" class="nav-btn" data-tab="missions">Missions</button>
+          <button type="button" class="nav-btn" data-tab="sleep">
+            <span>Sleep</span>
+            <span id="desktop-sleep-dot" class="nav-dot hidden" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <div class="header-meta">
+          <span id="streak-badge" class="streak-pill" title="Active practice streak">Day 1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main id="app-main" class="main-container">
+      <div id="global-alert" class="alert-banner hidden" role="alert"></div>
+
+      <!-- TAB 1: PRACTICE (HOME) -->
+      <section id="tab-practice" class="tab-panel active" aria-label="Practice home">
+        <div class="hero-card">
+          <div class="hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Spoken Bangkok Thai · Speaking &amp; Ear Reflex</span>
+          </div>
+          <h1 class="hero-title" id="hero-headline">Ready for your 5-minute sprint.</h1>
+          <p class="hero-sub" id="hero-subcopy">Smart spaced repetition mixing due cards, weak spots, and your next travel &amp; business phrases.</p>
+
+          <button type="button" id="btn-start-daily" class="btn-primary btn-hero">
+            <span class="btn-hero-main">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span>Start 5-Min Daily Sprint</span>
+            </span>
+            <span class="btn-hero-meta" id="daily-sprint-meta">12 cards · Ear, Dialogue &amp; Speak</span>
+          </button>
+
+          <div class="quick-pills">
+            <button type="button" id="btn-start-weak" class="pill-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              </svg>
+              <span>Weak Spots</span>
+              <span id="pill-weak-count" class="pill-count">0</span>
+            </button>
+            <button type="button" id="btn-start-dialogue" class="pill-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+              <span>2-Turn Dialogues</span>
+              <span class="pill-tag">Bangkok</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" aria-label="Progress summary">
+          <div class="kpi-card">
+            <span class="kpi-label">Covered</span>
+            <div class="kpi-value-row">
+              <span id="kpi-covered" class="kpi-value">0</span>
+              <span id="kpi-total" class="kpi-denom">/ 150</span>
+            </div>
+            <div class="mini-bar"><div id="kpi-covered-bar" class="mini-bar-fill" style="width: 0%"></div></div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Due Now</span>
+            <div class="kpi-value-row">
+              <span id="kpi-due" class="kpi-value accent">0</span>
+            </div>
+            <span class="kpi-sub">FSRS review</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Weak</span>
+            <div class="kpi-value-row">
+              <span id="kpi-weak" class="kpi-value danger">0</span>
+            </div>
+            <span class="kpi-sub">2× sleep priority</span>
+          </div>
+
+          <button type="button" id="kpi-sleep-card" class="kpi-card kpi-card-interactive" title="Open Tonight's Sleep Recap">
+            <span class="kpi-label">Sleep Recap</span>
+            <div class="kpi-value-row">
+              <span id="kpi-sleep-status" class="kpi-value sleep-val">0</span>
+            </div>
+            <span id="kpi-sleep-sub" class="kpi-sub">covered only</span>
+          </button>
+        </div>
+
+        <!-- Next Active Mission Card -->
+        <div id="next-mission-container" class="section-block"></div>
+
+        <!-- Compact 5-Tone Visual Key -->
+        <div class="tone-legend-card">
+          <div class="tone-legend-header">
+            <span class="tone-legend-title">5-Tone Visual Key</span>
+            <span class="tone-legend-note">No Thai script required</span>
+          </div>
+          <div class="tone-legend-grid" id="tone-legend-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MISSIONS -->
+      <section id="tab-missions" class="tab-panel" aria-label="Missions">
+        <div class="panel-header panel-header-split">
+          <div>
+            <h2 class="panel-title">Trip &amp; Business Missions</h2>
+            <p class="panel-subtitle">Drill the exact scenario right before your flight, Grab ride, or client dinner.</p>
+          </div>
+          <button type="button" id="btn-open-custom-pack" class="btn-ai-chip" title="Generate a tailored male Thai trip pack with Gemini">
+            <span>✨ Custom Trip Pack</span>
+          </button>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter missions by track">
+          <button type="button" class="filter-chip active" data-track="all">All</button>
+          <button type="button" class="filter-chip" data-track="core">Core</button>
+          <button type="button" class="filter-chip" data-track="leisure">Leisure</button>
+          <button type="button" class="filter-chip" data-track="business">Business</button>
+          <button type="button" class="filter-chip" data-track="custom">Custom</button>
+        </div>
+
+        <div id="missions-list" class="missions-list"></div>
+      </section>
+
+      <!-- TAB 3: TONIGHT'S SLEEP -->
+      <section id="tab-sleep" class="tab-panel" aria-label="Tonight's Sleep Recap">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Tonight's Sleep Recap</h2>
+            <p class="panel-subtitle">Live ultra-dim OLED sleep audio built strictly from what you already drilled — runs right on your phone.</p>
+          </div>
+        </div>
+
+        <!-- Strict Guarantee Banner -->
+        <div class="guarantee-banner">
+          <div class="guarantee-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </div>
+          <div class="guarantee-copy">
+            <strong>Covered-Only Guarantee — 0 unlearned spoilers</strong>
+            <span>Uncovered phrases are never injected into your bedtime audio. Only active drilled phrases enter tonight's sleep queue.</span>
+          </div>
+        </div>
+
+        <!-- Sleep Empty State (shown when covered == 0) -->
+        <div id="sleep-empty-state" class="empty-state-card hidden">
+          <div class="empty-moon" aria-hidden="true">🌙</div>
+          <h3>0 covered — complete your first drill to unlock</h3>
+          <p>Finish a quick 5-minute sprint first. Every phrase you drill automatically enters tonight's personalized sleep recap — zero unlearned spoilers.</p>
+          <button type="button" id="btn-sleep-start-drill" class="btn-primary">Start 5-Min Daily Sprint</button>
+        </div>
+
+        <!-- Sleep Ready Content (shown when covered > 0) -->
+        <div id="sleep-ready-content" class="hidden">
+          <!-- Primary Live Bedtime Player Card (Zero PC Needed!) -->
+          <div class="sleep-controls-card sleep-live-card">
+            <div class="sleep-summary-row">
+              <div>
+                <span class="sleep-metric-big" id="sleep-phrase-count">0</span>
+                <span class="sleep-metric-label">covered phrases queued</span>
+              </div>
+              <div class="sleep-duration-pill" id="sleep-est-duration">~0 min</div>
+            </div>
+
+            <div class="sleep-timer-row">
+              <span class="sleep-timer-label">Bedtime timer</span>
+              <div class="timer-chips" id="sleep-timer-chips" role="radiogroup" aria-label="Sleep timer">
+                <button type="button" class="timer-chip active" data-sleep-timer="full">Full + 3m Rain</button>
+                <button type="button" class="timer-chip" data-sleep-timer="15">15 min</button>
+                <button type="button" class="timer-chip" data-sleep-timer="30">30 min</button>
+                <button type="button" class="timer-chip" data-sleep-timer="loop">Loop</button>
+              </div>
+            </div>
+
+            <button type="button" id="btn-start-live-sleep" class="btn-primary btn-full btn-sleep-live">
+              <span>🌙 Start Live Bedtime Sleep Session</span>
+            </button>
+            <p class="sleep-live-note">Instant OLED dark mode · 3-pass covered-only recall · warm rain auto-ducks under voice · lock-screen controls.</p>
+          </div>
+
+          <!-- Optional Local Python Server Render Controls (ONLY visible when connected to local server) -->
+          <div id="local-nightly-render-box" class="sleep-controls-card hidden">
+            <h3 class="card-section-title">Local PC Export (MP4 / Google Drive)</h3>
+            <div class="sleep-options">
+              <label class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-label">Audio-Only (.m4a)</span>
+                  <span class="toggle-desc" id="sleep-format-desc">Off = Full OLED Dark Video (.mp4) + Audio (.m4a)</span>
+                </div>
+                <input type="checkbox" id="opt-audio-only" class="switch-input">
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-label">Upload to Google Drive</span>
+                  <span class="toggle-desc">Syncs to KhrapFlow_Nightly_Sleep_Recaps for phone playback</span>
+                </div>
+                <input type="checkbox" id="opt-upload-gdrive" class="switch-input">
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <button type="button" id="btn-generate-nightly" class="btn-secondary btn-full">
+              <span>Generate Local MP4 / Drive Recap</span>
+            </button>
+
+            <div id="nightly-progress-box" class="nightly-progress hidden" aria-live="polite">
+              <div class="progress-top">
+                <span id="nightly-stage-text" class="progress-stage">Preparing covered phrases...</span>
+                <span id="nightly-pct-text" class="progress-pct">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="nightly-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="nightly-error-box" class="nightly-error hidden" role="alert"></div>
+          </div>
+
+          <!-- Queued Covered Buckets -->
+          <div id="sleep-buckets-container" class="sleep-buckets"></div>
+        </div>
+
+        <!-- Latest Rendered Nightly Player (shown only when local backend has rendered output) -->
+        <div id="nightly-player-card" class="player-card hidden">
+          <div class="player-header">
+            <div>
+              <span class="player-eyebrow">LATEST RENDERED RECAP</span>
+              <h3 class="player-title" id="player-meta-title">Ready to play</h3>
+            </div>
+            <div class="player-mode-switch" id="player-mode-switch"></div>
+          </div>
+          <div id="player-media-slot" class="player-media-slot"></div>
+          <div id="player-downloads" class="player-downloads"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & METHOD -->
+      <section id="tab-settings" class="tab-panel" aria-label="Settings and method">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Settings &amp; Method</h2>
+            <p class="panel-subtitle">Conversation-first defaults tuned for rapid spoken acquisition.</p>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title-row">
+            <h3 class="card-section-title">Drill Preferences</h3>
+            <span id="runtime-mode-badge" class="mode-badge">Standalone Offline PWA</span>
+          </div>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Auto-play native audio</span>
+              <span class="toggle-desc">Automatically speak prompts and references when cards load</span>
+            </div>
+            <input type="checkbox" id="pref-autoplay" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Show Thai script</span>
+              <span class="toggle-desc">Off by default — stay focused on ears, phonetics &amp; 5-tone contours</span>
+            </div>
+            <input type="checkbox" id="pref-show-thai" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Shadowing pause timer</span>
+              <span class="toggle-desc">3-second Pimsleur recall countdown before revealing answers</span>
+            </div>
+            <input type="checkbox" id="pref-pause-timer" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Start new phrases slow</span>
+              <span class="toggle-desc">Play Slow (🐢) first on brand-new Ear Reflex cards</span>
+            </div>
+            <input type="checkbox" id="pref-slow-new" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <!-- Optional Personal Gemini API Key (Local-Only) -->
+        <div class="settings-card ai-key-card">
+          <div class="settings-title-row">
+            <h3 class="card-section-title">✨ AI Tone Coach &amp; Custom Packs (Optional)</h3>
+            <span id="gemini-key-status" class="key-status-pill">Not set</span>
+          </div>
+          <p class="ai-key-privacy">
+            Stored <strong>only on your device</strong> in browser <code>localStorage</code> — never uploaded to GitHub or any server. Used only when you tap <em>AI Tone Coach</em> or <em>Custom Trip Pack</em>.
+          </p>
+          <div class="key-input-row">
+            <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste personal Gemini API key..." autocomplete="off" spellcheck="false" aria-label="Personal Gemini API key">
+            <button type="button" id="btn-toggle-key-vis" class="btn-ghost-sm" aria-label="Toggle key visibility">Show</button>
+          </div>
+          <div class="key-actions-row">
+            <button type="button" id="btn-save-gemini-key" class="btn-secondary">Save Key Locally</button>
+            <button type="button" id="btn-clear-gemini-key" class="btn-ghost-sm">Clear Key</button>
+          </div>
+        </div>
+
+        <div class="settings-card method-card">
+          <h3 class="card-section-title">The Science Behind KhrapFlow</h3>
+          <ul class="method-list">
+            <li>
+              <span class="method-badge">01</span>
+              <div>
+                <strong>Pimsleur Active Recall &amp; 3-Tier Speech Coaching</strong>
+                <p>Forcing a 3-second spoken retrieval + instant Native-vs-Me A/B playback, free <code>th-TH</code> recognition, and optional Gemini AI tone analysis wires real Bangkok reflexes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="method-badge">02</span>
+              <div>
+                <strong>FSRS Spaced Repetition</strong>
+                <p>Schedules each phrase right at the forgetting boundary and double-weights weak spots until they become automatic.</p>
+              </div>
+            </li>
+            <li>
+              <span class="method-badge">03</span>
+              <div>
+                <strong>5-Tone Visual Scaffolding</strong>
+                <p>Color-coded syllable pitch contours (<code>─ ╲ ⌃ ╱ ⌄</code>) train tonal distinction immediately without grinding Thai alphabet drills.</p>
+              </div>
+            </li>
+            <li>
+              <span class="method-badge">04</span>
+              <div>
+                <strong>Covered-Only Live OLED Sleep Player</strong>
+                <p>Targeted memory reactivation replays strictly your drilled &amp; weak phrases at bedtime over warm low-passed rain that ducks smoothly under speech.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="card-section-title">Data &amp; Cross-Device Backup</h3>
+          <div class="data-actions data-actions-3">
+            <button type="button" id="btn-export-progress" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              <span>Export JSON</span>
+            </button>
+            <button type="button" id="btn-import-progress" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <span>Import JSON</span>
+            </button>
+            <input type="file" id="import-progress-input" class="hidden" accept=".json,application/json">
+            <button type="button" id="btn-reset-progress" class="btn-danger-outline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
+              </svg>
+              <span>Reset Progress</span>
+            </button>
+          </div>
+          <p class="shortcuts-note">Desktop shortcuts in drills: <kbd>1</kbd>–<kbd>4</kbd> choose / rate · <kbd>Space</kbd> reveal or replay · <kbd>R</kbd> replay · <kbd>S</kbd> slow · <kbd>T</kbd> Thai script</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bnav-btn active" data-tab="practice">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+        <span>Practice</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="missions">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="6" rx="2"/>
+          <rect x="3" y="14" width="18" height="6" rx="2"/>
+        </svg>
+        <span>Missions</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="sleep">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <span id="mobile-sleep-dot" class="nav-dot hidden" aria-hidden="true"></span>
+        </span>
+        <span>Sleep</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Full-Focus Drill Session Overlay -->
+    <div id="session-overlay" class="session-overlay hidden" role="dialog" aria-modal="true" aria-label="Practice session">
+      <div class="session-inner">
+        <div class="session-topbar">
+          <button type="button" id="btn-close-session" class="icon-btn" aria-label="Exit session" title="Exit session (Esc)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <div class="session-progress-wrap">
+            <div class="session-progress-track">
+              <div id="session-progress-fill" class="session-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <span id="session-counter" class="session-counter">1 / 12</span>
+        </div>
+
+        <div id="session-stage" class="session-stage"></div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Ultra-Dim OLED Live Sleep Player Overlay -->
+    <div id="sleep-overlay" class="sleep-overlay hidden" role="dialog" aria-modal="true" aria-label="Live bedtime sleep player">
+      <div class="sleep-overlay-inner" id="sleep-oled-content">
+        <div class="sleep-topbar">
+          <div class="sleep-pass-badge" id="oled-pass-label">Pass 1 · Covered-Only</div>
+          <div class="sleep-top-right">
+            <span id="oled-timer-display" class="oled-timer">Full + 3m Rain</span>
+            <button type="button" id="btn-exit-sleep" class="oled-icon-btn" aria-label="Exit sleep session" title="Exit sleep session">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="oled-stage">
+          <div class="oled-cue-pill" id="oled-cue-stage">Warm rain starting...</div>
+          <div id="oled-dialogue-box" class="oled-dialogue-box hidden"></div>
+          <p class="oled-romanization" id="oled-romanization">...</p>
+          <div id="oled-tones" class="oled-tones"></div>
+          <p class="oled-english" id="oled-english"></p>
+          <p class="oled-gloss" id="oled-gloss"></p>
+          <p class="oled-thai" id="oled-thai" lang="th"></p>
+        </div>
+
+        <div class="oled-controls-panel">
+          <div class="oled-progress-row">
+            <span id="oled-item-counter">1 / 1</span>
+            <div class="oled-progress-track">
+              <div id="oled-progress-fill" class="oled-progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="oled-covered-badge">100% Covered</span>
+          </div>
+
+          <div class="oled-transport">
+            <button type="button" id="btn-oled-prev" class="oled-transport-btn" aria-label="Previous phrase">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" id="btn-oled-playpause" class="oled-play-btn" aria-label="Pause or resume">
+              <svg id="icon-oled-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <svg id="icon-oled-play" class="hidden" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" id="btn-oled-next" class="oled-transport-btn" aria-label="Next phrase">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+          </div>
+
+          <div class="oled-sliders">
+            <label class="oled-slider-row">
+              <span>🌧 Rain</span>
+              <input type="range" id="slider-rain-vol" min="0" max="100" value="48" aria-label="Rain volume">
+              <span id="val-rain-vol" class="oled-slider-val">48%</span>
+            </label>
+            <label class="oled-slider-row">
+              <span>🌙 Dim</span>
+              <input type="range" id="slider-oled-dim" min="20" max="100" value="72" aria-label="Screen brightness">
+              <span id="val-oled-dim" class="oled-slider-val">72%</span>
+            </label>
+          </div>
+
+          <div class="oled-timer-bar" id="oled-timer-pills">
+            <button type="button" class="oled-timer-pill active" data-oled-timer="full">Full + 3m</button>
+            <button type="button" class="oled-timer-pill" data-oled-timer="15">15m</button>
+            <button type="button" class="oled-timer-pill" data-oled-timer="30">30m</button>
+            <button type="button" class="oled-timer-pill" data-oled-timer="loop">Loop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Trip Pack (Gemini) Modal -->
+    <div id="custom-pack-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-pack-title">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header-row">
+          <h3 id="custom-pack-title" class="modal-title">✨ Custom Trip Pack (Gemini)</h3>
+          <button type="button" id="btn-close-custom-pack" class="icon-btn icon-btn-sm" aria-label="Close">×</button>
+        </div>
+        <p class="modal-desc">Describe any Thailand trip or business scenario and generate 8 male spoken Bangkok Thai phrases (<code>phǒm / khráp</code>) with 5-tone contours saved right on your phone.</p>
+
+        <div id="custom-pack-nokey" class="inline-notice hidden">
+          <span>No Gemini API key configured yet. Add your personal key locally in Settings first.</span>
+          <button type="button" id="btn-goto-key-settings" class="btn-ghost-sm">Open Settings</button>
+        </div>
+
+        <label class="field-label" for="custom-pack-topic">Scenario / Situation</label>
+        <textarea id="custom-pack-topic" class="text-area" rows="3" placeholder="e.g., Hosting Thai tech partners at a Thonglor rooftop bar, or negotiating a monthly condo lease near BTS Asok..."></textarea>
+
+        <div class="field-row">
+          <label class="field-label" for="custom-pack-track">Track</label>
+          <select id="custom-pack-track" class="select-input">
+            <option value="leisure">Leisure</option>
+            <option value="business">Business</option>
+            <option value="core">Core</option>
+          </select>
+        </div>
+
+        <div id="custom-pack-status" class="custom-pack-status hidden" aria-live="polite"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-custom-pack" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-generate-custom-pack" class="btn-primary">Generate 8 Phrases</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h3 id="modal-title" class="modal-title">Reset all progress?</h3>
+        <p id="modal-desc" class="modal-desc">This clears your covered cards, FSRS review intervals, and streak. Tonight's sleep recap will lock until you drill again.</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-modal-cancel" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-modal-confirm" class="btn-danger">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7155 @@
+{
+  "version": 1,
+  "app_name": "KhrapFlow",
+  "target_profile": "male_conversational_thai_leisure_business",
+  "modules": [
+    {
+      "id": "m01",
+      "order": 1,
+      "track": "core",
+      "title": "Male Reflexes & Polite Softeners",
+      "subtitle": "Master ผม, ครับ, หน่อยครับ & นะครับ so every sentence sounds natural",
+      "icon": "🙏"
+    },
+    {
+      "id": "m02",
+      "order": 2,
+      "track": "leisure",
+      "title": "Airport, Immigration & Hotel Check-In",
+      "subtitle": "Breeze through Suvarnabhumi, SIM cards, luggage & front desks",
+      "icon": "✈️"
+    },
+    {
+      "id": "m03",
+      "order": 3,
+      "track": "leisure",
+      "title": "Grab, Taxi & Bangkok Navigation",
+      "subtitle": "Meters, expressways, turns, drop-offs & BTS Skytrain cues",
+      "icon": "🚕"
+    },
+    {
+      "id": "m04",
+      "order": 4,
+      "track": "leisure",
+      "title": "Street Food, Cafés & Restaurants",
+      "subtitle": "Order like a Bangkok regular — spice, sweetness, ice & the bill",
+      "icon": "🍜"
+    },
+    {
+      "id": "m05",
+      "order": 5,
+      "track": "leisure",
+      "title": "Markets, Shopping & Polite Bargaining",
+      "subtitle": "Ask prices, pay via QR scan, bargain warmly & handle change",
+      "icon": "🛍️"
+    },
+    {
+      "id": "m06",
+      "order": 6,
+      "track": "business",
+      "title": "Business Intros, Meetings & LINE",
+      "subtitle": "Cards, meetings, scheduling follow-ups & swapping LINE contacts",
+      "icon": "💼"
+    },
+    {
+      "id": "m07",
+      "order": 7,
+      "track": "business",
+      "title": "Client Dining, Hosting & Small Talk",
+      "subtitle": "Host Thai partners gracefully, toast, split bills & get tax receipts",
+      "icon": "🍽️"
+    },
+    {
+      "id": "m08",
+      "order": 8,
+      "track": "leisure",
+      "title": "Socializing & Making Local Friends",
+      "subtitle": "Easy Bangkok small talk, food plans & warm social replies",
+      "icon": "💬"
+    },
+    {
+      "id": "m09",
+      "order": 9,
+      "track": "core",
+      "title": "Fixing Problems, Receipts & Pharmacy",
+      "subtitle": "Calmly resolve bill mix-ups, room issues, allergies & pharmacy runs",
+      "icon": "🩺"
+    },
+    {
+      "id": "m10",
+      "order": 10,
+      "track": "core",
+      "title": "Evening Wind-Down & Tomorrow's Plans",
+      "subtitle": "Relaxed late-evening Thai, safe-home wishes & peaceful goodnights",
+      "icon": "🌙"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "m01_p01",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Hello.",
+      "thai": "สวัสดีครับ",
+      "romanization": "sà-wàt-dii khráp",
+      "syllables": [
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "wàt",
+          "tone": "low"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "well-being · [polite-m]",
+      "usage_tip": "Works morning, noon, or night; in casual Bangkok speech ครับ softens smoothly toward kháp.",
+      "distractors_en": [
+        "Goodbye for now.",
+        "Thank you very much.",
+        "Excuse me, please."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Receptionist",
+        "thai": "สวัสดีค่ะ ยินดีต้อนรับค่ะ",
+        "romanization": "sà-wàt-dii khâ yin-dii tâwn-ráp khâ",
+        "english": "Hello, welcome!"
+      }
+    },
+    {
+      "id": "m01_p02",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Thank you very much.",
+      "thai": "ขอบคุณมากครับ",
+      "romanization": "khàwp-khun mâak khráp",
+      "syllables": [
+        {
+          "text": "khàwp",
+          "tone": "low"
+        },
+        {
+          "text": "khun",
+          "tone": "mid"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "thank · very-much · [polite-m]",
+      "usage_tip": "Warm, high-frequency gratitude — drop มาก for a quick casual thanks.",
+      "distractors_en": [
+        "You're very welcome.",
+        "I'm very sorry.",
+        "That's too expensive."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Café Barista",
+        "thai": "กาแฟได้แล้วค่ะ",
+        "romanization": "kaa-fae dâi láew khâ",
+        "english": "Your coffee is ready."
+      }
+    },
+    {
+      "id": "m01_p03",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "It's okay, no problem.",
+      "thai": "ไม่เป็นไรครับ",
+      "romanization": "mâi pen rai khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "pen",
+          "tone": "mid"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · be · anything · [polite-m]",
+      "usage_tip": "Thailand's signature phrase: covers no worries, you're welcome, and never mind.",
+      "distractors_en": [
+        "I don't understand.",
+        "I can't make it.",
+        "That's not right."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Server",
+        "thai": "ขอโทษครับ รอนานหน่อยนะครับ",
+        "romanization": "khǎw-thôot khráp raw naan nòi ná khráp",
+        "english": "Sorry for the slight wait."
+      }
+    },
+    {
+      "id": "m01_p04",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Excuse me, or I'm sorry.",
+      "thai": "ขอโทษครับ",
+      "romanization": "khǎw-thôot khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "thôot",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · pardon · [polite-m]",
+      "usage_tip": "Use gently to get a server's attention, squeeze past someone, or apologize.",
+      "distractors_en": [
+        "Thank you kindly.",
+        "See you tomorrow.",
+        "Please sit down."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p05",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Yes, sure.",
+      "thai": "ได้ครับ",
+      "romanization": "dâi khráp",
+      "syllables": [
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "can / okay · [polite-m]",
+      "usage_tip": "Short, confident male agreement meaning can do or sounds good.",
+      "distractors_en": [
+        "No, I can't.",
+        "Just a moment.",
+        "I'm not sure."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Flight Attendant",
+        "thai": "รบกวนปรับเบาะตั้งตรงด้วยนะคะ",
+        "romanization": "róp-kuan pràp bàw tâng-trong dûai ná khá",
+        "english": "Could you please put your seat upright?"
+      }
+    },
+    {
+      "id": "m01_p06",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "No, I can't.",
+      "thai": "ไม่ได้ครับ",
+      "romanization": "mâi dâi khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · can · [polite-m]",
+      "usage_tip": "Clear, polite decline when something isn't possible.",
+      "distractors_en": [
+        "Yes, no problem.",
+        "That's right.",
+        "I understand now."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p07",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Yes, that's right.",
+      "thai": "ใช่ครับ",
+      "romanization": "châi khráp",
+      "syllables": [
+        {
+          "text": "châi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "correct / yes · [polite-m]",
+      "usage_tip": "Confirms facts, names, bookings, or orders.",
+      "distractors_en": [
+        "No, that's not it.",
+        "Maybe later.",
+        "I already paid."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Receptionist",
+        "thai": "จองไว้สองคืนใช่ไหมคะ",
+        "romanization": "jawng wái sǎwng khuen châi mái khá",
+        "english": "You booked two nights, right?"
+      }
+    },
+    {
+      "id": "m01_p08",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 1,
+      "english": "No, that's not right.",
+      "thai": "ไม่ใช่ครับ",
+      "romanization": "mâi châi khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "châi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · correct · [polite-m]",
+      "usage_tip": "Calmly corrects a mix-up without sounding harsh.",
+      "distractors_en": [
+        "Yes, exactly.",
+        "It's totally fine.",
+        "I don't mind."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p09",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I understand now.",
+      "thai": "เข้าใจแล้วครับ",
+      "romanization": "khâo-jai láew khráp",
+      "syllables": [
+        {
+          "text": "khâo",
+          "tone": "falling"
+        },
+        {
+          "text": "jai",
+          "tone": "mid"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "enter · heart · already · [polite-m]",
+      "usage_tip": "Literally entered the heart already — great after receiving directions.",
+      "distractors_en": [
+        "I don't understand.",
+        "Say that again.",
+        "I forgot already."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Concierge",
+        "thai": "เดินตรงไปแล้วเลี้ยวซ้ายนะครับ",
+        "romanization": "doen trong pai láew líao sáai ná khráp",
+        "english": "Walk straight and then turn left."
+      }
+    },
+    {
+      "id": "m01_p10",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I don't understand.",
+      "thai": "ผมไม่เข้าใจครับ",
+      "romanization": "phǒm mâi khâo-jai khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "khâo",
+          "tone": "falling"
+        },
+        {
+          "text": "jai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · not · understand · [polite-m]",
+      "usage_tip": "Pairs the male pronoun ผม (rising tone) with ครับ for polite clarity.",
+      "distractors_en": [
+        "I understand completely.",
+        "I don't know yet.",
+        "I'm not hungry."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p11",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Could you speak a little slower?",
+      "thai": "พูดช้าๆ หน่อยได้ไหมครับ",
+      "romanization": "phûut cháa-cháa nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "phûut",
+          "tone": "falling"
+        },
+        {
+          "text": "cháa",
+          "tone": "high"
+        },
+        {
+          "text": "cháa",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "speak · slow-slow · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "หน่อย softens requests immediately; spoken ไหม uses a high tone (mái).",
+      "distractors_en": [
+        "Could you speak louder?",
+        "Do you speak English?",
+        "Can you write it down?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Vendor",
+        "thai": "อันนี้ลดให้พิเศษเลยค่ะ สองชิ้นสามร้อยค่ะ",
+        "romanization": "an níi lót hâi phí-sèet loei khâ sǎwng chín sǎam-rói khâ",
+        "english": "Special discount on this — two pieces for 300 baht!"
+      }
+    },
+    {
+      "id": "m01_p12",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Could you say that again?",
+      "thai": "พูดอีกครั้งได้ไหมครับ",
+      "romanization": "phûut ìik khráng dâi mái khráp",
+      "syllables": [
+        {
+          "text": "phûut",
+          "tone": "falling"
+        },
+        {
+          "text": "ìik",
+          "tone": "low"
+        },
+        {
+          "text": "khráng",
+          "tone": "high"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "speak · again · time · can · [question] · [polite-m]",
+      "usage_tip": "Lifesaver in noisy markets, taxis, and busy meetings.",
+      "distractors_en": [
+        "Could you wait a second?",
+        "Could you spell that?",
+        "Could you call me later?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p13",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Excuse me, coming through.",
+      "thai": "ขอทางหน่อยครับ",
+      "romanization": "khǎw thaang nòi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "thaang",
+          "tone": "mid"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · way · a-bit · [polite-m]",
+      "usage_tip": "Essential on crowded BTS Skytrains, elevators, and night markets.",
+      "distractors_en": [
+        "Wait for me, please.",
+        "Which way is the exit?",
+        "Stop right here."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m01_p14",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 3,
+      "english": "Just a moment, please.",
+      "thai": "รอสักครู่นะครับ",
+      "romanization": "raw sàk-khrûu ná khráp",
+      "syllables": [
+        {
+          "text": "raw",
+          "tone": "mid"
+        },
+        {
+          "text": "sàk",
+          "tone": "low"
+        },
+        {
+          "text": "khrûu",
+          "tone": "falling"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "wait · brief-moment · [softener] · [polite-m]",
+      "usage_tip": "นะครับ gives male speech a warm, composed, unhurried tone.",
+      "distractors_en": [
+        "Let's go right now.",
+        "I've been waiting long.",
+        "No need to wait."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Grab Driver",
+        "thai": "ผมถึงหน้าตึกแล้วครับ",
+        "romanization": "phǒm thǔeng nâa tùek láew khráp",
+        "english": "I've arrived in front of the building."
+      }
+    },
+    {
+      "id": "m01_p15",
+      "module_id": "m01",
+      "track": "core",
+      "difficulty": 3,
+      "english": "Could you help me out a bit?",
+      "thai": "ช่วยผมหน่อยได้ไหมครับ",
+      "romanization": "chûai phǒm nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "chûai",
+          "tone": "falling"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "help · me[m] · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "Polite, natural way for a man to ask anyone for quick assistance.",
+      "distractors_en": [
+        "Can I help you?",
+        "Thank you for helping.",
+        "I can handle it myself."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p01",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'm here for travel and business.",
+      "thai": "ผมมาเที่ยวและทำงานครับ",
+      "romanization": "phǒm maa thîao láe tham-ngaan khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "thîao",
+          "tone": "falling"
+        },
+        {
+          "text": "láe",
+          "tone": "high"
+        },
+        {
+          "text": "tham",
+          "tone": "mid"
+        },
+        {
+          "text": "ngaan",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · come · travel · and · work · [polite-m]",
+      "usage_tip": "Clean, honest answer for immigration officers or hotel hosts.",
+      "distractors_en": [
+        "I live in Bangkok.",
+        "I'm leaving tonight.",
+        "I'm visiting family."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Immigration Officer",
+        "thai": "มาทำอะไรที่ประเทศไทยคะ",
+        "romanization": "maa tham à-rai thîi prà-thêet thai khá",
+        "english": "What is the purpose of your visit to Thailand?"
+      }
+    },
+    {
+      "id": "m02_p02",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'm staying at a hotel in Sukhumvit.",
+      "thai": "ผมพักที่โรงแรมแถวสุขุมวิทครับ",
+      "romanization": "phǒm phák thîi roong-raem thǎeo sù-khǔm-wít khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "phák",
+          "tone": "high"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "roong",
+          "tone": "mid"
+        },
+        {
+          "text": "raem",
+          "tone": "mid"
+        },
+        {
+          "text": "thǎeo",
+          "tone": "rising"
+        },
+        {
+          "text": "sù",
+          "tone": "low"
+        },
+        {
+          "text": "khǔm",
+          "tone": "rising"
+        },
+        {
+          "text": "wít",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · stay · at · hotel · area · Sukhumvit · [polite-m]",
+      "usage_tip": "Swap สุขุมวิท for Silom (สีลม) or Sathorn (สาทร) as needed.",
+      "distractors_en": [
+        "I'm heading to the airport.",
+        "My hotel is near the beach.",
+        "I haven't booked a room."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Immigration Officer",
+        "thai": "พักที่ไหนครับ",
+        "romanization": "phák thîi nǎi khráp",
+        "english": "Where will you be staying?"
+      }
+    },
+    {
+      "id": "m02_p03",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Where is baggage claim?",
+      "thai": "รับกระเป๋าตรงไหนครับ",
+      "romanization": "ráp krà-pǎo trong nǎi khráp",
+      "syllables": [
+        {
+          "text": "ráp",
+          "tone": "high"
+        },
+        {
+          "text": "krà",
+          "tone": "low"
+        },
+        {
+          "text": "pǎo",
+          "tone": "rising"
+        },
+        {
+          "text": "trong",
+          "tone": "mid"
+        },
+        {
+          "text": "nǎi",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "receive · luggage · right · where · [polite-m]",
+      "usage_tip": "Short spoken Bangkok phrasing — much faster than textbook translations.",
+      "distractors_en": [
+        "Where is passport control?",
+        "Where is the departure gate?",
+        "Where is the taxi stand?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p04",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Where can I buy a SIM card?",
+      "thai": "ซื้อซิมการ์ดได้ที่ไหนครับ",
+      "romanization": "súe sim-kàat dâi thîi nǎi khráp",
+      "syllables": [
+        {
+          "text": "súe",
+          "tone": "high"
+        },
+        {
+          "text": "sim",
+          "tone": "mid"
+        },
+        {
+          "text": "kàat",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "nǎi",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "buy · SIM-card · can · at · where · [polite-m]",
+      "usage_tip": "Useful right after clearing customs at Suvarnabhumi or Don Mueang.",
+      "distractors_en": [
+        "Where can I charge my phone?",
+        "Do you sell power banks?",
+        "Does my phone have signal?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p05",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'd like to exchange some money.",
+      "thai": "ผมอยากแลกเงินครับ",
+      "romanization": "phǒm yàak lâek ngoen khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "yàak",
+          "tone": "low"
+        },
+        {
+          "text": "lâek",
+          "tone": "falling"
+        },
+        {
+          "text": "ngoen",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · want · exchange · money · [polite-m]",
+      "usage_tip": "Use at SuperRich or airport exchange booths.",
+      "distractors_en": [
+        "I'd like to withdraw cash.",
+        "Where is the nearest ATM?",
+        "Do you accept dollars?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Currency Counter Staff",
+        "thai": "สวัสดีค่ะ รับบริการอะไรดีคะ",
+        "romanization": "sà-wàt-dii khâ ráp baw-rí-kaan à-rai dii khá",
+        "english": "Hello, how may I help you?"
+      }
+    },
+    {
+      "id": "m02_p06",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'd like to check in, please.",
+      "thai": "ขอเช็กอินหน่อยครับ",
+      "romanization": "khǎw chék-in nòi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "in",
+          "tone": "mid"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · check-in · a-bit · [polite-m]",
+      "usage_tip": "Direct, warm, and completely natural at any Thai hotel.",
+      "distractors_en": [
+        "I'd like to check out.",
+        "I'd like to extend my stay.",
+        "I'd like to cancel my room."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Receptionist",
+        "thai": "สวัสดีค่ะ มีอะไรให้ช่วยไหมคะ",
+        "romanization": "sà-wàt-dii khâ mii à-rai hâi chûai mái khá",
+        "english": "Hello, how can I assist you?"
+      }
+    },
+    {
+      "id": "m02_p07",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I already have a reservation.",
+      "thai": "ผมจองห้องไว้แล้วครับ",
+      "romanization": "phǒm jawng hâwng wái láew khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "jawng",
+          "tone": "mid"
+        },
+        {
+          "text": "hâwng",
+          "tone": "falling"
+        },
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · reserve · room · kept · already · [polite-m]",
+      "usage_tip": "ไว้แล้ว emphasizes that the booking was already made ahead of time.",
+      "distractors_en": [
+        "Do you have rooms available?",
+        "I'd like to upgrade my room.",
+        "My booking is under a company."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Receptionist",
+        "thai": "ไม่ทราบว่าได้จองไว้หรือยังคะ",
+        "romanization": "mâi sâap wâa dâi jawng wái rǔe-yang khá",
+        "english": "May I ask if you already have a reservation?"
+      }
+    },
+    {
+      "id": "m02_p08",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Is early check-in possible?",
+      "thai": "เช็กอินก่อนเวลาได้ไหมครับ",
+      "romanization": "chék-in kàwn wee-laa dâi mái khráp",
+      "syllables": [
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "in",
+          "tone": "mid"
+        },
+        {
+          "text": "kàwn",
+          "tone": "low"
+        },
+        {
+          "text": "wee",
+          "tone": "mid"
+        },
+        {
+          "text": "laa",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "check-in · before · time · can · [question] · [polite-m]",
+      "usage_tip": "Great after red-eye flights arriving in Bangkok early morning.",
+      "distractors_en": [
+        "Is late check-out possible?",
+        "What time is check-in?",
+        "Is my room ready yet?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p09",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "What is the Wi-Fi password?",
+      "thai": "รหัสไวไฟอะไรครับ",
+      "romanization": "rá-hàt wai-fai à-rai khráp",
+      "syllables": [
+        {
+          "text": "rá",
+          "tone": "high"
+        },
+        {
+          "text": "hàt",
+          "tone": "low"
+        },
+        {
+          "text": "wai",
+          "tone": "mid"
+        },
+        {
+          "text": "fai",
+          "tone": "mid"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "password · Wi-Fi · what · [polite-m]",
+      "usage_tip": "Works equally well at hotels, cafés, and co-working lounges.",
+      "distractors_en": [
+        "Is the Wi-Fi fast here?",
+        "The Wi-Fi disconnected.",
+        "Is Wi-Fi free in the room?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p10",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "What time is breakfast served?",
+      "thai": "อาหารเช้าเริ่มกี่โมงครับ",
+      "romanization": "aa-hǎan cháo rôem kìi moong khráp",
+      "syllables": [
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "hǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "cháo",
+          "tone": "high"
+        },
+        {
+          "text": "rôem",
+          "tone": "falling"
+        },
+        {
+          "text": "kìi",
+          "tone": "low"
+        },
+        {
+          "text": "moong",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "food · morning · start · how-many · o'clock · [polite-m]",
+      "usage_tip": "กี่โมง (kìi moong) is the essential everyday chunk for asking what time.",
+      "distractors_en": [
+        "Is breakfast included?",
+        "Where is the breakfast buffet?",
+        "What time does the pool close?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p11",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Can I leave my luggage here?",
+      "thai": "ฝากกระเป๋าไว้ที่นี่ได้ไหมครับ",
+      "romanization": "fàak krà-pǎo wái thîi-nîi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "fàak",
+          "tone": "low"
+        },
+        {
+          "text": "krà",
+          "tone": "low"
+        },
+        {
+          "text": "pǎo",
+          "tone": "rising"
+        },
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "nîi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "entrust · luggage · kept · here · can · [question] · [polite-m]",
+      "usage_tip": "ฝาก (fàak) means to leave in someone's safekeeping — super useful verb.",
+      "distractors_en": [
+        "Could you bring my bags up?",
+        "Where are my suitcases?",
+        "My bag is very heavy."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Bellhop",
+        "thai": "ให้ผมช่วยดูแลกระเป๋าไหมครับ",
+        "romanization": "hâi phǒm chûai duu-lae krà-pǎo mái khráp",
+        "english": "Can I help take care of your bags?"
+      }
+    },
+    {
+      "id": "m02_p12",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Could I get an extra key card?",
+      "thai": "ขอคีย์การ์ดเพิ่มอีกใบได้ไหมครับ",
+      "romanization": "khǎw khii-kàat phôem ìik bai dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "khii",
+          "tone": "mid"
+        },
+        {
+          "text": "kàat",
+          "tone": "low"
+        },
+        {
+          "text": "phôem",
+          "tone": "falling"
+        },
+        {
+          "text": "ìik",
+          "tone": "low"
+        },
+        {
+          "text": "bai",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · key-card · add · more · [card-clf] · can · [question] · [polite-m]",
+      "usage_tip": "ใบ (bai) is the classifier for cards, tickets, and receipts.",
+      "distractors_en": [
+        "My key card doesn't work.",
+        "I lost my room key.",
+        "Which floor is my room on?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p13",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 3,
+      "english": "Could I have a late check-out?",
+      "thai": "ขอเช็กเอาต์ช้าหน่อยได้ไหมครับ",
+      "romanization": "khǎw chék-áo cháa nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "áo",
+          "tone": "high"
+        },
+        {
+          "text": "cháa",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · check-out · late/slow · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "ช้าหน่อย (a bit later) is clean, natural spoken Thai at any hotel front desk.",
+      "distractors_en": [
+        "What time is check-out?",
+        "I need an airport shuttle.",
+        "Can I pay at check-out?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Receptionist",
+        "thai": "พรุ่งนี้จะเช็กเอาต์กี่โมงคะ",
+        "romanization": "phrûng-níi jà chék-áo kìi moong khá",
+        "english": "What time will you be checking out tomorrow?"
+      }
+    },
+    {
+      "id": "m02_p14",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 3,
+      "english": "Could you call a taxi for me?",
+      "thai": "ช่วยเรียกแท็กซี่ให้หน่อยได้ไหมครับ",
+      "romanization": "chûai rîak tháek-sîi hâi nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "chûai",
+          "tone": "falling"
+        },
+        {
+          "text": "rîak",
+          "tone": "falling"
+        },
+        {
+          "text": "tháek",
+          "tone": "high"
+        },
+        {
+          "text": "sîi",
+          "tone": "falling"
+        },
+        {
+          "text": "hâi",
+          "tone": "falling"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "help · call · taxi · for-me · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "เรียก means call or summon — also used for calling servers or rides.",
+      "distractors_en": [
+        "How far is the airport?",
+        "Is there a hotel car?",
+        "Where do taxis wait?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m02_p15",
+      "module_id": "m02",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "I'd like to check out now.",
+      "thai": "ขอเช็กเอาต์ตอนนี้ครับ",
+      "romanization": "khǎw chék-áo tawn níi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "áo",
+          "tone": "high"
+        },
+        {
+          "text": "tawn",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · check-out · time · this · [polite-m]",
+      "usage_tip": "ตอนนี้ (tawn níi) means right now — clean and natural.",
+      "distractors_en": [
+        "I'd like to extend one night.",
+        "Can I keep the room longer?",
+        "Please send the bellhop."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Receptionist",
+        "thai": "สวัสดีค่ะ เช็กเอาต์เลยไหมคะ",
+        "romanization": "sà-wàt-dii khâ chék-áo loei mái khá",
+        "english": "Good morning, are you checking out now?"
+      }
+    },
+    {
+      "id": "m03_p01",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Please go here.",
+      "thai": "ไปที่นี่ครับ",
+      "romanization": "pai thîi-nîi khráp",
+      "syllables": [
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "nîi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "go · here · [polite-m]",
+      "usage_tip": "Show your phone map or Thai address and say this calmly.",
+      "distractors_en": [
+        "Stop right here.",
+        "Wait right here.",
+        "I live near here."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Taxi Driver",
+        "thai": "ไปไหนครับ",
+        "romanization": "pai nǎi khráp",
+        "english": "Where are you heading?"
+      }
+    },
+    {
+      "id": "m03_p02",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Please turn on the meter.",
+      "thai": "เปิดมิเตอร์ด้วยครับ",
+      "romanization": "pòet mí-tôe dûai khráp",
+      "syllables": [
+        {
+          "text": "pòet",
+          "tone": "low"
+        },
+        {
+          "text": "mí",
+          "tone": "high"
+        },
+        {
+          "text": "tôe",
+          "tone": "falling"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "turn-on · meter · also/please · [polite-m]",
+      "usage_tip": "Calm, respectful Bangkok taxi essential before pulling away.",
+      "distractors_en": [
+        "How much to the city?",
+        "Please turn on the AC.",
+        "Please open the trunk."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p03",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Go ahead and take the expressway.",
+      "thai": "ขึ้นทางด่วนเลยครับ",
+      "romanization": "khûen thaang-dùan loei khráp",
+      "syllables": [
+        {
+          "text": "khûen",
+          "tone": "falling"
+        },
+        {
+          "text": "thaang",
+          "tone": "mid"
+        },
+        {
+          "text": "dùan",
+          "tone": "low"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "go-up · expressway · right-ahead · [polite-m]",
+      "usage_tip": "เลย gives a friendly, decisive go-right-ahead feel.",
+      "distractors_en": [
+        "No need for the expressway.",
+        "How much is the toll?",
+        "Take the side road instead."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Taxi Driver",
+        "thai": "ขึ้นทางด่วนไหมครับ",
+        "romanization": "khûen thaang-dùan mái khráp",
+        "english": "Would you like to take the expressway?"
+      }
+    },
+    {
+      "id": "m03_p04",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "No need to take the expressway.",
+      "thai": "ไม่ต้องขึ้นทางด่วนครับ",
+      "romanization": "mâi tâwng khûen thaang-dùan khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "tâwng",
+          "tone": "falling"
+        },
+        {
+          "text": "khûen",
+          "tone": "falling"
+        },
+        {
+          "text": "thaang",
+          "tone": "mid"
+        },
+        {
+          "text": "dùan",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · must · go-up · expressway · [polite-m]",
+      "usage_tip": "ไม่ต้อง (mâi tâwng = no need) is one of Thailand's most reusable chunks.",
+      "distractors_en": [
+        "Take the fastest toll road.",
+        "We missed the exit.",
+        "Turn around at the bridge."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Grab Driver",
+        "thai": "รถไม่ค่อยติด ขึ้นทางด่วนไหมครับ",
+        "romanization": "rót mâi khôi tìt khûen thaang-dùan mái khráp",
+        "english": "Traffic isn't bad — still want the expressway?"
+      }
+    },
+    {
+      "id": "m03_p05",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Keep going straight.",
+      "thai": "ตรงไปเรื่อยๆ ครับ",
+      "romanization": "trong pai rûeai-rûeai khráp",
+      "syllables": [
+        {
+          "text": "trong",
+          "tone": "mid"
+        },
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "rûeai",
+          "tone": "falling"
+        },
+        {
+          "text": "rûeai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "straight · go · steadily-steadily · [polite-m]",
+      "usage_tip": "เรื่อยๆ means steadily along — sounds effortlessly native.",
+      "distractors_en": [
+        "Turn around ahead.",
+        "Slow down a bit.",
+        "Pull over on the left."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p06",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Turn left up ahead.",
+      "thai": "เลี้ยวซ้ายข้างหน้าครับ",
+      "romanization": "líao sáai khâang-nâa khráp",
+      "syllables": [
+        {
+          "text": "líao",
+          "tone": "high"
+        },
+        {
+          "text": "sáai",
+          "tone": "high"
+        },
+        {
+          "text": "khâang",
+          "tone": "falling"
+        },
+        {
+          "text": "nâa",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "turn · left · side-front · [polite-m]",
+      "usage_tip": "Give this cue slightly before the alley (soi) or corner.",
+      "distractors_en": [
+        "Turn right up ahead.",
+        "Go straight through the light.",
+        "Park across the street."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p07",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Turn right at this intersection.",
+      "thai": "เลี้ยวขวาตรงแยกนี้ครับ",
+      "romanization": "líao khwǎa trong yâek níi khráp",
+      "syllables": [
+        {
+          "text": "líao",
+          "tone": "high"
+        },
+        {
+          "text": "khwǎa",
+          "tone": "rising"
+        },
+        {
+          "text": "trong",
+          "tone": "mid"
+        },
+        {
+          "text": "yâek",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "turn · right · at · intersection · this · [polite-m]",
+      "usage_tip": "แยก (yâek) is any street junction or major intersection.",
+      "distractors_en": [
+        "Turn left at the next soi.",
+        "Make a U-turn here.",
+        "Stop before the traffic light."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p08",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Make a U-turn ahead.",
+      "thai": "กลับรถข้างหน้าครับ",
+      "romanization": "klàp rót khâang-nâa khráp",
+      "syllables": [
+        {
+          "text": "klàp",
+          "tone": "low"
+        },
+        {
+          "text": "rót",
+          "tone": "high"
+        },
+        {
+          "text": "khâang",
+          "tone": "falling"
+        },
+        {
+          "text": "nâa",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "return · vehicle · side-front · [polite-m]",
+      "usage_tip": "Bangkok avenues are divided, so U-turns happen constantly.",
+      "distractors_en": [
+        "Go over the flyover.",
+        "Keep in the right lane.",
+        "Drop me at the corner."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p09",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "You can stop right here.",
+      "thai": "จอดตรงนี้ได้เลยครับ",
+      "romanization": "jàwt trong níi dâi loei khráp",
+      "syllables": [
+        {
+          "text": "jàwt",
+          "tone": "low"
+        },
+        {
+          "text": "trong",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "stop/park · right · here · can · right-ahead · [polite-m]",
+      "usage_tip": "Natural, polite way to wrap up any taxi or Grab ride.",
+      "distractors_en": [
+        "Don't stop here yet.",
+        "Keep driving a little more.",
+        "Wait here for five minutes."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Grab Driver",
+        "thai": "จอดหน้าเซเว่นได้ไหมครับ",
+        "romanization": "jàwt nâa see-wên dâi mái khráp",
+        "english": "Is stopping in front of 7-Eleven okay?"
+      }
+    },
+    {
+      "id": "m03_p10",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "You can drop me off in front of the hotel.",
+      "thai": "จอดหน้าโรงแรมได้เลยครับ",
+      "romanization": "jàwt nâa roong-raem dâi loei khráp",
+      "syllables": [
+        {
+          "text": "jàwt",
+          "tone": "low"
+        },
+        {
+          "text": "nâa",
+          "tone": "falling"
+        },
+        {
+          "text": "roong",
+          "tone": "mid"
+        },
+        {
+          "text": "raem",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "stop · front-of · hotel · can · right-ahead · [polite-m]",
+      "usage_tip": "Swap โรงแรม for ตึก (building) or ออฟฟิศ (office) for business trips.",
+      "distractors_en": [
+        "Drive into the basement parking.",
+        "Stop at the main gate.",
+        "Wait by the lobby."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Grab Driver",
+        "thai": "ให้จอดตรงไหนดีครับ",
+        "romanization": "hâi jàwt trong nǎi dii khráp",
+        "english": "Where would you like me to drop you off?"
+      }
+    },
+    {
+      "id": "m03_p11",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "I'm waiting in front of the building.",
+      "thai": "ผมรออยู่หน้าตึกครับ",
+      "romanization": "phǒm raw yùu nâa tùek khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "raw",
+          "tone": "mid"
+        },
+        {
+          "text": "yùu",
+          "tone": "low"
+        },
+        {
+          "text": "nâa",
+          "tone": "falling"
+        },
+        {
+          "text": "tùek",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · wait · stay · front-of · building · [polite-m]",
+      "usage_tip": "Top survival phrase whenever a Grab driver calls to pinpoint you.",
+      "distractors_en": [
+        "I'm still coming downstairs.",
+        "I'm across the street.",
+        "I'm inside the coffee shop."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Grab Driver",
+        "thai": "พี่รออยู่ตรงไหนครับ",
+        "romanization": "phîi raw yùu trong nǎi khráp",
+        "english": "Where are you waiting, brother?"
+      }
+    },
+    {
+      "id": "m03_p12",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Are we almost there?",
+      "thai": "ใกล้ถึงแล้วหรือยังครับ",
+      "romanization": "klâi thǔeng láew rǔe-yang khráp",
+      "syllables": [
+        {
+          "text": "klâi",
+          "tone": "falling"
+        },
+        {
+          "text": "thǔeng",
+          "tone": "rising"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "rǔe",
+          "tone": "rising"
+        },
+        {
+          "text": "yang",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "near · arrive · already · or-not-yet · [polite-m]",
+      "usage_tip": "Watch ใกล้ (near, falling tone) vs ไกล (far, mid tone).",
+      "distractors_en": [
+        "How long did it take?",
+        "Did we pass it already?",
+        "Is there another route?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m03_p13",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "The traffic is really heavy.",
+      "thai": "รถติดมากเลยครับ",
+      "romanization": "rót tìt mâak loei khráp",
+      "syllables": [
+        {
+          "text": "rót",
+          "tone": "high"
+        },
+        {
+          "text": "tìt",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "car · stuck · very-much · really · [polite-m]",
+      "usage_tip": "Instant friendly rapport-builder with any Bangkok driver.",
+      "distractors_en": [
+        "The road is wide open.",
+        "You drive very fast.",
+        "It's raining outside."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Taxi Driver",
+        "thai": "ช่วงเย็นแถวอโศกติดทุกวันครับ",
+        "romanization": "chûang yen thǎeo à-sòok tìt thúk wan khráp",
+        "english": "Evenings around Asok are jammed every day."
+      }
+    },
+    {
+      "id": "m03_p14",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "To Suvarnabhumi Airport, please.",
+      "thai": "ไปสนามบินสุวรรณภูมิครับ",
+      "romanization": "pai sà-nǎam-bin sù-wan-ná-phuum khráp",
+      "syllables": [
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "nǎam",
+          "tone": "rising"
+        },
+        {
+          "text": "bin",
+          "tone": "mid"
+        },
+        {
+          "text": "sù",
+          "tone": "low"
+        },
+        {
+          "text": "wan",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "phuum",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "go · airport · Suvarnabhumi · [polite-m]",
+      "usage_tip": "Nail the four-syllable rhythm: sù-wan-ná-phuum.",
+      "distractors_en": [
+        "To Don Mueang Airport, please.",
+        "To the central train station.",
+        "To the riverside pier."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Taxi Driver",
+        "thai": "วันนี้ไปสนามบินไหนครับ",
+        "romanization": "wan níi pai sà-nǎam-bin nǎi khráp",
+        "english": "Which airport are you heading to today?"
+      }
+    },
+    {
+      "id": "m03_p15",
+      "module_id": "m03",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Where is the Skytrain station?",
+      "thai": "สถานีรถไฟฟ้าอยู่ไหนครับ",
+      "romanization": "sà-thǎa-nii rót-fai-fáa yùu nǎi khráp",
+      "syllables": [
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "thǎa",
+          "tone": "rising"
+        },
+        {
+          "text": "nii",
+          "tone": "mid"
+        },
+        {
+          "text": "rót",
+          "tone": "high"
+        },
+        {
+          "text": "fai",
+          "tone": "mid"
+        },
+        {
+          "text": "fáa",
+          "tone": "high"
+        },
+        {
+          "text": "yùu",
+          "tone": "low"
+        },
+        {
+          "text": "nǎi",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "station · electric-train · located · where · [polite-m]",
+      "usage_tip": "รถไฟฟ้า covers Bangkok's BTS Skytrain and urban rail.",
+      "distractors_en": [
+        "Where is the bus stop?",
+        "Which exit goes to the mall?",
+        "How much is a train ticket?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p01",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "May I have the menu, please?",
+      "thai": "ขอเมนูหน่อยครับ",
+      "romanization": "khǎw mee-nuu nòi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "mee",
+          "tone": "mid"
+        },
+        {
+          "text": "nuu",
+          "tone": "mid"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · menu · a-bit · [polite-m]",
+      "usage_tip": "Classic reusable ขอ + [noun] + หน่อยครับ pattern.",
+      "distractors_en": [
+        "May I have the bill?",
+        "What is today's special?",
+        "Are you still open?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Restaurant Server",
+        "thai": "เชิญนั่งเลยค่ะ รับอะไรดีคะ",
+        "romanization": "choen nâng loei khâ ráp à-rai dii khá",
+        "english": "Please have a seat — what would you like?"
+      }
+    },
+    {
+      "id": "m04_p02",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'll take this one.",
+      "thai": "เอาอันนี้ครับ",
+      "romanization": "ao an níi khráp",
+      "syllables": [
+        {
+          "text": "ao",
+          "tone": "mid"
+        },
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "take/want · thing · this · [polite-m]",
+      "usage_tip": "Natural spoken Thai when pointing at a menu or street food tray.",
+      "distractors_en": [
+        "Not that one.",
+        "I'll order later.",
+        "Bring two of those."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Street Food Vendor",
+        "thai": "รับเมนูไหนดีคะ",
+        "romanization": "ráp mee-nuu nǎi dii khá",
+        "english": "Which dish would you like?"
+      }
+    },
+    {
+      "id": "m04_p03",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Make it not spicy, please.",
+      "thai": "เอาแบบไม่เผ็ดครับ",
+      "romanization": "ao bàep mâi phèt khráp",
+      "syllables": [
+        {
+          "text": "ao",
+          "tone": "mid"
+        },
+        {
+          "text": "bàep",
+          "tone": "low"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "phèt",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "take · style · not · spicy · [polite-m]",
+      "usage_tip": "Clear, everyday way to ask for zero chili.",
+      "distractors_en": [
+        "Make it extra spicy.",
+        "Put chili on the side.",
+        "Make it less salty."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Street Chef",
+        "thai": "เอาเผ็ดไหมคะ",
+        "romanization": "ao phèt mái khá",
+        "english": "Would you like it spicy?"
+      }
+    },
+    {
+      "id": "m04_p04",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "A little spicy, please.",
+      "thai": "ขอเผ็ดน้อยครับ",
+      "romanization": "khǎw phèt nói khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "phèt",
+          "tone": "low"
+        },
+        {
+          "text": "nói",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · spicy · little · [polite-m]",
+      "usage_tip": "Gives you authentic Thai flavor without blowing your palate out.",
+      "distractors_en": [
+        "No chili at all.",
+        "Thai-level spicy, please.",
+        "Add more lime, please."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p05",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "No MSG, please.",
+      "thai": "ไม่ใส่ผงชูรสครับ",
+      "romanization": "mâi sài phǒng-chuu-rót khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "sài",
+          "tone": "low"
+        },
+        {
+          "text": "phǒng",
+          "tone": "rising"
+        },
+        {
+          "text": "chuu",
+          "tone": "mid"
+        },
+        {
+          "text": "rót",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · put-in · MSG · [polite-m]",
+      "usage_tip": "ไม่ใส่ + [ingredient] lets you customize any dish cleanly.",
+      "distractors_en": [
+        "No garlic, please.",
+        "No fish sauce, please.",
+        "No peanuts, please."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p06",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "One bottle of plain water, please.",
+      "thai": "ขอน้ำเปล่าขวดหนึ่งครับ",
+      "romanization": "khǎw náam-plào khùat nùeng khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "náam",
+          "tone": "high"
+        },
+        {
+          "text": "plào",
+          "tone": "low"
+        },
+        {
+          "text": "khùat",
+          "tone": "low"
+        },
+        {
+          "text": "nùeng",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · water-plain · bottle · one · [polite-m]",
+      "usage_tip": "น้ำเปล่า means still drinking water; ขวด is the bottle classifier.",
+      "distractors_en": [
+        "One sparkling water, please.",
+        "Two cans of soda, please.",
+        "One hot tea, please."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Server",
+        "thai": "รับเครื่องดื่มอะไรดีคะ",
+        "romanization": "ráp khrûeang-dùem à-rai dii khá",
+        "english": "What would you like to drink?"
+      }
+    },
+    {
+      "id": "m04_p07",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Ice as well, please.",
+      "thai": "ขอน้ำแข็งด้วยครับ",
+      "romanization": "khǎw náam-khǎeng dûai khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "náam",
+          "tone": "high"
+        },
+        {
+          "text": "khǎeng",
+          "tone": "rising"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · ice · also · [polite-m]",
+      "usage_tip": "Thai eateries often bring water and ice separately.",
+      "distractors_en": [
+        "No ice, please.",
+        "More napkins, please.",
+        "A straw as well, please."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p08",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "One iced Americano, please.",
+      "thai": "ขออเมริกาโน่เย็นแก้วหนึ่งครับ",
+      "romanization": "khǎw à-mee-rí-kaa-nôo yen kâew nùeng khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "mee",
+          "tone": "mid"
+        },
+        {
+          "text": "rí",
+          "tone": "high"
+        },
+        {
+          "text": "kaa",
+          "tone": "mid"
+        },
+        {
+          "text": "nôo",
+          "tone": "falling"
+        },
+        {
+          "text": "yen",
+          "tone": "mid"
+        },
+        {
+          "text": "kâew",
+          "tone": "falling"
+        },
+        {
+          "text": "nùeng",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · Americano · iced · cup · one · [polite-m]",
+      "usage_tip": "Bangkok has a huge specialty coffee scene — แก้ว is the cup classifier.",
+      "distractors_en": [
+        "One hot latte, please.",
+        "One Thai iced tea, please.",
+        "Two espressos, please."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Café Barista",
+        "thai": "สวัสดีค่ะ รับเครื่องดื่มอะไรดีคะ",
+        "romanization": "sà-wàt-dii khâ ráp khrûeang-dùem à-rai dii khá",
+        "english": "Hello! What drink can I make for you?"
+      }
+    },
+    {
+      "id": "m04_p09",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Less sweet, please.",
+      "thai": "เอาหวานน้อยครับ",
+      "romanization": "ao wǎan nói khráp",
+      "syllables": [
+        {
+          "text": "ao",
+          "tone": "mid"
+        },
+        {
+          "text": "wǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "nói",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "take · sweet · little · [polite-m]",
+      "usage_tip": "Lifesaver at Thai coffee shops — default drinks are quite sweet.",
+      "distractors_en": [
+        "Extra sweet, please.",
+        "No milk, please.",
+        "Make it blended, please."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Café Barista",
+        "thai": "เอาหวานปกติไหมคะ",
+        "romanization": "ao wǎan pòk-kà-tì mái khá",
+        "english": "Regular sweetness?"
+      }
+    },
+    {
+      "id": "m04_p10",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "No sugar, please.",
+      "thai": "ไม่ใส่น้ำตาลครับ",
+      "romanization": "mâi sài náam-taan khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "sài",
+          "tone": "low"
+        },
+        {
+          "text": "náam",
+          "tone": "high"
+        },
+        {
+          "text": "taan",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · put-in · sugar · [polite-m]",
+      "usage_tip": "Zero syrup/sugar for clean iced coffee or tea.",
+      "distractors_en": [
+        "Add condensed milk.",
+        "Just a little honey.",
+        "Oat milk instead, please."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p11",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "One plate of stir-fried basil pork, please.",
+      "thai": "ขอกะเพราหมูสับจานหนึ่งครับ",
+      "romanization": "khǎw kà-phrao mǔu-sàp jaan nùeng khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "kà",
+          "tone": "low"
+        },
+        {
+          "text": "phrao",
+          "tone": "mid"
+        },
+        {
+          "text": "mǔu",
+          "tone": "rising"
+        },
+        {
+          "text": "sàp",
+          "tone": "low"
+        },
+        {
+          "text": "jaan",
+          "tone": "mid"
+        },
+        {
+          "text": "nùeng",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · holy-basil · minced-pork · plate · one · [polite-m]",
+      "usage_tip": "Pad Krapao Moo Sap — Thailand's #1 everyday comfort dish.",
+      "distractors_en": [
+        "One pork fried rice, please.",
+        "One chicken noodle soup.",
+        "One plate of crispy pork."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p12",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Eating here.",
+      "thai": "กินที่นี่ครับ",
+      "romanization": "kin thîi-nîi khráp",
+      "syllables": [
+        {
+          "text": "kin",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "nîi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "eat · here · [polite-m]",
+      "usage_tip": "Short, natural reply at food courts, cafés, and street stalls.",
+      "distractors_en": [
+        "Pack it to go.",
+        "Deliver to my hotel.",
+        "We're still deciding."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Café Cashier",
+        "thai": "ทานที่นี่หรือกลับบ้านคะ",
+        "romanization": "thaan thîi-nîi rǔe klàp bâan khá",
+        "english": "For here or to go?"
+      }
+    },
+    {
+      "id": "m04_p13",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "To go, packed in a box.",
+      "thai": "ใส่กล่องกลับบ้านครับ",
+      "romanization": "sài klàwng klàp bâan khráp",
+      "syllables": [
+        {
+          "text": "sài",
+          "tone": "low"
+        },
+        {
+          "text": "klàwng",
+          "tone": "low"
+        },
+        {
+          "text": "klàp",
+          "tone": "low"
+        },
+        {
+          "text": "bâan",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "put-in · box · return · home · [polite-m]",
+      "usage_tip": "Literally put in a box to take home — standard Bangkok phrasing.",
+      "distractors_en": [
+        "We're dining in.",
+        "Warm it up, please.",
+        "Add a fried egg on top."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m04_p14",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "It's delicious.",
+      "thai": "อร่อยมากครับ",
+      "romanization": "à-ròi mâak khráp",
+      "syllables": [
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "ròi",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "delicious · very-much · [polite-m]",
+      "usage_tip": "Instant smile-maker with cooks, servers, and Thai hosts.",
+      "distractors_en": [
+        "It's a bit too salty.",
+        "I'm completely full.",
+        "I'd like another plate."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Street Chef",
+        "thai": "เป็นยังไงบ้างครับ อร่อยไหมครับ",
+        "romanization": "pen yang-ngai bâang khráp à-ròi mái khráp",
+        "english": "How is it — does it taste good?"
+      }
+    },
+    {
+      "id": "m04_p15",
+      "module_id": "m04",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Check, please.",
+      "thai": "เก็บเงินด้วยครับ",
+      "romanization": "kèp ngoen dûai khráp",
+      "syllables": [
+        {
+          "text": "kèp",
+          "tone": "low"
+        },
+        {
+          "text": "ngoen",
+          "tone": "mid"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "collect · money · also/please · [polite-m]",
+      "usage_tip": "Most authentic Bangkok way to ask for the bill (or เช็กบิลครับ).",
+      "distractors_en": [
+        "One more round, please.",
+        "Can we see the dessert menu?",
+        "Keep the change."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p01",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "How much is this?",
+      "thai": "อันนี้เท่าไหร่ครับ",
+      "romanization": "an níi thâo-rài khráp",
+      "syllables": [
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "thâo",
+          "tone": "falling"
+        },
+        {
+          "text": "rài",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "thing · this · how-much · [polite-m]",
+      "usage_tip": "The #1 shopping phrase across malls, Chatuchak, and night markets.",
+      "distractors_en": [
+        "What is this made of?",
+        "Do you have another one?",
+        "Where is the fitting room?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p02",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "How much is it all together?",
+      "thai": "ทั้งหมดเท่าไหร่ครับ",
+      "romanization": "tháng-mòt thâo-rài khráp",
+      "syllables": [
+        {
+          "text": "tháng",
+          "tone": "high"
+        },
+        {
+          "text": "mòt",
+          "tone": "low"
+        },
+        {
+          "text": "thâo",
+          "tone": "falling"
+        },
+        {
+          "text": "rài",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "all-total · how-much · [polite-m]",
+      "usage_tip": "Use at checkout after grabbing several snacks or gifts.",
+      "distractors_en": [
+        "How much is just one?",
+        "Is tax included?",
+        "That's a great deal."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p03",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Could you lower the price a little?",
+      "thai": "ลดหน่อยได้ไหมครับ",
+      "romanization": "lót nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "lót",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "reduce · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "Always say with a relaxed smile — Thai bargaining is friendly, never aggressive.",
+      "distractors_en": [
+        "That's already very cheap.",
+        "I'll buy three pieces.",
+        "Can I pay later?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Market Vendor",
+        "thai": "ตัวนี้สามร้อยห้าสิบบาทค่ะ",
+        "romanization": "tua níi sǎam-rói hâa-sìp bàat khâ",
+        "english": "This shirt is 350 baht."
+      }
+    },
+    {
+      "id": "m05_p04",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "That's a bit too expensive.",
+      "thai": "แพงไปหน่อยครับ",
+      "romanization": "phaeng pai nòi khráp",
+      "syllables": [
+        {
+          "text": "phaeng",
+          "tone": "mid"
+        },
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "expensive · too · a-bit · [polite-m]",
+      "usage_tip": "ไปหน่อย (a little too) keeps your tone light and respectful.",
+      "distractors_en": [
+        "That's a fair price.",
+        "This quality is great.",
+        "I'll take two of them."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p05",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "If I buy two, can you give a discount?",
+      "thai": "ซื้อสองอันลดได้ไหมครับ",
+      "romanization": "súe sǎwng an lót dâi mái khráp",
+      "syllables": [
+        {
+          "text": "súe",
+          "tone": "high"
+        },
+        {
+          "text": "sǎwng",
+          "tone": "rising"
+        },
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "lót",
+          "tone": "high"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "buy · two · items · reduce · can · [question] · [polite-m]",
+      "usage_tip": "Practical market bundle move that vendors genuinely appreciate.",
+      "distractors_en": [
+        "I only want one item.",
+        "Can I exchange this later?",
+        "Do you wrap gifts?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Market Vendor",
+        "thai": "อันละร้อยห้าสิบค่ะ ลองดูก่อนได้นะคะ",
+        "romanization": "an lá rói hâa-sìp khâ lawng duu kàwn dâi ná khá",
+        "english": "150 baht each — feel free to take a look."
+      }
+    },
+    {
+      "id": "m05_p06",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Let me think about it first.",
+      "thai": "ขอคิดดูก่อนนะครับ",
+      "romanization": "khǎw khít duu kàwn ná khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "khít",
+          "tone": "high"
+        },
+        {
+          "text": "duu",
+          "tone": "mid"
+        },
+        {
+          "text": "kàwn",
+          "tone": "low"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · think · see · first · [softener] · [polite-m]",
+      "usage_tip": "Graceful Thai exit when browsing without buying.",
+      "distractors_en": [
+        "I'll take it right now.",
+        "Hold this for me.",
+        "Show me the cheaper one."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Shopkeeper",
+        "thai": "เอาตัวนี้เลยไหมครับ",
+        "romanization": "ao tua níi loei mái khráp",
+        "english": "Would you like to take this one?"
+      }
+    },
+    {
+      "id": "m05_p07",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Can I take a look at that one?",
+      "thai": "ขอดูอันนั้นหน่อยครับ",
+      "romanization": "khǎw duu an nán nòi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "duu",
+          "tone": "mid"
+        },
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "nán",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · look · thing · that · a-bit · [polite-m]",
+      "usage_tip": "อันนี้ = this one close by; อันนั้น = that one over there.",
+      "distractors_en": [
+        "Put that one back.",
+        "Pack this one up.",
+        "I already have that."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p08",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Do you have other colors?",
+      "thai": "มีสีอื่นไหมครับ",
+      "romanization": "mii sǐi ùen mái khráp",
+      "syllables": [
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "sǐi",
+          "tone": "rising"
+        },
+        {
+          "text": "ùen",
+          "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "have · color · other · [question] · [polite-m]",
+      "usage_tip": "Simple, crisp question for clothes, bags, and accessories.",
+      "distractors_en": [
+        "Do you have a smaller size?",
+        "Is this real leather?",
+        "Can I try it on?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Boutique Staff",
+        "thai": "ตัวนี้เป็นรุ่นใหม่ล่าสุดเลยค่ะ",
+        "romanization": "tua níi pen rûn mài lâa-sùt loei khâ",
+        "english": "This is our newest release."
+      }
+    },
+    {
+      "id": "m05_p09",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Do you have a bigger size?",
+      "thai": "มีไซส์ใหญ่กว่านี้ไหมครับ",
+      "romanization": "mii sái yài kwàa níi mái khráp",
+      "syllables": [
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "sái",
+          "tone": "high"
+        },
+        {
+          "text": "yài",
+          "tone": "low"
+        },
+        {
+          "text": "kwàa",
+          "tone": "low"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "have · size · big · more-than · this · [question] · [polite-m]",
+      "usage_tip": "กว่านี้ (kwàa níi = more than this) works with any adjective.",
+      "distractors_en": [
+        "Do you have a smaller size?",
+        "Does this shrink in water?",
+        "This fits perfectly."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p10",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Can I try this on?",
+      "thai": "ขอลองใส่ดูได้ไหมครับ",
+      "romanization": "khǎw lawng sài duu dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "lawng",
+          "tone": "mid"
+        },
+        {
+          "text": "sài",
+          "tone": "low"
+        },
+        {
+          "text": "duu",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · try · wear · see · can · [question] · [polite-m]",
+      "usage_tip": "ลอง + [verb] + ดู means try doing something to see how it goes.",
+      "distractors_en": [
+        "Where do I pay?",
+        "Do you have a mirror?",
+        "I don't need to try it."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Shop Staff",
+        "thai": "ไซส์แอลมีของเลยค่ะ",
+        "romanization": "sái ael mii khǎwng loei khâ",
+        "english": "We have size L in stock right now."
+      }
+    },
+    {
+      "id": "m05_p11",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Can I pay by QR scan?",
+      "thai": "สแกนจ่ายได้ไหมครับ",
+      "romanization": "sà-kaen jàai dâi mái khráp",
+      "syllables": [
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "kaen",
+          "tone": "mid"
+        },
+        {
+          "text": "jàai",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "scan · pay · can · [question] · [polite-m]",
+      "usage_tip": "PromptPay QR scanning is used everywhere from malls to street carts.",
+      "distractors_en": [
+        "Do you take cash only?",
+        "Is there a card fee?",
+        "My card didn't go through."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Cashier",
+        "thai": "ทั้งหมดสองร้อยยี่สิบบาทค่ะ",
+        "romanization": "tháng-mòt sǎwng-rói yîi-sìp bàat khâ",
+        "english": "That comes to 220 baht in total."
+      }
+    },
+    {
+      "id": "m05_p12",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Do you accept credit cards?",
+      "thai": "รับบัตรเครดิตไหมครับ",
+      "romanization": "ráp bàt khree-dìt mái khráp",
+      "syllables": [
+        {
+          "text": "ráp",
+          "tone": "high"
+        },
+        {
+          "text": "bàt",
+          "tone": "low"
+        },
+        {
+          "text": "khree",
+          "tone": "mid"
+        },
+        {
+          "text": "dìt",
+          "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "accept · card · credit · [question] · [polite-m]",
+      "usage_tip": "Always good to verify before ordering at smaller restaurants or boutiques.",
+      "distractors_en": [
+        "Do you have Wi-Fi?",
+        "Do you have a loyalty card?",
+        "Can I pay in cash?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m05_p13",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'll pay in cash.",
+      "thai": "ผมจ่ายเงินสดครับ",
+      "romanization": "phǒm jàai ngoen-sòt khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "jàai",
+          "tone": "low"
+        },
+        {
+          "text": "ngoen",
+          "tone": "mid"
+        },
+        {
+          "text": "sòt",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · pay · cash · [polite-m]",
+      "usage_tip": "Clear, direct checkout statement.",
+      "distractors_en": [
+        "I'll pay by QR scan.",
+        "I'll pay by card.",
+        "I forgot my wallet."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Cashier",
+        "thai": "จ่ายแบบไหนดีคะ",
+        "romanization": "jàai bàep nǎi dii khá",
+        "english": "How would you like to pay?"
+      }
+    },
+    {
+      "id": "m05_p14",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Keep the change.",
+      "thai": "ไม่ต้องทอนครับ",
+      "romanization": "mâi tâwng thawn khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "tâwng",
+          "tone": "falling"
+        },
+        {
+          "text": "thawn",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · must · give-change · [polite-m]",
+      "usage_tip": "Smooth, gracious way to tip taxis or leave small change.",
+      "distractors_en": [
+        "Do you have change?",
+        "You gave the wrong change.",
+        "Here is exact change."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Taxi Driver",
+        "thai": "ทั้งหมดเก้าสิบห้าบาทครับ รอทอนแป๊บนะครับ",
+        "romanization": "tháng-mòt kâo-sìp-hâa bàat khráp raw thawn páep ná khráp",
+        "english": "95 baht total — one second for your change."
+      }
+    },
+    {
+      "id": "m05_p15",
+      "module_id": "m05",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "No bag needed.",
+      "thai": "ไม่ต้องใส่ถุงครับ",
+      "romanization": "mâi tâwng sài thǔng khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "tâwng",
+          "tone": "falling"
+        },
+        {
+          "text": "sài",
+          "tone": "low"
+        },
+        {
+          "text": "thǔng",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · must · put-in · bag · [polite-m]",
+      "usage_tip": "You'll use this daily at 7-Eleven, cafés, and malls.",
+      "distractors_en": [
+        "May I have a bag too?",
+        "Put it in a separate bag.",
+        "Please double-bag this."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p01",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 1,
+      "english": "Nice to meet you.",
+      "thai": "ยินดีที่ได้รู้จักครับ",
+      "romanization": "yin-dii thîi dâi rúu-jàk khráp",
+      "syllables": [
+        {
+          "text": "yin",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "rúu",
+          "tone": "high"
+        },
+        {
+          "text": "jàk",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "glad · that · get-to · know · [polite-m]",
+      "usage_tip": "Polite, polished opening for clients, partners, and new introductions.",
+      "distractors_en": [
+        "Long time no see.",
+        "See you next month.",
+        "Thank you for coming."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "สวัสดีค่ะ ดิฉันชื่อแพรนะคะ",
+        "romanization": "sà-wàt-dii khâ dì-chǎn chûe phrae ná khá",
+        "english": "Hello, my name is Prae."
+      }
+    },
+    {
+      "id": "m06_p02",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 1,
+      "english": "Here is my business card.",
+      "thai": "นี่นามบัตรของผมครับ",
+      "romanization": "nîi naam-bàt khǎwng phǒm khráp",
+      "syllables": [
+        {
+          "text": "nîi",
+          "tone": "falling"
+        },
+        {
+          "text": "naam",
+          "tone": "mid"
+        },
+        {
+          "text": "bàt",
+          "tone": "low"
+        },
+        {
+          "text": "khǎwng",
+          "tone": "rising"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "this · business-card · of · me[m] · [polite-m]",
+      "usage_tip": "Offer and receive cards politely with your right hand or both hands.",
+      "distractors_en": [
+        "May I have your email?",
+        "Here is my passport.",
+        "Here is the contract."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p03",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "I work in technology.",
+      "thai": "ผมทำงานด้านเทคโนโลยีครับ",
+      "romanization": "phǒm tham-ngaan dâan thék-noo-loo-yii khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "tham",
+          "tone": "mid"
+        },
+        {
+          "text": "ngaan",
+          "tone": "mid"
+        },
+        {
+          "text": "dâan",
+          "tone": "falling"
+        },
+        {
+          "text": "thék",
+          "tone": "high"
+        },
+        {
+          "text": "noo",
+          "tone": "mid"
+        },
+        {
+          "text": "loo",
+          "tone": "mid"
+        },
+        {
+          "text": "yii",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · work · field-of · technology · [polite-m]",
+      "usage_tip": "ด้าน (field/area) works cleanly with any industry name.",
+      "distractors_en": [
+        "I'm retired now.",
+        "I own a restaurant.",
+        "I'm here on vacation."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Thai Executive",
+        "thai": "คุณทำธุรกิจด้านไหนครับ",
+        "romanization": "khun tham thú-rá-kìt dâan nǎi khráp",
+        "english": "What field is your business in?"
+      }
+    },
+    {
+      "id": "m06_p04",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 1,
+      "english": "I'm in Bangkok on business.",
+      "thai": "ผมมาทำงานที่กรุงเทพครับ",
+      "romanization": "phǒm maa tham-ngaan thîi krung-thêep khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "tham",
+          "tone": "mid"
+        },
+        {
+          "text": "ngaan",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "krung",
+          "tone": "mid"
+        },
+        {
+          "text": "thêep",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · come · work · at · Bangkok · [polite-m]",
+      "usage_tip": "Locals always say กรุงเทพ (Krung Thep) rather than Bangkok.",
+      "distractors_en": [
+        "I'm moving to Chiang Mai.",
+        "I'm flying out tonight.",
+        "I work from home."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Executive Assistant",
+        "thai": "รอบนี้มาเที่ยวหรือมาทำงานคะ",
+        "romanization": "râwp níi maa thîao rǔe maa tham-ngaan khá",
+        "english": "Are you visiting for leisure or work this trip?"
+      }
+    },
+    {
+      "id": "m06_p05",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "I'm staying here for one week.",
+      "thai": "ผมมาอยู่หนึ่งอาทิตย์ครับ",
+      "romanization": "phǒm maa yùu nùeng aa-thít khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "yùu",
+          "tone": "low"
+        },
+        {
+          "text": "nùeng",
+          "tone": "low"
+        },
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "thít",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · come · stay · one · week · [polite-m]",
+      "usage_tip": "อาทิตย์ is the natural spoken word for week (more common than สัปดาห์).",
+      "distractors_en": [
+        "I'm staying for two months.",
+        "I just arrived today.",
+        "I leave early tomorrow."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Business Partner",
+        "thai": "อยู่เมืองไทยกี่วันครับ",
+        "romanization": "yùu mueang-thai kìi wan khráp",
+        "english": "How many days are you in Thailand?"
+      }
+    },
+    {
+      "id": "m06_p06",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Can we add each other on LINE?",
+      "thai": "ขอแอดไลน์ไว้ได้ไหมครับ",
+      "romanization": "khǎw àet laai wái dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "àet",
+          "tone": "low"
+        },
+        {
+          "text": "laai",
+          "tone": "mid"
+        },
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · add · LINE · keep · can · [question] · [polite-m]",
+      "usage_tip": "LINE is Thailand's #1 tool for both business follow-ups and social plans.",
+      "distractors_en": [
+        "Can I call your office?",
+        "Do you use WhatsApp?",
+        "I'll send a formal letter."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p07",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "I'll send the details on LINE.",
+      "thai": "เดี๋ยวผมส่งรายละเอียดทางไลน์นะครับ",
+      "romanization": "dǐao phǒm sòng raai-lá-ìat thaang laai ná khráp",
+      "syllables": [
+        {
+          "text": "dǐao",
+          "tone": "rising"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "sòng",
+          "tone": "low"
+        },
+        {
+          "text": "raai",
+          "tone": "mid"
+        },
+        {
+          "text": "lá",
+          "tone": "high"
+        },
+        {
+          "text": "ìat",
+          "tone": "low"
+        },
+        {
+          "text": "thaang",
+          "tone": "mid"
+        },
+        {
+          "text": "laai",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "shortly · I[m] · send · details · via · LINE · [softener] · [polite-m]",
+      "usage_tip": "Sound like a seasoned Bangkok operator — crisp, polite, decisive.",
+      "distractors_en": [
+        "Please send me the invoice.",
+        "I didn't receive the file.",
+        "Let's discuss it next week."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "ส่งสรุปให้ทางไหนดีคะ",
+        "romanization": "sòng sà-rùp hâi thaang nǎi dii khá",
+        "english": "How should we share the summary?"
+      }
+    },
+    {
+      "id": "m06_p08",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Thank you for making time today.",
+      "thai": "ขอบคุณที่สละเวลามานะครับ",
+      "romanization": "khàwp-khun thîi sà-là wee-laa maa ná khráp",
+      "syllables": [
+        {
+          "text": "khàwp",
+          "tone": "low"
+        },
+        {
+          "text": "khun",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "là",
+          "tone": "low"
+        },
+        {
+          "text": "wee",
+          "tone": "mid"
+        },
+        {
+          "text": "laa",
+          "tone": "mid"
+        },
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "thank · that · spare · time · come · [softener] · [polite-m]",
+      "usage_tip": "High-class Thai business courtesy that earns instant respect.",
+      "distractors_en": [
+        "Sorry I arrived late.",
+        "Let's wrap up early.",
+        "We still have plenty of time."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p09",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Let's start the meeting.",
+      "thai": "เริ่มประชุมกันเลยนะครับ",
+      "romanization": "rôem prà-chum kan loei ná khráp",
+      "syllables": [
+        {
+          "text": "rôem",
+          "tone": "falling"
+        },
+        {
+          "text": "prà",
+          "tone": "low"
+        },
+        {
+          "text": "chum",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "start · meeting · together · right-away · [softener] · [polite-m]",
+      "usage_tip": "Smooth, leadership-ready transition after coffee and small talk.",
+      "distractors_en": [
+        "Let's take a short break.",
+        "The meeting is canceled.",
+        "Who else is joining us?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p10",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "That sounds like a great idea.",
+      "thai": "ไอเดียดีมากเลยครับ",
+      "romanization": "ai-dia dii mâak loei khráp",
+      "syllables": [
+        {
+          "text": "ai",
+          "tone": "mid"
+        },
+        {
+          "text": "dia",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "idea · good · very-much · really · [polite-m]",
+      "usage_tip": "Authentic modern Bangkok office Thai — encouraging and natural.",
+      "distractors_en": [
+        "That seems too risky.",
+        "Let's rethink the budget.",
+        "I have a different view."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Thai Partner",
+        "thai": "ถ้าเราลองเริ่มจากโปรเจกต์เล็กๆ ก่อนดีไหมครับ",
+        "romanization": "thâa rao lawng rôem jàak proo-jèk lék-lék kàwn dii mái khráp",
+        "english": "What if we start with a small pilot project first?"
+      }
+    },
+    {
+      "id": "m06_p11",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 3,
+      "english": "Let me check with my team first.",
+      "thai": "เดี๋ยวผมเช็กกับทีมก่อนนะครับ",
+      "romanization": "dǐao phǒm chék kàp thiim kàwn ná khráp",
+      "syllables": [
+        {
+          "text": "dǐao",
+          "tone": "rising"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "kàp",
+          "tone": "low"
+        },
+        {
+          "text": "thiim",
+          "tone": "mid"
+        },
+        {
+          "text": "kàwn",
+          "tone": "low"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "shortly · I[m] · check · with · team · first · [softener] · [polite-m]",
+      "usage_tip": "Polite, face-saving way to buy time before committing on pricing or dates.",
+      "distractors_en": [
+        "I can approve it today.",
+        "My team already agreed.",
+        "We don't need approval."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "เริ่มสัปดาห์หน้าได้เลยไหมคะ",
+        "romanization": "rôem sàp-daa nâa dâi loei mái khá",
+        "english": "Can we kick off next week?"
+      }
+    },
+    {
+      "id": "m06_p12",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 3,
+      "english": "Could we schedule a follow-up call?",
+      "thai": "ขอนัดคุยกันอีกรอบได้ไหมครับ",
+      "romanization": "khǎw nát khui-kan ìik râwp dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "nát",
+          "tone": "high"
+        },
+        {
+          "text": "khui",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "ìik",
+          "tone": "low"
+        },
+        {
+          "text": "râwp",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · schedule · chat-together · another · round · can · [question] · [polite-m]",
+      "usage_tip": "นัด (nát) means to set an appointment or meeting.",
+      "distractors_en": [
+        "Let's cancel the meeting.",
+        "Everything is finalized.",
+        "Send it by email instead."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p13",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Does tomorrow afternoon work?",
+      "thai": "พรุ่งนี้บ่ายสะดวกไหมครับ",
+      "romanization": "phrûng-níi bàai sà-dùak mái khráp",
+      "syllables": [
+        {
+          "text": "phrûng",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "bàai",
+          "tone": "low"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "dùak",
+          "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "tomorrow · afternoon · convenient · [question] · [polite-m]",
+      "usage_tip": "สะดวก (sà-dùak = convenient) is the polite Thai way to ask if someone is free.",
+      "distractors_en": [
+        "Are you free this morning?",
+        "Let's meet next Friday.",
+        "I'm busy all afternoon."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Project Manager",
+        "thai": "อยากนัดคุยกันวันไหนดีคะ",
+        "romanization": "yàak nát khui-kan wan nǎi dii khá",
+        "english": "Which day would you like to meet?"
+      }
+    },
+    {
+      "id": "m06_p14",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 3,
+      "english": "I'll be there ten minutes early.",
+      "thai": "ผมจะไปถึงก่อนสิบนาทีครับ",
+      "romanization": "phǒm jà pai thǔeng kàwn sìp naa-thii khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "jà",
+          "tone": "low"
+        },
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "thǔeng",
+          "tone": "rising"
+        },
+        {
+          "text": "kàwn",
+          "tone": "low"
+        },
+        {
+          "text": "sìp",
+          "tone": "low"
+        },
+        {
+          "text": "naa",
+          "tone": "mid"
+        },
+        {
+          "text": "thii",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · will · go · arrive · before · ten · minutes · [polite-m]",
+      "usage_tip": "Signals reliability and professionalism.",
+      "distractors_en": [
+        "I'm running ten minutes late.",
+        "I just left the hotel.",
+        "The meeting takes an hour."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m06_p15",
+      "module_id": "m06",
+      "track": "business",
+      "difficulty": 2,
+      "english": "I look forward to working together.",
+      "thai": "ยินดีที่ได้ร่วมงานกันครับ",
+      "romanization": "yin-dii thîi dâi rûam-ngaan kan khráp",
+      "syllables": [
+        {
+          "text": "yin",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "rûam",
+          "tone": "falling"
+        },
+        {
+          "text": "ngaan",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "glad · that · get-to · work-together · each-other · [polite-m]",
+      "usage_tip": "Polished closing line at the end of a productive Bangkok meeting.",
+      "distractors_en": [
+        "Let's review the terms again.",
+        "Thank you for the referral.",
+        "Have a safe flight home."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p01",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 1,
+      "english": "I have a reservation for four.",
+      "thai": "ผมจองโต๊ะไว้สี่ที่ครับ",
+      "romanization": "phǒm jawng tó wái sìi thîi khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "jawng",
+          "tone": "mid"
+        },
+        {
+          "text": "tó",
+          "tone": "high"
+        },
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "sìi",
+          "tone": "low"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · reserve · table · kept · four · seats · [polite-m]",
+      "usage_tip": "ที่ (thîi) counts seats at a restaurant table.",
+      "distractors_en": [
+        "We need a quiet corner.",
+        "Two more people are coming.",
+        "Is there a private room?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Restaurant Host",
+        "thai": "สวัสดีค่ะ จองโต๊ะไว้หรือเปล่าคะ",
+        "romanization": "sà-wàt-dii khâ jawng tó wái rǔe-plào khá",
+        "english": "Good evening, do you have a table reservation?"
+      }
+    },
+    {
+      "id": "m07_p02",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 1,
+      "english": "Please sit wherever you're comfortable.",
+      "thai": "เชิญนั่งตามสบายเลยครับ",
+      "romanization": "choen nâng taam sà-baai loei khráp",
+      "syllables": [
+        {
+          "text": "choen",
+          "tone": "mid"
+        },
+        {
+          "text": "nâng",
+          "tone": "falling"
+        },
+        {
+          "text": "taam",
+          "tone": "mid"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "baai",
+          "tone": "mid"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "invite · sit · as · comfortable · right-ahead · [polite-m]",
+      "usage_tip": "Warm Thai hospitality phrase when hosting clients or guests.",
+      "distractors_en": [
+        "Let's move to another table.",
+        "Please wait outside.",
+        "We should order soon."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p03",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "What do you recommend here?",
+      "thai": "ร้านนี้มีอะไรแนะนำไหมครับ",
+      "romanization": "ráan níi mii à-rai náe-nam mái khráp",
+      "syllables": [
+        {
+          "text": "ráan",
+          "tone": "high"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "náe",
+          "tone": "high"
+        },
+        {
+          "text": "nam",
+          "tone": "mid"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "shop/restaurant · this · have · what · recommend · [question] · [polite-m]",
+      "usage_tip": "Works smoothly with both servers and local business partners.",
+      "distractors_en": [
+        "What is the fastest dish?",
+        "Is this restaurant open late?",
+        "Do you have vegetarian dishes?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Server",
+        "thai": "พร้อมสั่งอาหารหรือยังคะ",
+        "romanization": "phráwm sàng aa-hǎan rǔe-yang khá",
+        "english": "Are you ready to order?"
+      }
+    },
+    {
+      "id": "m07_p04",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Feel free to order whatever you like.",
+      "thai": "สั่งได้เต็มที่เลยนะครับ",
+      "romanization": "sàng dâi tem-thîi loei ná khráp",
+      "syllables": [
+        {
+          "text": "sàng",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "tem",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "order · can · full-extent · right-ahead · [softener] · [polite-m]",
+      "usage_tip": "เต็มที่ (to the fullest) makes you sound genuinely generous as a host.",
+      "distractors_en": [
+        "Let's keep the order light.",
+        "I already ordered for us.",
+        "Let's share one appetizer."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Thai Client",
+        "thai": "ผมสั่งอีกจานได้ไหมครับ",
+        "romanization": "phǒm sàng ìik jaan dâi mái khráp",
+        "english": "Would it be okay if I order one more dish?"
+      }
+    },
+    {
+      "id": "m07_p05",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Do you have any dietary restrictions?",
+      "thai": "มีอะไรที่ไม่ทานไหมครับ",
+      "romanization": "mii à-rai thîi mâi thaan mái khráp",
+      "syllables": [
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "thaan",
+          "tone": "mid"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "have · anything · that · not · eat[polite] · [question] · [polite-m]",
+      "usage_tip": "ทาน (thaan) is the polite dining verb for eat — ideal for client dinners.",
+      "distractors_en": [
+        "Are you allergic to nuts?",
+        "Do you like spicy food?",
+        "Would you like some wine?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p06",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 1,
+      "english": "Cheers!",
+      "thai": "ชนแก้วครับ",
+      "romanization": "chon kâew khráp",
+      "syllables": [
+        {
+          "text": "chon",
+          "tone": "mid"
+        },
+        {
+          "text": "kâew",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "clink · glass · [polite-m]",
+      "usage_tip": "Authentic Thai toast before sipping wine, beer, or iced tea together.",
+      "distractors_en": [
+        "Another drink, please.",
+        "No alcohol for me.",
+        "To your good health."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Business Partner",
+        "thai": "ขอบคุณสำหรับความร่วมมือครับ ชนแก้วครับ",
+        "romanization": "khàwp-khun sǎm-ràp khwaam-rûam-mue khráp chon kâew khráp",
+        "english": "Thank you for the partnership — cheers!"
+      }
+    },
+    {
+      "id": "m07_p07",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Tonight is on me.",
+      "thai": "มื้อนี้ผมเลี้ยงเองครับ",
+      "romanization": "múe níi phǒm líang eng khráp",
+      "syllables": [
+        {
+          "text": "múe",
+          "tone": "high"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "líang",
+          "tone": "high"
+        },
+        {
+          "text": "eng",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "meal · this · I[m] · treat · myself · [polite-m]",
+      "usage_tip": "เลี้ยง (líang = treat/host) is deeply appreciated in Thai business culture.",
+      "distractors_en": [
+        "Let's split the check.",
+        "You can get the next one.",
+        "The company is paying."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "เดี๋ยวช่วยหารนะคะ",
+        "romanization": "dǐao chûai hǎan ná khá",
+        "english": "Let me split the bill with you!"
+      }
+    },
+    {
+      "id": "m07_p08",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Can we get a separate bill?",
+      "thai": "ขอแยกบิลได้ไหมครับ",
+      "romanization": "khǎw yâek bin dâi mái khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "yâek",
+          "tone": "falling"
+        },
+        {
+          "text": "bin",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · separate · bill · can · [question] · [polite-m]",
+      "usage_tip": "Polite, clear way to split drinks or meals with colleagues.",
+      "distractors_en": [
+        "Put it all on one check.",
+        "Can we pay at the counter?",
+        "Is service charge included?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p09",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 3,
+      "english": "Could I get a tax receipt for the company?",
+      "thai": "ขอใบกำกับภาษีด้วยครับ",
+      "romanization": "khǎw bai-kam-kàp phaa-sǐi dûai khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "bai",
+          "tone": "mid"
+        },
+        {
+          "text": "kam",
+          "tone": "mid"
+        },
+        {
+          "text": "kàp",
+          "tone": "low"
+        },
+        {
+          "text": "phaa",
+          "tone": "mid"
+        },
+        {
+          "text": "sǐi",
+          "tone": "rising"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · tax-invoice · also · [polite-m]",
+      "usage_tip": "Essential phrase for corporate expense claims in Thailand.",
+      "distractors_en": [
+        "I don't need a receipt.",
+        "Can you email the receipt?",
+        "Please stamp the parking ticket."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Cashier",
+        "thai": "รับใบเสร็จอย่างเดียวหรือใบกำกับภาษีคะ",
+        "romanization": "ráp bai-sèt yàang diao rǔe bai-kam-kàp phaa-sǐi khá",
+        "english": "Just a regular receipt or a full tax invoice?"
+      }
+    },
+    {
+      "id": "m07_p10",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "How has business been lately?",
+      "thai": "ช่วงนี้ธุรกิจเป็นยังไงบ้างครับ",
+      "romanization": "chûang níi thú-rá-kìt pen yang-ngai bâang khráp",
+      "syllables": [
+        {
+          "text": "chûang",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "thú",
+          "tone": "high"
+        },
+        {
+          "text": "rá",
+          "tone": "high"
+        },
+        {
+          "text": "kìt",
+          "tone": "low"
+        },
+        {
+          "text": "pen",
+          "tone": "mid"
+        },
+        {
+          "text": "yang",
+          "tone": "mid"
+        },
+        {
+          "text": "ngai",
+          "tone": "mid"
+        },
+        {
+          "text": "bâang",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "period · this · business · be · how · somewhat · [polite-m]",
+      "usage_tip": "Natural, warm networking opener over dinner or coffee.",
+      "distractors_en": [
+        "How big is your team?",
+        "When did you start the company?",
+        "Are you expanding abroad?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p11",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Do you come around this area often?",
+      "thai": "มาแถวนี้บ่อยไหมครับ",
+      "romanization": "maa thǎeo níi bòi mái khráp",
+      "syllables": [
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "thǎeo",
+          "tone": "rising"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "bòi",
+          "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "come · area · this · often · [question] · [polite-m]",
+      "usage_tip": "Easy, zero-pressure Bangkok small talk.",
+      "distractors_en": [
+        "Do you live near here?",
+        "Is this your first visit?",
+        "How did you get here?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p12",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "The food here is really impressive.",
+      "thai": "อาหารร้านนี้อร่อยมากเลยครับ",
+      "romanization": "aa-hǎan ráan níi à-ròi mâak loei khráp",
+      "syllables": [
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "hǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "ráan",
+          "tone": "high"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "ròi",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "food · restaurant · this · delicious · very-much · really · [polite-m]",
+      "usage_tip": "Complimenting your Thai host's restaurant choice always lands warmly.",
+      "distractors_en": [
+        "The view here is amazing.",
+        "The service is very fast.",
+        "We should come back again."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Thai Host",
+        "thai": "อาหารที่นี่ถูกปากไหมครับ",
+        "romanization": "aa-hǎan thîi-nîi thùuk-pàak mái khráp",
+        "english": "Does the food here suit your taste?"
+      }
+    },
+    {
+      "id": "m07_p13",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Thank you for hosting me tonight.",
+      "thai": "ขอบคุณที่เลี้ยงข้าวคืนนี้นะครับ",
+      "romanization": "khàwp-khun thîi líang khâao khuen níi ná khráp",
+      "syllables": [
+        {
+          "text": "khàwp",
+          "tone": "low"
+        },
+        {
+          "text": "khun",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "líang",
+          "tone": "high"
+        },
+        {
+          "text": "khâao",
+          "tone": "falling"
+        },
+        {
+          "text": "khuen",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "thank · that · treat · meal · night · this · [softener] · [polite-m]",
+      "usage_tip": "เลี้ยงข้าว literally means treat to rice — the warmest way to thank a host.",
+      "distractors_en": [
+        "Next time it's on me.",
+        "I had a wonderful evening.",
+        "Thanks for the great advice."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p14",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 3,
+      "english": "Let's stay in touch.",
+      "thai": "ไว้ติดต่อกันเรื่อยๆ นะครับ",
+      "romanization": "wái tìt-tàw kan rûeai-rûeai ná khráp",
+      "syllables": [
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "tìt",
+          "tone": "low"
+        },
+        {
+          "text": "tàw",
+          "tone": "low"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "rûeai",
+          "tone": "falling"
+        },
+        {
+          "text": "rûeai",
+          "tone": "falling"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "keep · contact · each-other · steadily · [softener] · [polite-m]",
+      "usage_tip": "Warm professional farewell that leaves the door wide open.",
+      "distractors_en": [
+        "Call me if anything changes.",
+        "I'll visit your office soon.",
+        "Send my regards to your team."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m07_p15",
+      "module_id": "m07",
+      "track": "business",
+      "difficulty": 2,
+      "english": "Have a safe trip back.",
+      "thai": "เดินทางปลอดภัยนะครับ",
+      "romanization": "doen-thaang plàwt-phai ná khráp",
+      "syllables": [
+        {
+          "text": "doen",
+          "tone": "mid"
+        },
+        {
+          "text": "thaang",
+          "tone": "mid"
+        },
+        {
+          "text": "plàwt",
+          "tone": "low"
+        },
+        {
+          "text": "phai",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "travel · safe · [softener] · [polite-m]",
+      "usage_tip": "Heartfelt Thai wish for flights, drives, or heading back to the office.",
+      "distractors_en": [
+        "See you at the airport.",
+        "Text me when you land.",
+        "Enjoy the rest of your trip."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "คืนนี้ขอบคุณมากนะคะ ขอตัวกลับก่อนค่ะ",
+        "romanization": "khuen níi khàwp-khun mâak ná khá khǎw tua klàp kàwn khâ",
+        "english": "Thank you so much for tonight — I'll head home now."
+      }
+    },
+    {
+      "id": "m08_p01",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "How's it going?",
+      "thai": "เป็นยังไงบ้างครับ",
+      "romanization": "pen yang-ngai bâang khráp",
+      "syllables": [
+        {
+          "text": "pen",
+          "tone": "mid"
+        },
+        {
+          "text": "yang",
+          "tone": "mid"
+        },
+        {
+          "text": "ngai",
+          "tone": "mid"
+        },
+        {
+          "text": "bâang",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "be · how · somewhat · [polite-m]",
+      "usage_tip": "Natural everyday Bangkok greeting — warmer and looser than สบายดีไหม.",
+      "distractors_en": [
+        "Where are you going?",
+        "What are you eating?",
+        "Who are you with?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Local Friend",
+        "thai": "อ้าว เป็นยังไงบ้างครับ ไม่ได้เจอกันนานเลย",
+        "romanization": "âao pen yang-ngai bâang khráp mâi dâi joe-kan naan loei",
+        "english": "Oh hey, how's it going? Long time no see!"
+      }
+    },
+    {
+      "id": "m08_p02",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'm from abroad.",
+      "thai": "ผมมาจากต่างประเทศครับ",
+      "romanization": "phǒm maa jàak tàang-prà-thêet khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "maa",
+          "tone": "mid"
+        },
+        {
+          "text": "jàak",
+          "tone": "low"
+        },
+        {
+          "text": "tàang",
+          "tone": "low"
+        },
+        {
+          "text": "prà",
+          "tone": "low"
+        },
+        {
+          "text": "thêet",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · come · from · foreign-country · [polite-m]",
+      "usage_tip": "Easy, polite opener whenever locals ask where you came from.",
+      "distractors_en": [
+        "I grew up in Thailand.",
+        "I travel every month.",
+        "I just got back home."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "มาจากประเทศไหนคะ",
+        "romanization": "maa jàak prà-thêet nǎi khá",
+        "english": "Which country are you from?"
+      }
+    },
+    {
+      "id": "m08_p03",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I'm learning Thai.",
+      "thai": "ผมกำลังเรียนภาษาไทยครับ",
+      "romanization": "phǒm kam-lang rian phaa-sǎa thai khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "kam",
+          "tone": "mid"
+        },
+        {
+          "text": "lang",
+          "tone": "mid"
+        },
+        {
+          "text": "rian",
+          "tone": "mid"
+        },
+        {
+          "text": "phaa",
+          "tone": "mid"
+        },
+        {
+          "text": "sǎa",
+          "tone": "rising"
+        },
+        {
+          "text": "thai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · currently · study · language · Thai · [polite-m]",
+      "usage_tip": "Locals light up when they hear this — expect instant encouragement.",
+      "distractors_en": [
+        "I'm studying Thai cooking.",
+        "I speak a little Thai.",
+        "Thai tones are tricky."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Café Regular",
+        "thai": "พูดภาษาไทยชัดมากเลยค่ะ",
+        "romanization": "phûut phaa-sǎa thai chát mâak loei khâ",
+        "english": "You speak Thai so clearly!"
+      }
+    },
+    {
+      "id": "m08_p04",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I can speak a little Thai.",
+      "thai": "ผมพูดไทยได้นิดหน่อยครับ",
+      "romanization": "phǒm phûut thai dâi nít-nòi khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "phûut",
+          "tone": "falling"
+        },
+        {
+          "text": "thai",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "nít",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · speak · Thai · can · a-little-bit · [polite-m]",
+      "usage_tip": "Humble, disarming reply that keeps conversations flowing naturally.",
+      "distractors_en": [
+        "I can't speak Thai yet.",
+        "I'm fluent in Thai.",
+        "Please speak in English."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p05",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "What's your name?",
+      "thai": "คุณชื่ออะไรครับ",
+      "romanization": "khun chûe à-rai khráp",
+      "syllables": [
+        {
+          "text": "khun",
+          "tone": "mid"
+        },
+        {
+          "text": "chûe",
+          "tone": "falling"
+        },
+        {
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "you · name · what · [polite-m]",
+      "usage_tip": "Thais almost always introduce themselves by their short nickname (ชื่อเล่น).",
+      "distractors_en": [
+        "What's your job?",
+        "Where do you live?",
+        "How old are you?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p06",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "Today is really hot.",
+      "thai": "วันนี้ร้อนมากเลยครับ",
+      "romanization": "wan níi ráwn mâak loei khráp",
+      "syllables": [
+        {
+          "text": "wan",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "ráwn",
+          "tone": "high"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "day · this · hot · very-much · really · [polite-m]",
+      "usage_tip": "Bangkok's universal small-talk champion.",
+      "distractors_en": [
+        "Today is quite chilly.",
+        "The breeze feels great.",
+        "It's super humid tonight."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p07",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "It looks like it's about to rain.",
+      "thai": "ฝนกำลังจะตกครับ",
+      "romanization": "fǒn kam-lang jà tòk khráp",
+      "syllables": [
+        {
+          "text": "fǒn",
+          "tone": "rising"
+        },
+        {
+          "text": "kam",
+          "tone": "mid"
+        },
+        {
+          "text": "lang",
+          "tone": "mid"
+        },
+        {
+          "text": "jà",
+          "tone": "low"
+        },
+        {
+          "text": "tòk",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "rain · currently · will · fall · [polite-m]",
+      "usage_tip": "กำลังจะ means just about to happen — super handy daily structure.",
+      "distractors_en": [
+        "The rain just stopped.",
+        "It rained all morning.",
+        "Did you bring an umbrella?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Coffee Shop Owner",
+        "thai": "ฟ้ามืดมาเลยนะครับ",
+        "romanization": "fáa mûet maa loei ná khráp",
+        "english": "The sky is getting really dark."
+      }
+    },
+    {
+      "id": "m08_p08",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I really love Thailand.",
+      "thai": "ผมชอบเมืองไทยมากครับ",
+      "romanization": "phǒm châwp mueang-thai mâak khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "châwp",
+          "tone": "falling"
+        },
+        {
+          "text": "mueang",
+          "tone": "mid"
+        },
+        {
+          "text": "thai",
+          "tone": "mid"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · like · Thailand · very-much · [polite-m]",
+      "usage_tip": "เมืองไทย (Mueang Thai) is the affectionate everyday word for Thailand.",
+      "distractors_en": [
+        "I really love Thai food.",
+        "I miss my hometown.",
+        "Thailand is very lively."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "ชอบกรุงเทพไหมคะ",
+        "romanization": "châwp krung-thêep mái khá",
+        "english": "Do you like Bangkok?"
+      }
+    },
+    {
+      "id": "m08_p09",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "I really love Thai food.",
+      "thai": "ผมชอบอาหารไทยมากครับ",
+      "romanization": "phǒm châwp aa-hǎan thai mâak khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "châwp",
+          "tone": "falling"
+        },
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "hǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "thai",
+          "tone": "mid"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · like · food · Thai · very-much · [polite-m]",
+      "usage_tip": "Guarantees locals will immediately share their favorite hidden spots.",
+      "distractors_en": [
+        "I love street markets.",
+        "I love Thai coffee.",
+        "I can't eat spicy food."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p10",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Have you been busy lately?",
+      "thai": "ช่วงนี้ยุ่งไหมครับ",
+      "romanization": "chûang níi yûng mái khráp",
+      "syllables": [
+        {
+          "text": "chûang",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "yûng",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "period · this · busy · [question] · [polite-m]",
+      "usage_tip": "Natural catch-up question for friends or colleagues.",
+      "distractors_en": [
+        "Are you tired today?",
+        "When is your day off?",
+        "Did you sleep well?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p11",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Want to go grab a meal together?",
+      "thai": "ไปกินข้าวด้วยกันไหมครับ",
+      "romanization": "pai kin-khâao dûai-kan mái khráp",
+      "syllables": [
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "kin",
+          "tone": "mid"
+        },
+        {
+          "text": "khâao",
+          "tone": "falling"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "go · eat-rice · together · [question] · [polite-m]",
+      "usage_tip": "กินข้าว means eat any meal — Thailand's favorite social invitation.",
+      "distractors_en": [
+        "Want to grab coffee later?",
+        "Have you eaten yet?",
+        "Where should we meet?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Local Friend",
+        "thai": "เย็นนี้ว่างไหมครับ",
+        "romanization": "yen níi wâang mái khráp",
+        "english": "Are you free this evening?"
+      }
+    },
+    {
+      "id": "m08_p12",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Let me know whenever you're free.",
+      "thai": "ว่างเมื่อไหร่บอกผมนะครับ",
+      "romanization": "wâang mûea-rài bàwk phǒm ná khráp",
+      "syllables": [
+        {
+          "text": "wâang",
+          "tone": "falling"
+        },
+        {
+          "text": "mûea",
+          "tone": "falling"
+        },
+        {
+          "text": "rài",
+          "tone": "low"
+        },
+        {
+          "text": "bàwk",
+          "tone": "low"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "free · whenever · tell · me[m] · [softener] · [polite-m]",
+      "usage_tip": "Warm, zero-pressure way to keep social plans relaxed.",
+      "distractors_en": [
+        "I'm free all weekend.",
+        "Let's meet at seven.",
+        "I'll pick you up."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p13",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "I'll message you shortly.",
+      "thai": "เดี๋ยวผมทักไปนะครับ",
+      "romanization": "dǐao phǒm thák pai ná khráp",
+      "syllables": [
+        {
+          "text": "dǐao",
+          "tone": "rising"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "thák",
+          "tone": "high"
+        },
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "shortly · I[m] · message/ping · go · [softener] · [polite-m]",
+      "usage_tip": "ทักไป (thák pai) is the exact everyday Bangkok verb for sending a chat.",
+      "distractors_en": [
+        "Call me tonight.",
+        "I already texted you.",
+        "Did you see my message?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "แอดไลน์แล้วนะคะ",
+        "romanization": "àet laai láew ná khá",
+        "english": "I've added you on LINE!"
+      }
+    },
+    {
+      "id": "m08_p14",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 2,
+      "english": "Thai is really fun.",
+      "thai": "ภาษาไทยสนุกมากครับ",
+      "romanization": "phaa-sǎa thai sà-nùk mâak khráp",
+      "syllables": [
+        {
+          "text": "phaa",
+          "tone": "mid"
+        },
+        {
+          "text": "sǎa",
+          "tone": "rising"
+        },
+        {
+          "text": "thai",
+          "tone": "mid"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "nùk",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "language · Thai · fun · very-much · [polite-m]",
+      "usage_tip": "สนุก (sà-nùk = fun/enjoyable) is a core Thai cultural value.",
+      "distractors_en": [
+        "Thai is quite hard.",
+        "Today was really fun.",
+        "Bangkok is never boring."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m08_p15",
+      "module_id": "m08",
+      "track": "leisure",
+      "difficulty": 1,
+      "english": "See you again next time.",
+      "thai": "ไว้เจอกันใหม่นะครับ",
+      "romanization": "wái joe-kan mài ná khráp",
+      "syllables": [
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "joe",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "mài",
+          "tone": "low"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "keep · meet-each-other · again · [softener] · [polite-m]",
+      "usage_tip": "Warmest all-purpose Thai goodbye for friends.",
+      "distractors_en": [
+        "Nice seeing you today.",
+        "Don't forget to text.",
+        "Have a great weekend."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Local Friend",
+        "thai": "วันนี้สนุกมากเลยครับ",
+        "romanization": "wan níi sà-nùk mâak loei khráp",
+        "english": "Today was so much fun!"
+      }
+    },
+    {
+      "id": "m09_p01",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Excuse me, there's a small mistake.",
+      "thai": "ขอโทษครับ อันนี้น่าจะผิดนิดหน่อยครับ",
+      "romanization": "khǎw-thôot khráp an níi nâa jà phìt nít-nòi khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "thôot",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        },
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "nâa",
+          "tone": "falling"
+        },
+        {
+          "text": "jà",
+          "tone": "low"
+        },
+        {
+          "text": "phìt",
+          "tone": "low"
+        },
+        {
+          "text": "nít",
+          "tone": "high"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "excuse-me · [polite-m] · this · seems · will · wrong · a-little · [polite-m]",
+      "usage_tip": "น่าจะ (seems like) + นิดหน่อย (a bit) solves errors while preserving Thai face (ใจเย็น).",
+      "distractors_en": [
+        "Everything looks correct.",
+        "Can I change my order?",
+        "This is what I asked for."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p02",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I didn't order this item.",
+      "thai": "อันนี้ผมไม่ได้สั่งครับ",
+      "romanization": "an níi phǒm mâi dâi sàng khráp",
+      "syllables": [
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "sàng",
+          "tone": "low"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "item · this · I[m] · not · did · order · [polite-m]",
+      "usage_tip": "Calm, factual phrasing — never raise your voice in Thailand.",
+      "distractors_en": [
+        "I ordered two of these.",
+        "We're still missing one dish.",
+        "Please bring another one."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Server",
+        "thai": "ต้มยำกุ้งได้แล้วค่ะ",
+        "romanization": "tôm-yam kûng dâi láew khâ",
+        "english": "Here is your Tom Yum Goong."
+      }
+    },
+    {
+      "id": "m09_p03",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Could you check the bill again?",
+      "thai": "ช่วยเช็กบิลให้อีกทีได้ไหมครับ",
+      "romanization": "chûai chék bin hâi ìik thii dâi mái khráp",
+      "syllables": [
+        {
+          "text": "chûai",
+          "tone": "falling"
+        },
+        {
+          "text": "chék",
+          "tone": "high"
+        },
+        {
+          "text": "bin",
+          "tone": "mid"
+        },
+        {
+          "text": "hâi",
+          "tone": "falling"
+        },
+        {
+          "text": "ìik",
+          "tone": "low"
+        },
+        {
+          "text": "thii",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "help · check · bill · for-me · one-more · time · can · [question] · [polite-m]",
+      "usage_tip": "อีกที (one more time) keeps the request completely polite and cooperative.",
+      "distractors_en": [
+        "The bill looks fine.",
+        "Can I pay by card?",
+        "Please bring the menu."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p04",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 1,
+      "english": "May I have a receipt, please?",
+      "thai": "ขอใบเสร็จด้วยครับ",
+      "romanization": "khǎw bai-sèt dûai khráp",
+      "syllables": [
+        {
+          "text": "khǎw",
+          "tone": "rising"
+        },
+        {
+          "text": "bai",
+          "tone": "mid"
+        },
+        {
+          "text": "sèt",
+          "tone": "low"
+        },
+        {
+          "text": "dûai",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "ask-for · receipt · also · [polite-m]",
+      "usage_tip": "Useful for taxis, pharmacies, cafés, and travel expenses.",
+      "distractors_en": [
+        "No receipt needed.",
+        "Do you accept cash?",
+        "How much is the deposit?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Cashier",
+        "thai": "เรียบร้อยแล้วค่ะ",
+        "romanization": "rîap-rói láew khâ",
+        "english": "All set and paid!"
+      }
+    },
+    {
+      "id": "m09_p05",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "The air conditioner isn't cold.",
+      "thai": "แอร์ไม่เย็นเลยครับ",
+      "romanization": "ae mâi yen loei khráp",
+      "syllables": [
+        {
+          "text": "ae",
+          "tone": "mid"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "yen",
+          "tone": "mid"
+        },
+        {
+          "text": "loei",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "AC · not · cool · at-all · [polite-m]",
+      "usage_tip": "Helpful in hotel rooms or warm backseats of Bangkok taxis.",
+      "distractors_en": [
+        "The room is too cold.",
+        "Please turn off the AC.",
+        "The remote isn't working."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Front Desk",
+        "thai": "มีอะไรให้ช่างช่วยดูไหมคะ",
+        "romanization": "mii à-rai hâi châang chûai duu mái khá",
+        "english": "Is there anything you need maintenance to check?"
+      }
+    },
+    {
+      "id": "m09_p06",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "The Wi-Fi isn't working.",
+      "thai": "ไวไฟใช้ไม่ได้ครับ",
+      "romanization": "wai-fai chái mâi dâi khráp",
+      "syllables": [
+        {
+          "text": "wai",
+          "tone": "mid"
+        },
+        {
+          "text": "fai",
+          "tone": "mid"
+        },
+        {
+          "text": "chái",
+          "tone": "high"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "Wi-Fi · use · not · can · [polite-m]",
+      "usage_tip": "ใช้ไม่ได้ (can't be used) works for cards, keys, outlets, or Wi-Fi.",
+      "distractors_en": [
+        "What is the Wi-Fi name?",
+        "The connection is super fast.",
+        "Can I reset the router?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p07",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I left my bag behind.",
+      "thai": "ผมลืมกระเป๋าไว้ครับ",
+      "romanization": "phǒm luem krà-pǎo wái khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "luem",
+          "tone": "mid"
+        },
+        {
+          "text": "krà",
+          "tone": "low"
+        },
+        {
+          "text": "pǎo",
+          "tone": "rising"
+        },
+        {
+          "text": "wái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · forget · bag · left-behind · [polite-m]",
+      "usage_tip": "Swap กระเป๋า for มือถือ (phone) or ร่ม (umbrella) in emergencies.",
+      "distractors_en": [
+        "I found this bag.",
+        "Where is lost and found?",
+        "Did anyone turn in keys?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Hotel Staff",
+        "thai": "มีอะไรให้ช่วยไหมครับ",
+        "romanization": "mii à-rai hâi chûai mái khráp",
+        "english": "Is there something I can help you with?"
+      }
+    },
+    {
+      "id": "m09_p08",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 1,
+      "english": "I have a headache.",
+      "thai": "ผมปวดหัวครับ",
+      "romanization": "phǒm pùat hǔa khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "pùat",
+          "tone": "low"
+        },
+        {
+          "text": "hǔa",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · ache · head · [polite-m]",
+      "usage_tip": "ปวด + [body part] works instantly at any Thai pharmacy.",
+      "distractors_en": [
+        "I have a fever.",
+        "I have a sore throat.",
+        "I feel much better."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Pharmacist",
+        "thai": "มีอาการยังไงบ้างคะ",
+        "romanization": "mii aa-kaan yang-ngai bâang khá",
+        "english": "What symptoms are you having?"
+      }
+    },
+    {
+      "id": "m09_p09",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 1,
+      "english": "I have an upset stomach.",
+      "thai": "ผมปวดท้องครับ",
+      "romanization": "phǒm pùat tháwng khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "pùat",
+          "tone": "low"
+        },
+        {
+          "text": "tháwng",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · ache · stomach · [polite-m]",
+      "usage_tip": "High-value travel phrase — Thai pharmacists are remarkably helpful.",
+      "distractors_en": [
+        "I have a cough.",
+        "I need sunscreen.",
+        "I hurt my ankle."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Pharmacist",
+        "thai": "ปวดตรงไหนคะ",
+        "romanization": "pùat trong nǎi khá",
+        "english": "Where does it hurt?"
+      }
+    },
+    {
+      "id": "m09_p10",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Do you have medicine for a cold?",
+      "thai": "มียาแก้หวัดไหมครับ",
+      "romanization": "mii yaa kâe wàt mái khráp",
+      "syllables": [
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "yaa",
+          "tone": "mid"
+        },
+        {
+          "text": "kâe",
+          "tone": "falling"
+        },
+        {
+          "text": "wàt",
+          "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "have · medicine · relieve · cold · [question] · [polite-m]",
+      "usage_tip": "ยาแก้ + [symptom] asks for targeted relief cleanly.",
+      "distractors_en": [
+        "Do you have painkillers?",
+        "How many pills do I take?",
+        "Do I need a prescription?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p11",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I'm allergic to peanuts.",
+      "thai": "ผมแพ้ถั่วลิสงครับ",
+      "romanization": "phǒm pháe thùa-lí-sǒng khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "pháe",
+          "tone": "high"
+        },
+        {
+          "text": "thùa",
+          "tone": "low"
+        },
+        {
+          "text": "lí",
+          "tone": "high"
+        },
+        {
+          "text": "sǒng",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · allergic · peanut · [polite-m]",
+      "usage_tip": "Critical safety phrase — Pad Thai and sauces often include crushed peanuts.",
+      "distractors_en": [
+        "I'm allergic to shellfish.",
+        "I don't eat pork.",
+        "No chili oil, please."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Server",
+        "thai": "แพ้อาหารอะไรไหมคะ",
+        "romanization": "pháe aa-hǎan à-rai mái khá",
+        "english": "Do you have any food allergies?"
+      }
+    },
+    {
+      "id": "m09_p12",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "I'm allergic to seafood.",
+      "thai": "ผมแพ้อาหารทะเลครับ",
+      "romanization": "phǒm pháe aa-hǎan thá-lee khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "pháe",
+          "tone": "high"
+        },
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "hǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "thá",
+          "tone": "high"
+        },
+        {
+          "text": "lee",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · allergic · food · sea · [polite-m]",
+      "usage_tip": "อาหารทะเล literally means sea food — easy to remember.",
+      "distractors_en": [
+        "I love grilled shrimp.",
+        "No fish sauce, please.",
+        "I only eat vegetables."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p13",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 3,
+      "english": "Where is the nearest pharmacy?",
+      "thai": "ร้านขายยาที่ใกล้ที่สุดอยู่ไหนครับ",
+      "romanization": "ráan khǎai-yaa thîi klâi thîi-sùt yùu nǎi khráp",
+      "syllables": [
+        {
+          "text": "ráan",
+          "tone": "high"
+        },
+        {
+          "text": "khǎai",
+          "tone": "rising"
+        },
+        {
+          "text": "yaa",
+          "tone": "mid"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "klâi",
+          "tone": "falling"
+        },
+        {
+          "text": "thîi",
+          "tone": "falling"
+        },
+        {
+          "text": "sùt",
+          "tone": "low"
+        },
+        {
+          "text": "yùu",
+          "tone": "low"
+        },
+        {
+          "text": "nǎi",
+          "tone": "rising"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "shop · sell-medicine · that · near · most · located · where · [polite-m]",
+      "usage_tip": "ใกล้ที่สุด means closest — super useful with hospital, ATM, or BTS.",
+      "distractors_en": [
+        "Where is the nearest hospital?",
+        "Is the pharmacy still open?",
+        "Where is the convenience store?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p14",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Could you help translate this?",
+      "thai": "ช่วยแปลอันนี้ให้หน่อยได้ไหมครับ",
+      "romanization": "chûai plae an níi hâi nòi dâi mái khráp",
+      "syllables": [
+        {
+          "text": "chûai",
+          "tone": "falling"
+        },
+        {
+          "text": "plae",
+          "tone": "mid"
+        },
+        {
+          "text": "an",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "hâi",
+          "tone": "falling"
+        },
+        {
+          "text": "nòi",
+          "tone": "low"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "help · translate · this · for-me · a-bit · can · [question] · [polite-m]",
+      "usage_tip": "Polite way to ask a colleague or friend to read a Thai sign or message.",
+      "distractors_en": [
+        "How do you say this in Thai?",
+        "Can you write that down?",
+        "What does this sign mean?"
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m09_p15",
+      "module_id": "m09",
+      "track": "core",
+      "difficulty": 2,
+      "english": "No worries, take your time.",
+      "thai": "ไม่เป็นไรครับ ไม่ต้องรีบครับ",
+      "romanization": "mâi pen rai khráp mâi tâwng rîip khráp",
+      "syllables": [
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "pen",
+          "tone": "mid"
+        },
+        {
+          "text": "rai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        },
+        {
+          "text": "mâi",
+          "tone": "falling"
+        },
+        {
+          "text": "tâwng",
+          "tone": "falling"
+        },
+        {
+          "text": "rîip",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "not · be · anything · [polite-m] · not · must · rush · [polite-m]",
+      "usage_tip": "Pure ใจเย็น (cool heart) energy — instantly puts people at ease.",
+      "distractors_en": [
+        "Please hurry a little.",
+        "We're running late.",
+        "Let's cancel the order."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Staff",
+        "thai": "ขอโทษที่ให้รอนะคะ กำลังรีบทำให้ค่ะ",
+        "romanization": "khǎw-thôot thîi hâi raw ná khá kam-lang rîip tham hâi khâ",
+        "english": "Sorry for the wait — I'm hurrying to get this done for you."
+      }
+    },
+    {
+      "id": "m10_p01",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Today was really tiring.",
+      "thai": "วันนี้เหนื่อยมากครับ",
+      "romanization": "wan níi nùeai mâak khráp",
+      "syllables": [
+        {
+          "text": "wan",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "nùeai",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "day · this · tired · very-much · [polite-m]",
+      "usage_tip": "Natural evening exhale after a full day of meetings or exploring.",
+      "distractors_en": [
+        "Today was very relaxing.",
+        "I have lots of energy.",
+        "Tomorrow will be busy."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "วันนี้ทำงานเป็นยังไงบ้างคะ",
+        "romanization": "wan níi tham-ngaan pen yang-ngai bâang khá",
+        "english": "How was work today?"
+      }
+    },
+    {
+      "id": "m10_p02",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "I'm starting to feel sleepy.",
+      "thai": "ผมเริ่มง่วงแล้วครับ",
+      "romanization": "phǒm rôem ngûang láew khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "rôem",
+          "tone": "falling"
+        },
+        {
+          "text": "ngûang",
+          "tone": "falling"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · start · sleepy · already · [polite-m]",
+      "usage_tip": "ง่วง (falling tone) means drowsy — soft cue that you're winding down.",
+      "distractors_en": [
+        "I'm wide awake.",
+        "I'm still hungry.",
+        "I just woke up."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p03",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "I'm going to bed now.",
+      "thai": "ผมจะไปนอนแล้วครับ",
+      "romanization": "phǒm jà pai nawn láew khráp",
+      "syllables": [
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "jà",
+          "tone": "low"
+        },
+        {
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "nawn",
+          "tone": "mid"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "I[m] · will · go · sleep · already · [polite-m]",
+      "usage_tip": "Everyday bedtime phrase in conversation or LINE chat.",
+      "distractors_en": [
+        "I'm heading out now.",
+        "I'm taking a shower.",
+        "I'll stay up late."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Local Friend",
+        "thai": "ดึกแล้วนะครับ ยังไม่นอนเหรอครับ",
+        "romanization": "dùek láew ná khráp yang mâi nawn rǒe khráp",
+        "english": "It's getting late — still awake?"
+      }
+    },
+    {
+      "id": "m10_p04",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "It's very late already.",
+      "thai": "ดึกมากแล้วครับ",
+      "romanization": "dùek mâak láew khráp",
+      "syllables": [
+        {
+          "text": "dùek",
+          "tone": "low"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "late-night · very-much · already · [polite-m]",
+      "usage_tip": "ดึก specifically means late at night (unlike สาย, which means late in the morning).",
+      "distractors_en": [
+        "It's still early.",
+        "It's almost noon.",
+        "Time flies so fast."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p05",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Get plenty of rest.",
+      "thai": "พักผ่อนเยอะๆ นะครับ",
+      "romanization": "phák-phàwn yóe-yóe ná khráp",
+      "syllables": [
+        {
+          "text": "phák",
+          "tone": "high"
+        },
+        {
+          "text": "phàwn",
+          "tone": "low"
+        },
+        {
+          "text": "yóe",
+          "tone": "high"
+        },
+        {
+          "text": "yóe",
+          "tone": "high"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "rest-relax · lots-lots · [softener] · [polite-m]",
+      "usage_tip": "Warm, caring sign-off after a busy day with friends or colleagues.",
+      "distractors_en": [
+        "Work hard tomorrow.",
+        "Don't sleep too late.",
+        "Call me in the morning."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Colleague",
+        "thai": "วันนี้เหนื่อยมากเลยค่ะ ขอตัวไปนอนก่อนนะคะ",
+        "romanization": "wan níi nùeai mâak loei khâ khǎw tua pai nawn kàwn ná khá",
+        "english": "I'm exhausted today — going to head to bed first."
+      }
+    },
+    {
+      "id": "m10_p06",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Take good care of yourself.",
+      "thai": "ดูแลตัวเองดีๆ นะครับ",
+      "romanization": "duu-lae tua-eng dii-dii ná khráp",
+      "syllables": [
+        {
+          "text": "duu",
+          "tone": "mid"
+        },
+        {
+          "text": "lae",
+          "tone": "mid"
+        },
+        {
+          "text": "tua",
+          "tone": "mid"
+        },
+        {
+          "text": "eng",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "look-after · yourself · well-well · [softener] · [polite-m]",
+      "usage_tip": "Sincere, gentle closing wish Thais genuinely appreciate.",
+      "distractors_en": [
+        "See you at breakfast.",
+        "Don't forget your charger.",
+        "Let me know if you need help."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p07",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Tonight it's raining softly.",
+      "thai": "คืนนี้ฝนตกเบาๆ ครับ",
+      "romanization": "khuen níi fǒn tòk bao-bao khráp",
+      "syllables": [
+        {
+          "text": "khuen",
+          "tone": "mid"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "fǒn",
+          "tone": "rising"
+        },
+        {
+          "text": "tòk",
+          "tone": "low"
+        },
+        {
+          "text": "bao",
+          "tone": "mid"
+        },
+        {
+          "text": "bao",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "night · this · rain · fall · soft-soft · [polite-m]",
+      "usage_tip": "เบาๆ means gently or softly — great for rain, music, or AC.",
+      "distractors_en": [
+        "It's pouring hard tonight.",
+        "The sky is clear tonight.",
+        "It's windy outside."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p08",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "It's so quiet and peaceful.",
+      "thai": "เงียบสงบดีมากครับ",
+      "romanization": "ngîap sà-ngòp dii mâak khráp",
+      "syllables": [
+        {
+          "text": "ngîap",
+          "tone": "falling"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "ngòp",
+          "tone": "low"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "mâak",
+          "tone": "falling"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "quiet · peaceful · good · very-much · [polite-m]",
+      "usage_tip": "เงียบสงบ describes serene calm after Bangkok's daytime buzz.",
+      "distractors_en": [
+        "This street is very noisy.",
+        "The hotel is crowded.",
+        "The view is bright."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p09",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "The air is cool and comfortable.",
+      "thai": "อากาศเย็นสบายครับ",
+      "romanization": "aa-kàat yen sà-baai khráp",
+      "syllables": [
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "kàat",
+          "tone": "low"
+        },
+        {
+          "text": "yen",
+          "tone": "mid"
+        },
+        {
+          "text": "sà",
+          "tone": "low"
+        },
+        {
+          "text": "baai",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "air/weather · cool · comfortable · [polite-m]",
+      "usage_tip": "เย็นสบาย captures that refreshing evening breeze.",
+      "distractors_en": [
+        "The air is humid.",
+        "It's way too cold.",
+        "The room feels stuffy."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p10",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Could you turn off the lights?",
+      "thai": "ปิดไฟได้ไหมครับ",
+      "romanization": "pìt fai dâi mái khráp",
+      "syllables": [
+        {
+          "text": "pìt",
+          "tone": "low"
+        },
+        {
+          "text": "fai",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "close/off · light · can · [question] · [polite-m]",
+      "usage_tip": "ปิด means close or switch off; เปิด means open or switch on.",
+      "distractors_en": [
+        "Could you turn on the light?",
+        "Close the curtains, please.",
+        "Lock the door, please."
+      ],
+      "dialogue_prompt": null
+    },
+    {
+      "id": "m10_p11",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Let's talk tomorrow.",
+      "thai": "ค่อยคุยกันพรุ่งนี้นะครับ",
+      "romanization": "khôi khui-kan phrûng-níi ná khráp",
+      "syllables": [
+        {
+          "text": "khôi",
+          "tone": "falling"
+        },
+        {
+          "text": "khui",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "phrûng",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "gently-later · talk-together · tomorrow · [softener] · [polite-m]",
+      "usage_tip": "ค่อย softens transitions — lets you wrap up late messages gracefully.",
+      "distractors_en": [
+        "Let's finish this tonight.",
+        "Call me right now.",
+        "We'll talk next week."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "male",
+        "role": "Business Partner",
+        "thai": "รายละเอียดที่เหลือไว้พรุ่งนี้ดีไหมครับ",
+        "romanization": "raai-lá-ìat thîi lǔea wái phrûng-níi dii mái khráp",
+        "english": "Should we leave the remaining details for tomorrow?"
+      }
+    },
+    {
+      "id": "m10_p12",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "See you tomorrow.",
+      "thai": "พรุ่งนี้เจอกันนะครับ",
+      "romanization": "phrûng-níi joe-kan ná khráp",
+      "syllables": [
+        {
+          "text": "phrûng",
+          "tone": "falling"
+        },
+        {
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "joe",
+          "tone": "mid"
+        },
+        {
+          "text": "kan",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "tomorrow · meet-each-other · [softener] · [polite-m]",
+      "usage_tip": "Simple, upbeat evening farewell before a next-day meeting or tour.",
+      "distractors_en": [
+        "See you next month.",
+        "Enjoy your evening.",
+        "Have a good afternoon."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Thai Client",
+        "thai": "พรุ่งนี้เจอกันที่ล็อบบี้เก้าโมงนะคะ",
+        "romanization": "phrûng-níi joe-kan thîi láwp-bîi kâo moong ná khá",
+        "english": "See you in the lobby at nine tomorrow!"
+      }
+    },
+    {
+      "id": "m10_p13",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Get home safely.",
+      "thai": "กลับบ้านดีๆ นะครับ",
+      "romanization": "klàp bâan dii-dii ná khráp",
+      "syllables": [
+        {
+          "text": "klàp",
+          "tone": "low"
+        },
+        {
+          "text": "bâan",
+          "tone": "falling"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "return · home · well-well · [softener] · [polite-m]",
+      "usage_tip": "Super natural Bangkok phrase when parting ways after dinner.",
+      "distractors_en": [
+        "Stay a little longer.",
+        "Did you call a Grab?",
+        "Where is your house?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "รถแกร็บมาถึงแล้วค่ะ ไปก่อนนะคะ",
+        "romanization": "rót kráep maa thǔeng láew khâ pai kàwn ná khá",
+        "english": "My Grab is here — heading off now!"
+      }
+    },
+    {
+      "id": "m10_p14",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 2,
+      "english": "Let me know when you get home.",
+      "thai": "ถึงบ้านแล้วบอกผมนะครับ",
+      "romanization": "thǔeng bâan láew bàwk phǒm ná khráp",
+      "syllables": [
+        {
+          "text": "thǔeng",
+          "tone": "rising"
+        },
+        {
+          "text": "bâan",
+          "tone": "falling"
+        },
+        {
+          "text": "láew",
+          "tone": "high"
+        },
+        {
+          "text": "bàwk",
+          "tone": "low"
+        },
+        {
+          "text": "phǒm",
+          "tone": "rising"
+        },
+        {
+          "text": "ná",
+          "tone": "high"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "arrive · home · already · tell · me[m] · [softener] · [polite-m]",
+      "usage_tip": "Warm, thoughtful phrase you'll hear and use constantly in Thailand.",
+      "distractors_en": [
+        "I just got back to my hotel.",
+        "Call me before you leave.",
+        "Are you almost home?"
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "กำลังนั่งรถกลับบ้านค่ะ",
+        "romanization": "kam-lang nâng rót klàp bâan khâ",
+        "english": "I'm in the car heading home now."
+      }
+    },
+    {
+      "id": "m10_p15",
+      "module_id": "m10",
+      "track": "core",
+      "difficulty": 1,
+      "english": "Sweet dreams.",
+      "thai": "ฝันดีครับ",
+      "romanization": "fǎn dii khráp",
+      "syllables": [
+        {
+          "text": "fǎn",
+          "tone": "rising"
+        },
+        {
+          "text": "dii",
+          "tone": "mid"
+        },
+        {
+          "text": "khráp",
+          "tone": "high"
+        }
+      ],
+      "literal_gloss": "dream · good · [polite-m]",
+      "usage_tip": "Thailand's warmest everyday way to say goodnight — gentle, effortless male Thai.",
+      "distractors_en": [
+        "Good morning.",
+        "Wake up early.",
+        "Have a nice trip."
+      ],
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Local Friend",
+        "thai": "ฝันดีนะคะ",
+        "romanization": "fǎn dii ná khá",
+        "english": "Sweet dreams!"
+      }
+    }
+  ]
+}

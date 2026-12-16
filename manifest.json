@@ -1,0 +1,19 @@
+{
+  "name": "KhrapFlow — Conversational Male Thai",
+  "short_name": "KhrapFlow",
+  "description": "Offline-capable conversational male Thai coach for leisure & business trips in Thailand with 5-tone contours, 2-turn Bangkok dialogues, 3-tier speech coaching, and a live covered-only OLED sleep player.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
