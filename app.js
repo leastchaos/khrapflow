@@ -211,19 +211,18 @@
   let recognition = null;
   let micListening = false;
 
-  // ---- Live OLED Sleep Player State (Web Audio API) ----
+  // ---- Live OLED Sleep Player State (Lock-Screen-Safe Native HTMLAudio) ----
   const sleepCtx = {
     active: false,
     paused: false,
     runToken: 0,
-    audioCtx: null,
-    masterGain: null,
-    rainGain: null,
-    voiceGain: null,
-    rainSource: null,
-    rainBuffer: null,
-    activeVoiceSource: null,
-    bufferCache: new Map(),
+    rainEl: null,
+    voiceEl: null,
+    silentWavUrl: null,
+    rainIsSilent: false,
+    rainFadeInterval: null,
+    abortVoiceResolve: null,
+    prefetchedUrls: new Set(),
     items: [],
     itemIndex: 0,
     startedAt: 0,
@@ -3265,64 +3264,137 @@
     return seq;
   }
 
-  function ensureSleepAudioContext() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!sleepCtx.audioCtx) {
-      const ctx = new AC();
-      const masterGain = ctx.createGain();
-      const rainGain = ctx.createGain();
-      const voiceGain = ctx.createGain();
-      masterGain.gain.value = 1.0;
-      rainGain.gain.value = getBaseRainGain();
-      voiceGain.gain.value = 0.92;
-      rainGain.connect(masterGain);
-      voiceGain.connect(masterGain);
-      masterGain.connect(ctx.destination);
-      sleepCtx.audioCtx = ctx;
-      sleepCtx.masterGain = masterGain;
-      sleepCtx.rainGain = rainGain;
-      sleepCtx.voiceGain = voiceGain;
+  function getSilentKeepaliveWavUrl() {
+    if (sleepCtx.silentWavUrl) return sleepCtx.silentWavUrl;
+    // 1-second silent 8kHz mono 16-bit PCM WAV keeps iOS/Android background MediaSession alive even when rain is muted
+    const sampleRate = 8000;
+    const numSamples = sampleRate;
+    const dataBytes = numSamples * 2;
+    const buf = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(buf);
+    const writeStr = (off, s) => {
+      for (let i = 0; i < s.length; i += 1) view.setUint8(off + i, s.charCodeAt(i));
+    };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataBytes, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataBytes, true);
+    sleepCtx.silentWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    return sleepCtx.silentWavUrl;
+  }
+
+  function ensureSleepAudioElements() {
+    if (!sleepCtx.rainEl) {
+      const r = new Audio();
+      r.loop = true;
+      r.preload = 'auto';
+      r.playsInline = true;
+      try { r.setAttribute('playsinline', ''); } catch {}
+      sleepCtx.rainEl = r;
     }
-    if (sleepCtx.audioCtx.state === 'suspended') {
-      sleepCtx.audioCtx.resume().catch(() => {});
+    if (!sleepCtx.voiceEl) {
+      const v = new Audio();
+      v.loop = false;
+      v.preload = 'auto';
+      v.playsInline = true;
+      v.volume = 0.96;
+      try { v.setAttribute('playsinline', ''); } catch {}
+      sleepCtx.voiceEl = v;
     }
-    return sleepCtx.audioCtx;
+    return { rainEl: sleepCtx.rainEl, voiceEl: sleepCtx.voiceEl };
   }
 
   function getBaseRainGain() {
     const pct = Math.max(0, Math.min(100, Number(prefs.rainVol) || 0));
-    return (pct / 100) * 0.42;
+    return Math.max(0, Math.min(1, (pct / 100) * 0.42));
   }
 
-  async function fetchDecodedAudioBuffer(relUrl) {
-    if (!sleepCtx.audioCtx || !relUrl) return null;
-    const resolvedUrl = normalizeRelativeUrl(relUrl);
-    if (sleepCtx.bufferCache.has(resolvedUrl)) {
-      return sleepCtx.bufferCache.get(resolvedUrl);
+  function stopSleepRainRamp() {
+    if (sleepCtx.rainFadeInterval) {
+      clearInterval(sleepCtx.rainFadeInterval);
+      sleepCtx.rainFadeInterval = null;
     }
-    try {
-      let res = await fetch(resolvedUrl);
-      if (!res.ok) {
-        const baseFallback = stripVariantFromAudioUrl(resolvedUrl);
-        if (baseFallback) res = await fetch(baseFallback);
+  }
+
+  function rampRainVolume(fromVol, toVol, durationMs) {
+    stopSleepRainRamp();
+    const rainEl = sleepCtx.rainEl;
+    if (!rainEl) return;
+    const clamp = (v) => Math.max(0, Math.min(1, Number(v) || 0));
+    const startV = clamp(fromVol);
+    const endV = clamp(toVol);
+    try { rainEl.volume = startV; } catch {}
+    if (durationMs <= 50 || Math.abs(endV - startV) < 0.005) {
+      try { rainEl.volume = endV; } catch {}
+      return;
+    }
+    const startTs = Date.now();
+    sleepCtx.rainFadeInterval = setInterval(() => {
+      if (!sleepCtx.active || !sleepCtx.rainEl) {
+        stopSleepRainRamp();
+        return;
       }
-      if (!res.ok) return null;
-      const arr = await res.arrayBuffer();
-      const buf = await sleepCtx.audioCtx.decodeAudioData(arr);
-      if (sleepCtx.bufferCache.size > 60) {
-        const firstKey = sleepCtx.bufferCache.keys().next().value;
-        sleepCtx.bufferCache.delete(firstKey);
+      const t = Math.min(1, (Date.now() - startTs) / durationMs);
+      try { sleepCtx.rainEl.volume = clamp(startV + (endV - startV) * t); } catch {}
+      if (t >= 1) stopSleepRainRamp();
+    }, 60);
+  }
+
+  function applySleepRainVolume({ fadeInMs = 0 } = {}) {
+    if (!sleepCtx.active || !sleepCtx.rainEl || sleepCtx.inFadeTail) return;
+    const rainEl = sleepCtx.rainEl;
+    const targetVol = getBaseRainGain();
+    const rainUrl = normalizeRelativeUrl('./audio/rain_loop.mp3');
+
+    if (targetVol <= 0.001) {
+      stopSleepRainRamp();
+      const silentUrl = getSilentKeepaliveWavUrl();
+      if (!sleepCtx.rainIsSilent || rainEl.src !== silentUrl) {
+        sleepCtx.rainIsSilent = true;
+        rainEl.src = silentUrl;
+        try { rainEl.volume = 0.01; } catch {}
+        if (!sleepCtx.paused) {
+          const p = rainEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
       }
-      sleepCtx.bufferCache.set(resolvedUrl, buf);
-      return buf;
-    } catch {
-      return null;
+      return;
+    }
+
+    const needsRainSrc = sleepCtx.rainIsSilent || !rainEl.src || !rainEl.src.includes('rain_loop.mp3');
+    if (needsRainSrc) {
+      sleepCtx.rainIsSilent = false;
+      rainEl.src = rainUrl;
+      rainEl.loop = true;
+      if (fadeInMs > 0) {
+        try { rainEl.volume = 0.01; } catch {}
+      } else {
+        try { rainEl.volume = targetVol; } catch {}
+      }
+      if (!sleepCtx.paused) {
+        const p = rainEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      if (fadeInMs > 0) rampRainVolume(0.01, targetVol, fadeInMs);
+    } else if (fadeInMs > 0) {
+      rampRainVolume(rainEl.volume, targetVol, fadeInMs);
+    } else {
+      stopSleepRainRamp();
+      try { rainEl.volume = targetVol; } catch {}
     }
   }
 
   function prefetchSleepItem(item, itemIdx = 0) {
-    if (!item || !item.phrase || item.phrase.is_custom || !sleepCtx.audioCtx) return;
+    if (!item || !item.phrase || item.phrase.is_custom) return;
     const p = item.phrase;
     const vNum = ((itemIdx + (Number(item.pass) || 1)) % AUDIO_REPLY_VARIANTS) + 1;
     const pMax = (p.dialogue_prompt && p.dialogue_prompt.speaker_gender === 'male') ? AUDIO_MALE_PROMPT_VARIANTS : AUDIO_FEMALE_PROMPT_VARIANTS;
@@ -3333,106 +3405,105 @@
       applyVariantToAudioUrl(`./audio/${p.id}_nat.mp3`, vNum),
     ];
     if (p.dialogue_prompt) urls.push(applyVariantToAudioUrl(`./audio/${p.id}_prompt.mp3`, pVar));
-    urls.forEach((u) => {
-      if (!sleepCtx.bufferCache.has(u)) {
-        fetchDecodedAudioBuffer(u).catch(() => {});
+    urls.forEach((raw) => {
+      const resolved = normalizeRelativeUrl(raw);
+      if (sleepCtx.prefetchedUrls.has(resolved)) return;
+      sleepCtx.prefetchedUrls.add(resolved);
+      if (sleepCtx.prefetchedUrls.size > 120) {
+        const oldest = sleepCtx.prefetchedUrls.values().next().value;
+        sleepCtx.prefetchedUrls.delete(oldest);
       }
+      fetch(resolved).catch(() => {});
     });
   }
 
-  async function startSleepRainBed() {
-    const ctx = ensureSleepAudioContext();
-    if (!ctx) return;
-    if (sleepCtx.rainSource) {
-      try { sleepCtx.rainSource.stop(); } catch {}
-      sleepCtx.rainSource = null;
-    }
-    const buf = sleepCtx.rainBuffer || (await fetchDecodedAudioBuffer('./audio/rain_loop.mp3'));
-    if (!buf || !sleepCtx.active) return;
-    sleepCtx.rainBuffer = buf;
-
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.connect(sleepCtx.rainGain);
-
-    // Gentle single fade-in at session start; rainGain then stays 100% STEADY & UNINTERRUPTED!
-    const now = ctx.currentTime;
-    const target = getBaseRainGain();
-    sleepCtx.rainGain.gain.cancelScheduledValues(now);
-    sleepCtx.rainGain.gain.setValueAtTime(0, now);
-    sleepCtx.rainGain.gain.linearRampToValueAtTime(target, now + 1.4);
-    src.start(now);
-    sleepCtx.rainSource = src;
+  function startSleepRainBed() {
+    ensureSleepAudioElements();
+    applySleepRainVolume({ fadeInMs: 1200 });
   }
 
   function sleepDelay(ms, token) {
     return new Promise((resolve) => {
-      const start = Date.now();
+      let elapsed = 0;
+      let lastTs = Date.now();
       const check = () => {
         if (!sleepCtx.active || sleepCtx.runToken !== token) {
           resolve(false);
           return;
         }
+        const now = Date.now();
         if (sleepCtx.paused) {
-          setTimeout(check, 120);
+          lastTs = now;
+          setTimeout(check, 200);
           return;
         }
-        if (Date.now() - start >= ms) {
+        elapsed += Math.max(0, now - lastTs);
+        lastTs = now;
+        if (elapsed >= ms) {
           resolve(true);
         } else {
-          setTimeout(check, Math.min(120, ms - (Date.now() - start)));
+          setTimeout(check, Math.min(200, ms - elapsed));
         }
       };
-      check();
+      setTimeout(check, Math.min(200, ms));
     });
   }
 
   async function playSleepVoiceClip(relUrl, token, fallbackText = null, fallbackLang = 'th-TH') {
     if (!sleepCtx.active || sleepCtx.runToken !== token) return false;
     while (sleepCtx.paused && sleepCtx.active && sleepCtx.runToken === token) {
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 150));
     }
     if (!sleepCtx.active || sleepCtx.runToken !== token) return false;
 
-    const ctx = ensureSleepAudioContext();
-    const buf = (ctx && relUrl) ? await fetchDecodedAudioBuffer(relUrl) : null;
-    if (!sleepCtx.active || sleepCtx.runToken !== token) return false;
-
-    // Unified single AudioContext playback — rain stays 100% continuous & steady,
-    // while each speech buffer gets a silky 15ms linear fade-in/out for zero clicks!
-    if (buf && ctx) {
+    const { voiceEl } = ensureSleepAudioElements();
+    if (relUrl && voiceEl) {
+      const resolvedUrl = normalizeRelativeUrl(relUrl);
       return new Promise((resolve) => {
-        const src = ctx.createBufferSource();
-        const clipGain = ctx.createGain();
-        src.buffer = buf;
-        src.connect(clipGain);
-        clipGain.connect(sleepCtx.voiceGain);
-        sleepCtx.activeVoiceSource = src;
-
-        const now = ctx.currentTime;
-        const dur = Math.max(0.05, buf.duration || 0.5);
-        const fade = Math.min(0.015, dur / 4);
-        clipGain.gain.setValueAtTime(0, now);
-        clipGain.gain.linearRampToValueAtTime(1.0, now + fade);
-        clipGain.gain.setValueAtTime(1.0, Math.max(now + fade, now + dur - fade));
-        clipGain.gain.linearRampToValueAtTime(0, now + dur);
-
         let settled = false;
+        let retriedBase = false;
         const finish = (ok) => {
           if (settled) return;
           settled = true;
-          if (sleepCtx.activeVoiceSource === src) sleepCtx.activeVoiceSource = null;
-          try { clipGain.disconnect(); } catch {}
+          voiceEl.onended = null;
+          voiceEl.onerror = null;
+          if (sleepCtx.abortVoiceResolve === abortFn) sleepCtx.abortVoiceResolve = null;
           resolve(ok);
         };
+        const abortFn = () => finish(false);
+        sleepCtx.abortVoiceResolve = abortFn;
 
-        src.onended = () => finish(sleepCtx.active && sleepCtx.runToken === token);
-        try {
-          src.start(now);
-        } catch {
-          finish(false);
-        }
+        const playSrc = (srcUrl) => {
+          if (settled || !sleepCtx.active || sleepCtx.runToken !== token) {
+            finish(false);
+            return;
+          }
+          voiceEl.onended = () => finish(sleepCtx.active && sleepCtx.runToken === token);
+          voiceEl.onerror = () => {
+            if (!retriedBase) {
+              const baseUrl = stripVariantFromAudioUrl(srcUrl);
+              if (baseUrl && baseUrl !== srcUrl) {
+                retriedBase = true;
+                playSrc(baseUrl);
+                return;
+              }
+            }
+            // Don't stall the overnight loop if a single clip fails to load
+            finish(sleepCtx.active && sleepCtx.runToken === token);
+          };
+          voiceEl.src = srcUrl;
+          try { voiceEl.currentTime = 0; } catch {}
+          const p = voiceEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (!settled && sleepCtx.active && sleepCtx.runToken === token && !sleepCtx.paused) {
+                finish(true);
+              }
+            });
+          }
+        };
+
+        playSrc(resolvedUrl);
       });
     }
 
@@ -3496,13 +3567,34 @@
     }
   }
 
+  function setMediaSessionPlaybackState(state) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = state;
+    } catch {
+      // Ignore
+    }
+  }
+
   function bindMediaSessionHandlers() {
     if (!('mediaSession' in navigator)) return;
     const trySet = (action, handler) => {
       try { navigator.mediaSession.setActionHandler(action, handler); } catch {}
     };
-    trySet('play', () => { if (sleepCtx.active && sleepCtx.paused) toggleSleepPause(); });
+    trySet('play', () => {
+      if (!sleepCtx.active) return;
+      if (sleepCtx.paused) {
+        toggleSleepPause();
+      } else {
+        if (sleepCtx.rainEl && sleepCtx.rainEl.paused) sleepCtx.rainEl.play().catch(() => {});
+        if (sleepCtx.voiceEl && sleepCtx.voiceEl.paused && sleepCtx.voiceEl.src && !sleepCtx.voiceEl.ended) {
+          sleepCtx.voiceEl.play().catch(() => {});
+        }
+        setMediaSessionPlaybackState('playing');
+      }
+    });
     trySet('pause', () => { if (sleepCtx.active && !sleepCtx.paused) toggleSleepPause(); });
+    trySet('stop', () => { if (sleepCtx.active) stopLiveSleepSession(); });
     trySet('previoustrack', () => { if (sleepCtx.active) jumpSleepItem(-1); });
     trySet('nexttrack', () => { if (sleepCtx.active) jumpSleepItem(1); });
   }
@@ -3631,15 +3723,9 @@
     dom.oledThai.textContent = 'ฝันดีนะครับ';
     dom.oledProgressFill.style.width = '100%';
 
-    if (sleepCtx.audioCtx && sleepCtx.rainGain) {
-      const now = sleepCtx.audioCtx.currentTime;
-      try {
-        sleepCtx.rainGain.gain.cancelScheduledValues(now);
-        sleepCtx.rainGain.gain.setValueAtTime(sleepCtx.rainGain.gain.value, now);
-        sleepCtx.rainGain.gain.linearRampToValueAtTime(0, now + fadeSeconds);
-      } catch {
-        // Ignore
-      }
+    if (sleepCtx.rainEl && !sleepCtx.rainIsSilent) {
+      const startVol = Number(sleepCtx.rainEl.volume) || getBaseRainGain();
+      rampRainVolume(startVol, 0, Math.max(1000, fadeSeconds * 1000));
     }
 
     const ok = await sleepDelay(fadeSeconds * 1000, token);
@@ -3666,6 +3752,14 @@
     sleepCtx.runToken += 1;
     sleepCtx.startedAt = Date.now();
     const token = sleepCtx.runToken;
+
+    // Synchronously unlock BOTH native <audio> elements inside the user tap so iOS/Android keep playing when screen locks!
+    const { voiceEl } = ensureSleepAudioElements();
+    voiceEl.src = getSilentKeepaliveWavUrl();
+    const unlockVoice = voiceEl.play();
+    if (unlockVoice && typeof unlockVoice.catch === 'function') unlockVoice.catch(() => {});
+    startSleepRainBed();
+    setMediaSessionPlaybackState('playing');
 
     if (prefs.sleepTimer === '15') sleepCtx.deadlineAt = Date.now() + 15 * 60 * 1000;
     else if (prefs.sleepTimer === '30') sleepCtx.deadlineAt = Date.now() + 30 * 60 * 1000;
@@ -3694,21 +3788,29 @@
     sleepCtx.timerInterval = setInterval(updateOledTimerText, 1000);
     updateOledTimerText();
 
-    await startSleepRainBed();
     prefetchSleepItem(seq[0]);
     if (seq[1]) prefetchSleepItem(seq[1]);
-    if (sleepCtx.active && sleepCtx.runToken === token) {
-      runSleepSequenceLoop(token);
+    // Brief calm lead-in while rain fades in, then begin Pass 1
+    if (await sleepDelay(550, token)) {
+      if (sleepCtx.active && sleepCtx.runToken === token) {
+        runSleepSequenceLoop(token);
+      }
     }
   }
 
   function stopSleepActiveVoice() {
-    if (sleepCtx.activeVoiceSource) {
+    if (sleepCtx.voiceEl) {
       try {
-        sleepCtx.activeVoiceSource.onended = null;
-        sleepCtx.activeVoiceSource.stop();
+        sleepCtx.voiceEl.onended = null;
+        sleepCtx.voiceEl.onerror = null;
+        sleepCtx.voiceEl.pause();
+        sleepCtx.voiceEl.currentTime = 0;
       } catch {}
-      sleepCtx.activeVoiceSource = null;
+    }
+    if (typeof sleepCtx.abortVoiceResolve === 'function') {
+      const fn = sleepCtx.abortVoiceResolve;
+      sleepCtx.abortVoiceResolve = null;
+      fn();
     }
     stopBrowserTts();
   }
@@ -3719,13 +3821,26 @@
     dom.iconOledPause.classList.toggle('hidden', sleepCtx.paused);
     dom.iconOledPlay.classList.toggle('hidden', !sleepCtx.paused);
 
-    if (sleepCtx.audioCtx) {
-      if (sleepCtx.paused) {
-        sleepCtx.audioCtx.suspend().catch(() => {});
-        dom.oledCueStage.textContent = 'Paused';
-      } else {
-        sleepCtx.audioCtx.resume().catch(() => {});
+    if (sleepCtx.paused) {
+      stopSleepRainRamp();
+      if (sleepCtx.rainEl) {
+        try { sleepCtx.rainEl.pause(); } catch {}
       }
+      if (sleepCtx.voiceEl && !sleepCtx.voiceEl.paused) {
+        try { sleepCtx.voiceEl.pause(); } catch {}
+      }
+      setMediaSessionPlaybackState('paused');
+      dom.oledCueStage.textContent = 'Paused';
+    } else {
+      if (sleepCtx.rainEl) {
+        const rp = sleepCtx.rainEl.play();
+        if (rp && typeof rp.catch === 'function') rp.catch(() => {});
+      }
+      if (sleepCtx.voiceEl && sleepCtx.voiceEl.src && !sleepCtx.voiceEl.ended && sleepCtx.voiceEl.currentTime > 0) {
+        const vp = sleepCtx.voiceEl.play();
+        if (vp && typeof vp.catch === 'function') vp.catch(() => {});
+      }
+      setMediaSessionPlaybackState('playing');
     }
   }
 
@@ -3736,9 +3851,12 @@
     sleepCtx.paused = false;
     dom.iconOledPause.classList.remove('hidden');
     dom.iconOledPlay.classList.add('hidden');
-    if (sleepCtx.audioCtx && sleepCtx.audioCtx.state === 'suspended') {
-      sleepCtx.audioCtx.resume().catch(() => {});
+    applySleepRainVolume();
+    if (sleepCtx.rainEl && sleepCtx.rainEl.paused) {
+      const rp = sleepCtx.rainEl.play();
+      if (rp && typeof rp.catch === 'function') rp.catch(() => {});
     }
+    setMediaSessionPlaybackState('playing');
     sleepCtx.itemIndex = Math.max(0, Math.min(sleepCtx.items.length - 1, sleepCtx.itemIndex + delta));
     sleepCtx.runToken += 1;
     runSleepSequenceLoop(sleepCtx.runToken);
@@ -3749,15 +3867,19 @@
     sleepCtx.paused = false;
     sleepCtx.inFadeTail = false;
     sleepCtx.runToken += 1;
+    stopSleepRainRamp();
     if (sleepCtx.timerInterval) {
       clearInterval(sleepCtx.timerInterval);
       sleepCtx.timerInterval = null;
     }
     stopSleepActiveVoice();
-    if (sleepCtx.rainSource) {
-      try { sleepCtx.rainSource.stop(); } catch {}
-      sleepCtx.rainSource = null;
+    if (sleepCtx.rainEl) {
+      try {
+        sleepCtx.rainEl.pause();
+        sleepCtx.rainEl.currentTime = 0;
+      } catch {}
     }
+    setMediaSessionPlaybackState('none');
     releaseSleepWakeLock();
     dom.sleepOverlay.classList.add('hidden');
     document.body.style.overflow = '';
@@ -6195,9 +6317,7 @@
       prefs.rainVol = Number(dom.sliderRainVol.value);
       dom.valRainVol.textContent = `${prefs.rainVol}%`;
       savePrefs();
-      if (sleepCtx.audioCtx && sleepCtx.rainGain && !sleepCtx.inFadeTail) {
-        sleepCtx.rainGain.gain.setTargetAtTime(getBaseRainGain(), sleepCtx.audioCtx.currentTime, 0.08);
-      }
+      applySleepRainVolume();
     });
 
     dom.sliderOledDim.addEventListener('input', () => {
@@ -6215,6 +6335,10 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && sleepCtx.active && !sleepCtx.paused) {
         requestSleepWakeLock();
+        if (sleepCtx.rainEl && sleepCtx.rainEl.paused) {
+          const rp = sleepCtx.rainEl.play();
+          if (rp && typeof rp.catch === 'function') rp.catch(() => {});
+        }
       } else if (document.visibilityState === 'hidden') {
         flushGistPush(true);
       }
