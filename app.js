@@ -25,12 +25,20 @@
   const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
   const GEMINI_TONE_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
   const GEMINI_PACK_MODELS = ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
-  // Flagship native Bangkok Thai TTS (Gemini 3.8 Flash TTS) & cache version
+  // Flagship native Bangkok Thai TTS (Gemini 3.8 Flash TTS) & 6-speaker Bangkok ensemble
   const GEMINI_TTS_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
   const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
   const GEMINI_THAI_MALE_VOICE = 'th-th-storyteller-1';
   const GEMINI_THAI_FEMALE_VOICE = 'th-th-podcaster-1';
-  const AUDIO_ASSET_VERSION = 'g38v1';
+  const GEMINI_THAI_MALE_VARIANTS = ['th-th-storyteller-1', 'voice_z12vtofk5tle', 'voice_uu377vrjs4t0'];
+  const GEMINI_THAI_FEMALE_VARIANTS = ['voice_fh998sydwfnf', 'voice_zhhqrd1gu1za', 'th-th-podcaster-1'];
+  const AUDIO_REPLY_VARIANTS = 2;          // 100% built: v1 Bright Bangkok Male, v2 28yo Conversational Male
+  const AUDIO_FEMALE_PROMPT_VARIANTS = 3;  // 100% built: v1 27yo Bright, v2 34yo Polished, v3 Mature Host
+  const AUDIO_MALE_PROMPT_VARIANTS = 1;    // Top up to 3 after daily TTS quota resets via --include-variants
+  const AUDIO_SPEAKER_VARIANTS = AUDIO_REPLY_VARIANTS;
+  const AUDIO_ASSET_VERSION = 'g38v2';
+  let lastReplyVariant = 0;
+  const lastQuickVariantByUrl = new Map();
   // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)
   const GEMINI_LIVE_MODEL = 'models/gemini-4-live';
   const GEMINI_LIVE_WS_BASE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
@@ -1612,6 +1620,68 @@
     }
   }
 
+  function applyVariantToAudioUrl(url, variantNum = 1) {
+    if (!url) return url;
+    const [pathPart, queryPart] = String(url).split('?');
+    const baseClean = pathPart.replace(/_v[23]\.mp3$/i, '.mp3');
+    const v = Number(variantNum) || 1;
+    const withVar = (v >= 2 && v <= 3 && /_(slow|nat|prompt)\.mp3$/i.test(baseClean))
+      ? baseClean.replace(/\.mp3$/i, `_v${v}.mp3`)
+      : baseClean;
+    return normalizeRelativeUrl(queryPart ? `${withVar}?${queryPart}` : withVar);
+  }
+
+  function stripVariantFromAudioUrl(url) {
+    if (!url) return '';
+    const [pathPart] = String(url).split('?');
+    const stripped = pathPart.replace(/_v[23]\.mp3$/i, '.mp3');
+    return stripped !== pathPart ? normalizeRelativeUrl(stripped) : '';
+  }
+
+  function pickRandomVariant(excludeVariant = 0, maxVariants = AUDIO_REPLY_VARIANTS) {
+    const cap = Math.max(1, Number(maxVariants) || 1);
+    const all = [];
+    for (let i = 1; i <= cap; i += 1) all.push(i);
+    const pool = all.filter((v) => v !== excludeVariant);
+    const src = pool.length > 0 ? pool : all;
+    return src[Math.floor(Math.random() * src.length)];
+  }
+
+  function assignCardVoiceVariants(card, forcedReplyVar = null, forcedPromptVar = null) {
+    if (!card) return { replyVariant: 1, promptVariant: 1 };
+    if (card.audio && !card._baseAudio) {
+      card._baseAudio = { ...card.audio };
+    }
+    const replyVariant = forcedReplyVar || (Math.random() < 0.82 ? pickRandomVariant(lastReplyVariant, AUDIO_REPLY_VARIANTS) : pickRandomVariant(0, AUDIO_REPLY_VARIANTS));
+    lastReplyVariant = replyVariant;
+
+    const dp = card.phrase && card.phrase.dialogue_prompt;
+    const isMaleLocal = Boolean(dp && dp.speaker_gender === 'male');
+    const promptMax = isMaleLocal ? AUDIO_MALE_PROMPT_VARIANTS : AUDIO_FEMALE_PROMPT_VARIANTS;
+    const promptVariant = forcedPromptVar || (isMaleLocal ? pickRandomVariant(replyVariant, promptMax) : pickRandomVariant(0, promptMax));
+
+    if (card._baseAudio && !card._baseAudio.is_custom) {
+      card.audio = {
+        ...card._baseAudio,
+        slow_url: applyVariantToAudioUrl(card._baseAudio.slow_url, replyVariant),
+        natural_url: applyVariantToAudioUrl(card._baseAudio.natural_url, replyVariant),
+        prompt_url: card._baseAudio.prompt_url ? applyVariantToAudioUrl(card._baseAudio.prompt_url, promptVariant) : null,
+      };
+    }
+    return { replyVariant, promptVariant };
+  }
+
+  function cycleCardVoiceVariant() {
+    if (!cardState || !cardState.card) return;
+    const nextVar = ((Number(cardState.voiceVariant) || 1) % AUDIO_SPEAKER_VARIANTS) + 1;
+    const { replyVariant, promptVariant } = assignCardVoiceVariants(cardState.card, nextVar, null);
+    cardState.voiceVariant = replyVariant;
+    cardState.promptVariant = promptVariant;
+    renderCurrentCard();
+    const a = cardState.card.audio || {};
+    playUrl(a.natural_url || a.slow_url, $('#btn-cycle-voice') || $('#btn-play-natural'), null, cardState.card.phrase.thai, 0.94);
+  }
+
   function makeAudioForPhrase(phrase) {
     if (phrase.is_custom) {
       return { slow_url: null, natural_url: null, prompt_url: null, is_custom: true };
@@ -1760,7 +1830,9 @@
     if (apiKey) {
       const myToken = ++customTtsReqToken;
       const isFemale = /[ค่ะคะ]|ดิฉัน|หนู/.test(text);
-      const voice = isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE;
+      const activeVar = Math.max(1, Math.min(AUDIO_SPEAKER_VARIANTS, Number(cardState && cardState.voiceVariant) || pickRandomVariant(0)));
+      const voicePool = isFemale ? GEMINI_THAI_FEMALE_VARIANTS : GEMINI_THAI_MALE_VARIANTS;
+      const voice = voicePool[(activeVar - 1) % voicePool.length] || (isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE);
       const isSlow = rate <= 0.85;
       const cacheKey = `${voice}|${isSlow ? 'slow' : 'nat'}|${text}`;
 
@@ -1905,11 +1977,21 @@
       if (typeof onEnded === 'function') onEnded();
     };
     audioEl.onerror = () => {
+      const baseFallbackUrl = stripVariantFromAudioUrl(resolved);
+      if (baseFallbackUrl && audioEl.src && !audioEl.dataset.retriedBase) {
+        audioEl.dataset.retriedBase = '1';
+        audioEl.src = baseFallbackUrl;
+        const rp = audioEl.play();
+        if (rp && typeof rp.catch === 'function') rp.catch(() => clearPlayingIndicator());
+        return;
+      }
+      delete audioEl.dataset.retriedBase;
       clearPlayingIndicator();
       if (fallbackThaiText) {
         speakNativeGeminiOrBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
       }
     };
+    delete audioEl.dataset.retriedBase;
     const p = audioEl.play();
     if (p && typeof p.catch === 'function') {
       p.catch(() => clearPlayingIndicator());
@@ -3106,7 +3188,11 @@
       return sleepCtx.bufferCache.get(resolvedUrl);
     }
     try {
-      const res = await fetch(resolvedUrl);
+      let res = await fetch(resolvedUrl);
+      if (!res.ok) {
+        const baseFallback = stripVariantFromAudioUrl(resolvedUrl);
+        if (baseFallback) res = await fetch(baseFallback);
+      }
       if (!res.ok) return null;
       const arr = await res.arrayBuffer();
       const buf = await sleepCtx.audioCtx.decodeAudioData(arr);
@@ -3121,11 +3207,18 @@
     }
   }
 
-  function prefetchSleepItem(item) {
+  function prefetchSleepItem(item, itemIdx = 0) {
     if (!item || !item.phrase || item.phrase.is_custom || !sleepCtx.audioCtx) return;
     const p = item.phrase;
-    const urls = [`./audio/en/${p.id}_en.mp3`, `./audio/${p.id}_slow.mp3`, `./audio/${p.id}_nat.mp3`];
-    if (p.dialogue_prompt) urls.push(`./audio/${p.id}_prompt.mp3`);
+    const vNum = ((itemIdx + (Number(item.pass) || 1)) % AUDIO_REPLY_VARIANTS) + 1;
+    const pMax = (p.dialogue_prompt && p.dialogue_prompt.speaker_gender === 'male') ? AUDIO_MALE_PROMPT_VARIANTS : AUDIO_FEMALE_PROMPT_VARIANTS;
+    const pVar = ((itemIdx + (Number(item.pass) || 1)) % pMax) + 1;
+    const urls = [
+      `./audio/en/${p.id}_en.mp3`,
+      applyVariantToAudioUrl(`./audio/${p.id}_slow.mp3`, vNum),
+      applyVariantToAudioUrl(`./audio/${p.id}_nat.mp3`, vNum),
+    ];
+    if (p.dialogue_prompt) urls.push(applyVariantToAudioUrl(`./audio/${p.id}_prompt.mp3`, pVar));
     urls.forEach((u) => {
       if (!sleepCtx.bufferCache.has(u)) {
         fetchDecodedAudioBuffer(u).catch(() => {});
@@ -3361,13 +3454,16 @@
 
       const item = sleepCtx.items[sleepCtx.itemIndex];
       const nextItem = sleepCtx.items[sleepCtx.itemIndex + 1];
-      if (nextItem) prefetchSleepItem(nextItem);
+      if (nextItem) prefetchSleepItem(nextItem, sleepCtx.itemIndex + 1);
       const p = item.phrase;
       const isCustom = Boolean(p.is_custom);
+      const sleepVar = ((sleepCtx.itemIndex + (Number(item.pass) || 1)) % AUDIO_REPLY_VARIANTS) + 1;
+      const sleepPromptMax = (p.dialogue_prompt && p.dialogue_prompt.speaker_gender === 'male') ? AUDIO_MALE_PROMPT_VARIANTS : AUDIO_FEMALE_PROMPT_VARIANTS;
+      const sleepPromptVar = ((sleepCtx.itemIndex + (Number(item.pass) || 1)) % sleepPromptMax) + 1;
       const enUrl = isCustom ? null : `./audio/en/${p.id}_en.mp3`;
-      const slowUrl = isCustom ? null : `./audio/${p.id}_slow.mp3`;
-      const natUrl = isCustom ? null : `./audio/${p.id}_nat.mp3`;
-      const promptUrl = (!isCustom && p.dialogue_prompt) ? `./audio/${p.id}_prompt.mp3` : null;
+      const slowUrl = isCustom ? null : applyVariantToAudioUrl(`./audio/${p.id}_slow.mp3`, sleepVar);
+      const natUrl = isCustom ? null : applyVariantToAudioUrl(`./audio/${p.id}_nat.mp3`, sleepVar);
+      const promptUrl = (!isCustom && p.dialogue_prompt) ? applyVariantToAudioUrl(`./audio/${p.id}_prompt.mp3`, sleepPromptVar) : null;
 
       if (item.kind === 'dialogue' && p.dialogue_prompt) {
         updateOledVisuals(item, `Local (${p.dialogue_prompt.role || 'Bangkok'})`);
@@ -4237,11 +4333,14 @@
     const priorCard = getCardProgress(card.phrase.id);
     const stage = getCardStage(priorCard);
     const isStage1 = stage === 1;
+    const { replyVariant, promptVariant } = assignCardVoiceVariants(card);
 
     cardState = {
       card,
       drillType,
       stage, // 1 = Learn & Echo (reps 0), 2 = Guided Recall (reps 1-2), 3 = Real Reflex (reps >= 3)
+      voiceVariant: replyVariant,
+      promptVariant,
       choices: drillType === 'listen_tap' ? buildChoicesForCard(card) : [],
       selectedIndex: null,
       listenCorrect: null,
@@ -4425,11 +4524,13 @@
     const badgePrefix = ar.autoRated ? '⚡ Auto-rated:' : '✓ Updated:';
     const isLastCard = session && session.index >= session.cards.length - 1;
 
+    const vNum = Number(cardState.voiceVariant) || 1;
     const audioRow = cardState.drillType !== 'listen_tap'
       ? `<div class="speed-row">
           <button type="button" class="speed-btn" id="btn-play-slow" data-audio-url="${esc(audio.slow_url || '')}" data-audio-rate="0.78">🐢 Slow</button>
           <button type="button" class="speed-btn" id="btn-play-natural" data-audio-url="${esc(audio.natural_url || '')}" data-audio-rate="0.94">⚡ Natural</button>
           <button type="button" class="speed-btn" id="btn-shadow-loop">🔁 Shadow Loop</button>
+          <button type="button" class="speed-btn" id="btn-cycle-voice" title="Switch Bangkok native speaker (V)">🎲 Voice ${vNum}/${AUDIO_SPEAKER_VARIANTS}</button>
         </div>`
       : '';
 
@@ -4580,6 +4681,7 @@
           <button type="button" class="speed-btn" id="btn-play-slow" data-audio-url="${esc(audio.slow_url || '')}" data-audio-rate="0.78">🐢 Slow</button>
           <button type="button" class="speed-btn" id="btn-play-natural" data-audio-url="${esc(audio.natural_url || '')}" data-audio-rate="0.94">⚡ Natural</button>
           <button type="button" class="speed-btn" id="btn-shadow-loop">🔁 Shadow Loop</button>
+          <button type="button" class="speed-btn" id="btn-cycle-voice" title="Switch Bangkok native speaker (V)">🎲 Voice ${Number(cardState.voiceVariant) || 1}/${AUDIO_SPEAKER_VARIANTS}</button>
         </div>
 
         <div class="reveal-phonetics">
@@ -4645,6 +4747,7 @@
           <div class="speed-row">
             <button type="button" class="speed-btn" id="btn-play-slow" data-audio-url="${esc(audio.slow_url || '')}" data-audio-rate="0.78">🐢 Slow</button>
             <button type="button" class="speed-btn" id="btn-play-natural" data-audio-url="${esc(audio.natural_url || '')}" data-audio-rate="0.94">⚡ Natural</button>
+            <button type="button" class="speed-btn" id="btn-cycle-voice" title="Switch Bangkok native speaker (V)">🎲 Voice ${Number(cardState.voiceVariant) || 1}/${AUDIO_SPEAKER_VARIANTS}</button>
           </div>
         </div>
 
@@ -5863,7 +5966,11 @@
       }
       const audioBtn = e.target.closest('[data-quick-audio]');
       if (audioBtn) {
-        playUrl(audioBtn.dataset.quickAudio, audioBtn, null, audioBtn.dataset.quickThai || null, 0.94);
+        const rawQuick = audioBtn.dataset.quickAudio || '';
+        const prevV = lastQuickVariantByUrl.get(rawQuick) || 0;
+        const nextV = pickRandomVariant(prevV);
+        if (rawQuick) lastQuickVariantByUrl.set(rawQuick, nextV);
+        playUrl(rawQuick ? applyVariantToAudioUrl(rawQuick, nextV) : '', audioBtn, null, audioBtn.dataset.quickThai || null, 0.94);
       }
     });
 
@@ -5900,7 +6007,11 @@
     dom.sleepBucketsContainer.addEventListener('click', (e) => {
       const audioBtn = e.target.closest('[data-quick-audio]');
       if (audioBtn) {
-        playUrl(audioBtn.dataset.quickAudio, audioBtn, null, audioBtn.dataset.quickThai || null, 0.94);
+        const rawQuick = audioBtn.dataset.quickAudio || '';
+        const prevV = lastQuickVariantByUrl.get(rawQuick) || 0;
+        const nextV = pickRandomVariant(prevV);
+        if (rawQuick) lastQuickVariantByUrl.set(rawQuick, nextV);
+        playUrl(rawQuick ? applyVariantToAudioUrl(rawQuick, nextV) : '', audioBtn, null, audioBtn.dataset.quickThai || null, 0.94);
       }
     });
 
@@ -6162,6 +6273,11 @@
         return;
       }
 
+      if (target.closest('#btn-cycle-voice')) {
+        cycleCardVoiceVariant();
+        return;
+      }
+
       if (target.closest('#btn-shadow-loop')) {
         if (cardState) {
           const a = cardState.card.audio || {};
@@ -6314,6 +6430,12 @@
         } else {
           playUrl(a.natural_url || a.slow_url, $('#btn-play-natural') || $('#btn-audio-orb'), null, cardState.card.phrase.thai, 0.94);
         }
+        return;
+      }
+
+      if (key === 'v') {
+        e.preventDefault();
+        cycleCardVoiceVariant();
         return;
       }
 
