@@ -1186,16 +1186,29 @@
   }
 
   function updateSyncStatusUI() {
+    const fb = window.KhrapFlowFirebase ? window.KhrapFlowFirebase.getStatus() : null;
+    const fbSignedIn = Boolean(fb && fb.signedIn);
     const token = getGistToken();
     const gistId = getGistId();
     const connected = Boolean(token && gistId);
     const lastSync = getGistLastSync();
 
-    // Header chip
+    // Header chip (prioritize Google Firebase Sync when signed in)
     dom.syncStatusChip.classList.remove('sync-local', 'sync-synced', 'sync-syncing', 'sync-offline');
-    if (!connected && gistSyncState !== 'syncing') {
+    if (fbSignedIn) {
+      if (fb.state === 'syncing') {
+        dom.syncStatusChip.classList.add('sync-syncing');
+        dom.syncStatusChip.textContent = 'G · Syncing…';
+      } else if (fb.state === 'offline' || fb.state === 'error') {
+        dom.syncStatusChip.classList.add('sync-offline');
+        dom.syncStatusChip.textContent = fb.state === 'offline' ? 'G · Offline' : 'G · Retry';
+      } else {
+        dom.syncStatusChip.classList.add('sync-synced');
+        dom.syncStatusChip.textContent = 'G · Synced';
+      }
+    } else if (!connected && gistSyncState !== 'syncing') {
       dom.syncStatusChip.classList.add('sync-local');
-      dom.syncStatusChip.textContent = 'Local';
+      dom.syncStatusChip.textContent = 'Sign in';
     } else if (gistSyncState === 'syncing') {
       dom.syncStatusChip.classList.add('sync-syncing');
       dom.syncStatusChip.textContent = '☁️ Syncing…';
@@ -1518,6 +1531,9 @@
   }
 
   function scheduleGistAutoPush() {
+    if (window.KhrapFlowFirebase && typeof window.KhrapFlowFirebase.schedulePush === 'function') {
+      window.KhrapFlowFirebase.schedulePush();
+    }
     if (!getGistToken() || !getGistId()) return;
     gistDirty = true;
     if (gistPushDebounceTimer) clearTimeout(gistPushDebounceTimer);
@@ -1528,6 +1544,9 @@
   }
 
   function flushGistPush(useKeepalive = false) {
+    if (window.KhrapFlowFirebase && typeof window.KhrapFlowFirebase.flushPush === 'function') {
+      window.KhrapFlowFirebase.flushPush();
+    }
     if (gistPushDebounceTimer) {
       clearTimeout(gistPushDebounceTimer);
       gistPushDebounceTimer = null;
@@ -5215,11 +5234,12 @@
       btn.addEventListener('click', () => setTab(btn.dataset.tab));
     });
 
-    // Header Cloud Sync status chip -> jumps to Cloud Sync card in Settings
+    // Header Cloud Sync status chip -> jumps to Google Cloud Sync card in Settings
     dom.syncStatusChip.addEventListener('click', () => {
       setTab('settings');
-      if (dom.cloudSyncCard && typeof dom.cloudSyncCard.scrollIntoView === 'function') {
-        dom.cloudSyncCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = $('#firebase-sync-card') || dom.cloudSyncCard;
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
 
@@ -5480,13 +5500,23 @@
       const val = dom.inputGeminiKey.value.trim();
       setGeminiKey(val);
       syncSettingsInputs();
-      showToast(val ? 'Gemini key saved locally on this device.' : 'Gemini key cleared.', 'success');
+      const fbSynced = window.KhrapFlowFirebase && window.KhrapFlowFirebase.getStatus().signedIn;
+      if (fbSynced) window.KhrapFlowFirebase.syncGeminiKey(val);
+      showToast(
+        val
+          ? (fbSynced ? 'Gemini key saved & synced to your private Google account.' : 'Gemini key saved locally on this device.')
+          : 'Gemini key cleared.',
+        'success'
+      );
     });
 
     dom.btnClearGeminiKey.addEventListener('click', () => {
       setGeminiKey('');
       dom.inputGeminiKey.value = '';
       syncSettingsInputs();
+      if (window.KhrapFlowFirebase && window.KhrapFlowFirebase.getStatus().signedIn) {
+        window.KhrapFlowFirebase.syncGeminiKey('');
+      }
       showToast('Gemini key cleared from this device.', 'info');
     });
 
@@ -5783,6 +5813,49 @@
       updateSyncStatusUI();
     }
   }
+
+  // Expose clean bridge for ./firebase-sync.js (ES module)
+  window.__khrapflowBridge = {
+    buildLocalPayload: () => buildGistPayload(),
+    getGeminiKey: () => getGeminiKey(),
+    applyRemoteGeminiKey: (keyVal) => {
+      setGeminiKey(keyVal || '');
+      syncSettingsInputs();
+    },
+    applyRemoteState: async (remoteParsed) => {
+      if (!remoteParsed || typeof remoteParsed !== 'object') return { localHadNewer: false };
+      const remoteProg = (remoteParsed.progress && remoteParsed.progress.cards)
+        ? remoteParsed.progress
+        : remoteParsed;
+      const localProg = loadStandaloneProgress();
+      const localCustom = loadCustomMissions();
+      const remoteCustom = remoteParsed.custom_missions || { modules: [], phrases: [] };
+      const { progress, customMissions, localHadNewer } = mergeProgressData(
+        localProg,
+        remoteProg,
+        localCustom,
+        remoteCustom
+      );
+      saveStandaloneProgress(progress);
+      saveCustomMissions(customMissions);
+      if (remoteParsed.settings && typeof remoteParsed.settings === 'object') {
+        const rs = remoteParsed.settings;
+        if (typeof rs.autoPlay === 'boolean') prefs.autoPlay = rs.autoPlay;
+        if (typeof rs.autoRecord === 'boolean') prefs.autoRecord = rs.autoRecord;
+        if (typeof rs.showThai === 'boolean') prefs.showThai = rs.showThai;
+        if (typeof rs.pauseTimer === 'boolean') prefs.pauseTimer = rs.pauseTimer;
+        if (typeof rs.startSlow === 'boolean') prefs.slowNew = rs.startSlow;
+        if (typeof rs.sleepAutoFill === 'boolean') prefs.sleepAutoFill = rs.sleepAutoFill;
+        if (Number.isFinite(Number(rs.sleepRainVol))) prefs.rainVol = Number(rs.sleepRainVol);
+        if (Number.isFinite(Number(rs.sleepDim))) prefs.oledDim = Number(rs.sleepDim);
+        savePrefs();
+      }
+      await refreshState(true);
+      return { localHadNewer };
+    },
+    onFirebaseStatusChange: () => updateSyncStatusUI(),
+    showToast: (msg, type) => showToast(msg, type),
+  };
 
   init();
 })();

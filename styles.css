@@ -3848,3 +3848,79 @@ kbd {
   font-family: var(--font-mono);
   color: var(--accent);
 }
+
+
+/* ==========================================================================
+   Firebase Google Sign-In Card
+   ========================================================================== */
+
+.firebase-sync-card {
+  border-color: rgba(52, 211, 153, 0.34);
+  background: linear-gradient(160deg, rgba(16, 26, 40, 0.96), rgba(14, 20, 33, 0.98));
+}
+
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.btn-google:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.fb-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+}
+
+.fb-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fb-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fb-user-email {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fb-user-sub {
+  font-size: 11.5px;
+  color: var(--success);
+}
