@@ -46,6 +46,7 @@
         </nav>
 
         <div class="header-meta">
+          <button type="button" id="sync-status-chip" class="sync-chip sync-local" title="Cloud Sync settings">Local</button>
           <span id="streak-badge" class="streak-pill" title="Active practice streak">Day 1</span>
         </div>
       </div>
@@ -99,7 +100,7 @@
             <span class="kpi-label">Covered</span>
             <div class="kpi-value-row">
               <span id="kpi-covered" class="kpi-value">0</span>
-              <span id="kpi-total" class="kpi-denom">/ 150</span>
+              <span id="kpi-total" class="kpi-denom">/ 180</span>
             </div>
             <div class="mini-bar"><div id="kpi-covered-bar" class="mini-bar-fill" style="width: 0%"></div></div>
           </div>
@@ -174,17 +175,28 @@
           </div>
         </div>
 
-        <!-- Strict Guarantee Banner -->
-        <div class="guarantee-banner">
+        <!-- Sleep Queue Policy Banner + Auto-Fill Toggle -->
+        <div class="guarantee-banner" id="sleep-policy-banner">
           <div class="guarantee-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
             </svg>
           </div>
           <div class="guarantee-copy">
-            <strong>Covered-Only Guarantee — 0 unlearned spoilers</strong>
-            <span>Uncovered phrases are never injected into your bedtime audio. Only active drilled phrases enter tonight's sleep queue.</span>
+            <strong id="sleep-policy-title">Covered-First Sleep Queue — Auto-fills to 12 from next chapter</strong>
+            <span id="sleep-policy-desc">Your covered lessons always play first (Weak 2× → Today → Review). Gently tops up to 12 phrases from your next mission while you’re getting started (toggleable).</span>
           </div>
+        </div>
+
+        <div class="sleep-autofill-bar">
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Auto-fill from next chapter (min 12 phrases)</span>
+              <span class="toggle-desc">On = tops up short queues with Next Chapter Preview · Off = strict covered-only</span>
+            </div>
+            <input type="checkbox" id="opt-sleep-autofill" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
         </div>
 
         <!-- Sleep Empty State (shown when covered == 0) -->
@@ -220,7 +232,7 @@
             <button type="button" id="btn-start-live-sleep" class="btn-primary btn-full btn-sleep-live">
               <span>🌙 Start Live Bedtime Sleep Session</span>
             </button>
-            <p class="sleep-live-note">Instant OLED dark mode · 3-pass covered-only recall · warm rain auto-ducks under voice · lock-screen controls.</p>
+            <p class="sleep-live-note">Instant OLED dark mode · 3-pass bedtime recall · continuous steady warm rain (zero cutoffs) · lock-screen controls.</p>
           </div>
 
           <!-- Optional Local Python Server Render Controls (ONLY visible when connected to local server) -->
@@ -333,6 +345,39 @@
           </label>
         </div>
 
+        <!-- Private GitHub Gist Cloud Sync (Phone <-> PC <-> Antigravity) -->
+        <div id="cloud-sync-card" class="settings-card cloud-sync-card">
+          <div class="settings-title-row">
+            <h3 class="card-section-title">☁️ Cloud Sync (Private GitHub Gist)</h3>
+            <span id="gist-sync-status" class="key-status-pill">Local only</span>
+          </div>
+          <p class="ai-key-privacy">
+            Auto-syncs progress &amp; telemetry privately across your phone, PC, and Antigravity using a <strong>secret Gist</strong> (<code>public: false</code>). Token stays <strong>only in your browser</strong> <code>localStorage</code> — never uploaded to any repo.
+            Create a free <code>gist</code>-only token at <a class="inline-link" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=KhrapFlow+Sync" target="_blank" rel="noopener noreferrer">GitHub Token Settings ↗</a>.
+          </p>
+
+          <label class="field-label" for="input-gist-token">GitHub Token (gist scope only)</label>
+          <div class="key-input-row">
+            <input type="password" id="input-gist-token" class="text-input" placeholder="Paste personal gist-only GitHub token..." autocomplete="off" spellcheck="false" aria-label="GitHub Gist token">
+            <button type="button" id="btn-toggle-gist-vis" class="btn-ghost-sm" aria-label="Toggle GitHub token visibility">Show</button>
+          </div>
+
+          <label class="field-label" for="input-gist-id">Private Gist ID <span class="label-opt">(optional — auto-created if blank)</span></label>
+          <div class="key-input-row">
+            <input type="text" id="input-gist-id" class="text-input" placeholder="Leave blank to create new, or paste Gist ID..." autocomplete="off" spellcheck="false" aria-label="Private Gist ID">
+            <button type="button" id="btn-copy-gist-id" class="btn-ghost-sm hidden" title="Copy Gist ID">Copy ID</button>
+          </div>
+
+          <div id="gist-sync-meta" class="sync-meta-line hidden"></div>
+
+          <div class="key-actions-row">
+            <button type="button" id="btn-gist-connect" class="btn-primary btn-sm-primary">Connect &amp; Sync</button>
+            <button type="button" id="btn-gist-sync-now" class="btn-secondary hidden">Sync Now</button>
+            <button type="button" id="btn-copy-gist-link" class="btn-ghost-sm hidden" title="Copy phone setup link with Gist ID only (no token)">Copy #gist Link</button>
+            <button type="button" id="btn-gist-disconnect" class="btn-ghost-sm hidden">Disconnect</button>
+          </div>
+        </div>
+
         <!-- Optional Personal Gemini API Key (Local-Only) -->
         <div class="settings-card ai-key-card">
           <div class="settings-title-row">
@@ -409,7 +454,7 @@
               <span>Reset Progress</span>
             </button>
           </div>
-          <p class="shortcuts-note">Desktop shortcuts in drills: <kbd>1</kbd>–<kbd>4</kbd> choose / rate · <kbd>Space</kbd> reveal or replay · <kbd>R</kbd> replay · <kbd>S</kbd> slow · <kbd>T</kbd> Thai script</p>
+          <p class="shortcuts-note">Desktop shortcuts in drills: <kbd>1</kbd>–<kbd>4</kbd> choose answer · <kbd>Space</kbd>/<kbd>Enter</kbd> check or next card · <kbd>R</kbd> replay · <kbd>S</kbd> slow · <kbd>T</kbd> Thai script</p>
         </div>
       </section>
     </main>

@@ -15,6 +15,11 @@
   const PROGRESS_KEY = 'khrapflow_progress_v1';
   const CUSTOM_MISSIONS_KEY = 'khrapflow_custom_missions_v1';
   const GEMINI_KEY_STORAGE = 'khrapflow_gemini_key';
+  const GIST_TOKEN_STORAGE = 'khrapflow_gist_token';
+  const GIST_ID_STORAGE = 'khrapflow_gist_id';
+  const GIST_LAST_SYNC_STORAGE = 'khrapflow_gist_last_sync';
+  const GIST_FILENAME = 'khrapflow_progress.json';
+  const GITHUB_GISTS_API = 'https://api.github.com/gists';
 
   // Verified live Gemini Flash multimodal audio models (fallback order)
   const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3-flash-preview'];
@@ -30,6 +35,7 @@
     sleepTimer: 'full', // 'full' | '15' | '30' | 'loop'
     rainVol: 48,        // 0..100
     oledDim: 72,        // 20..100
+    sleepAutoFill: true, // Top up to min 12 phrases from next chapter (covered always first!)
   };
 
   const TONE_META = {
@@ -54,7 +60,13 @@
   // ---- Drill Session State ----
   let session = null;
   let cardState = null;
-  let isSubmittingReview = false;
+
+  // ---- Private GitHub Gist Cloud Sync State ----
+  let gistSyncState = 'local'; // 'local' | 'syncing' | 'synced' | 'offline'
+  let gistSyncError = '';
+  let gistPushDebounceTimer = null;
+  let gistDirty = false;
+  let gistSyncInFlight = false;
 
   // ---- Local Server Nightly Polling (server mode only) ----
   let nightlyPollTimer = null;
@@ -108,6 +120,7 @@
 
   const dom = {
     globalAlert: $('#global-alert'),
+    syncStatusChip: $('#sync-status-chip'),
     streakBadge: $('#streak-badge'),
     desktopSleepDot: $('#desktop-sleep-dot'),
     mobileSleepDot: $('#mobile-sleep-dot'),
@@ -136,6 +149,9 @@
     btnOpenCustomPack: $('#btn-open-custom-pack'),
 
     // Sleep Tab
+    sleepPolicyTitle: $('#sleep-policy-title'),
+    sleepPolicyDesc: $('#sleep-policy-desc'),
+    optSleepAutofill: $('#opt-sleep-autofill'),
     sleepEmptyState: $('#sleep-empty-state'),
     sleepReadyContent: $('#sleep-ready-content'),
     btnSleepStartDrill: $('#btn-sleep-start-drill'),
@@ -193,6 +209,17 @@
     prefShowThai: $('#pref-show-thai'),
     prefPauseTimer: $('#pref-pause-timer'),
     prefSlowNew: $('#pref-slow-new'),
+    cloudSyncCard: $('#cloud-sync-card'),
+    gistSyncStatus: $('#gist-sync-status'),
+    inputGistToken: $('#input-gist-token'),
+    btnToggleGistVis: $('#btn-toggle-gist-vis'),
+    inputGistId: $('#input-gist-id'),
+    btnCopyGistId: $('#btn-copy-gist-id'),
+    gistSyncMeta: $('#gist-sync-meta'),
+    btnGistConnect: $('#btn-gist-connect'),
+    btnGistSyncNow: $('#btn-gist-sync-now'),
+    btnCopyGistLink: $('#btn-copy-gist-link'),
+    btnGistDisconnect: $('#btn-gist-disconnect'),
     geminiKeyStatus: $('#gemini-key-status'),
     inputGeminiKey: $('#input-gemini-key'),
     btnToggleKeyVis: $('#btn-toggle-key-vis'),
@@ -271,6 +298,59 @@
       const cleaned = String(key || '').trim();
       if (cleaned) localStorage.setItem(GEMINI_KEY_STORAGE, cleaned);
       else localStorage.removeItem(GEMINI_KEY_STORAGE);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function getGistToken() {
+    try {
+      return (localStorage.getItem(GIST_TOKEN_STORAGE) || '').trim();
+    } catch {
+      return '';
+    }
+  }
+
+  function setGistToken(token) {
+    try {
+      const cleaned = String(token || '').trim();
+      if (cleaned) localStorage.setItem(GIST_TOKEN_STORAGE, cleaned);
+      else localStorage.removeItem(GIST_TOKEN_STORAGE);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function getGistId() {
+    try {
+      return (localStorage.getItem(GIST_ID_STORAGE) || '').trim();
+    } catch {
+      return '';
+    }
+  }
+
+  function setGistId(id) {
+    try {
+      const cleaned = String(id || '').trim();
+      if (cleaned) localStorage.setItem(GIST_ID_STORAGE, cleaned);
+      else localStorage.removeItem(GIST_ID_STORAGE);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function getGistLastSync() {
+    try {
+      return (localStorage.getItem(GIST_LAST_SYNC_STORAGE) || '').trim();
+    } catch {
+      return '';
+    }
+  }
+
+  function setGistLastSync(iso) {
+    try {
+      if (iso) localStorage.setItem(GIST_LAST_SYNC_STORAGE, iso);
+      else localStorage.removeItem(GIST_LAST_SYNC_STORAGE);
     } catch {
       // Ignore
     }
@@ -489,8 +569,10 @@
       cards: {},
       streak_days: 0,
       last_active_date: null,
+      daily_counts: {},
     });
     if (!data.cards || typeof data.cards !== 'object') data.cards = {};
+    if (!data.daily_counts || typeof data.daily_counts !== 'object') data.daily_counts = {};
     return data;
   }
 
@@ -596,7 +678,79 @@
     };
   }
 
-  function applyStandaloneReview(phraseId, rating, drillType, spokeAloud) {
+  // ========================================================================
+  // Smart Automatic Recall Rating Engine (Zero Manual Self-Judging Friction)
+  // ========================================================================
+
+  function computeAutoRating(m, drillType) {
+    const responseMs = Math.max(100, Math.round(Number(m.responseMs) || 0));
+    const sec = (responseMs / 1000).toFixed(1);
+    const replays = Number(m.replays) || 0;
+    const usedSlow = Boolean(m.usedSlow);
+    const hintUsed = Boolean(m.hintUsed);
+    const wrongTaps = Number(m.wrongTaps) || 0;
+    const forgotClicked = Boolean(m.forgotClicked);
+    const speechVerdict = m.speechVerdict || null;
+    const aiToneScore = (m.aiToneScore !== null && m.aiToneScore !== undefined && Number.isFinite(Number(m.aiToneScore)))
+      ? Math.max(0, Math.min(10, Math.round(Number(m.aiToneScore))))
+      : null;
+
+    if (drillType === 'listen_tap') {
+      if (wrongTaps > 0) {
+        return { rating: 'again', reason: 'Missed first tap', autoRated: true };
+      }
+      if (responseMs <= 3500 && replays === 0 && !usedSlow && !hintUsed) {
+        return { rating: 'easy', reason: `Fast ear reflex (${sec}s)`, autoRated: true };
+      }
+      if (responseMs <= 7500 && replays <= 1 && !usedSlow && !hintUsed) {
+        return { rating: 'good', reason: `Solid recall (${sec}s)`, autoRated: true };
+      }
+      const extraNote = usedSlow ? 'used slow' : (replays > 1 ? `${replays} replays` : 'extra time');
+      return { rating: 'hard', reason: `Needed ${extraNote} (${sec}s)`, autoRated: true };
+    }
+
+    // dialogue_reply & speak_recall
+    if (forgotClicked) {
+      return { rating: 'again', reason: 'Needed answer reveal', autoRated: true };
+    }
+
+    if (aiToneScore !== null) {
+      if (aiToneScore >= 9 && !hintUsed && replays === 0) {
+        return { rating: 'easy', reason: `AI tone ${aiToneScore}/10 (${sec}s)`, autoRated: true };
+      }
+      if (aiToneScore >= 7 && !hintUsed) {
+        return { rating: 'good', reason: `AI tone ${aiToneScore}/10`, autoRated: true };
+      }
+      if (aiToneScore >= 5 || hintUsed) {
+        return { rating: 'hard', reason: `AI tone ${aiToneScore}/10${hintUsed ? ', used hint' : ''}`, autoRated: true };
+      }
+      return { rating: 'again', reason: `AI tone ${aiToneScore}/10 — retry`, autoRated: true };
+    }
+
+    if (speechVerdict) {
+      if (speechVerdict === 'pass' && !hintUsed && responseMs <= 6500 && replays === 0) {
+        return { rating: 'easy', reason: `th-TH pass (${sec}s)`, autoRated: true };
+      }
+      if (speechVerdict === 'pass') {
+        return { rating: 'good', reason: `th-TH pass (${sec}s)`, autoRated: true };
+      }
+      if (speechVerdict === 'close') {
+        return { rating: 'hard', reason: `th-TH close (${sec}s)`, autoRated: true };
+      }
+      return { rating: 'again', reason: `th-TH retry (${sec}s)`, autoRated: true };
+    }
+
+    if (responseMs <= 4500 && !hintUsed && replays === 0 && !usedSlow) {
+      return { rating: 'easy', reason: `Fast recall (${sec}s, no hints)`, autoRated: true };
+    }
+    if (responseMs <= 9000 && !hintUsed && replays <= 1) {
+      return { rating: 'good', reason: `${sec}s, no hints`, autoRated: true };
+    }
+    const hardNote = hintUsed ? 'used hint' : (replays > 1 ? `${replays} replays` : 'extra recall time');
+    return { rating: 'hard', reason: `${sec}s, ${hardNote}`, autoRated: true };
+  }
+
+  function applyStandaloneReview(phraseId, rating, drillType, spokeAloud, telemetry = {}, baseCardSnapshot = null, isOverride = false) {
     const prog = loadStandaloneProgress();
     const now = new Date();
     const nowIso = now.toISOString();
@@ -615,7 +769,16 @@
       prog.last_active_date = todayKey;
     }
 
-    const existing = prog.cards[phraseId] || {
+    if (!prog.daily_counts || typeof prog.daily_counts !== 'object') prog.daily_counts = {};
+    if (!isOverride) {
+      prog.daily_counts[todayKey] = (Number(prog.daily_counts[todayKey]) || 0) + 1;
+    }
+
+    const baseSource = isOverride && baseCardSnapshot !== undefined
+      ? baseCardSnapshot
+      : prog.cards[phraseId];
+
+    const existing = baseSource || {
       covered: false,
       covered_at: null,
       reps: 0,
@@ -628,6 +791,13 @@
       spoke_count: 0,
       listen_correct: 0,
       listen_total: 0,
+      last_response_ms: null,
+      avg_response_ms: null,
+      hint_count: 0,
+      replay_count: 0,
+      auto_rated: true,
+      last_auto_reason: '',
+      last_ai_tone_score: null,
     };
 
     let reps = existing.reps || 0;
@@ -641,7 +811,7 @@
       reps = 0;
       ease = Math.max(1.3, Number((ease - 0.2).toFixed(2)));
       intervalDays = 0.01;
-      dueMs = now.getTime() + 10 * 60 * 1000; // 10 min
+      dueMs = now.getTime() + 10 * 60 * 1000;
     } else if (rating === 'hard') {
       reps += 1;
       ease = Math.max(1.3, Number((ease - 0.15).toFixed(2)));
@@ -653,11 +823,30 @@
       intervalDays = reps === 1 ? 3 : Math.max(4, Number((intervalDays * ease * 1.3).toFixed(1)));
       dueMs = now.getTime() + intervalDays * 86400000;
     } else {
-      // good
       reps += 1;
       intervalDays = reps === 1 ? 1 : (reps === 2 ? 3 : Number((intervalDays * ease).toFixed(1)));
       dueMs = now.getTime() + intervalDays * 86400000;
     }
+
+    const respMs = Number.isFinite(Number(telemetry.last_response_ms))
+      ? Math.max(0, Math.round(Number(telemetry.last_response_ms)))
+      : (existing.last_response_ms ?? null);
+
+    let avgRespMs = existing.avg_response_ms ?? null;
+    if (respMs !== null) {
+      const priorReviews = Math.max(0, (existing.reps || 0) + (existing.lapses || 0));
+      if (avgRespMs !== null && Number.isFinite(Number(avgRespMs)) && priorReviews > 0) {
+        avgRespMs = Math.round(((Number(avgRespMs) * priorReviews) + respMs) / (priorReviews + 1));
+      } else {
+        avgRespMs = respMs;
+      }
+    }
+
+    const hintDelta = telemetry.hint_used ? 1 : (Number(telemetry.hint_count_delta) || 0);
+    const replayDelta = Math.max(0, Number(telemetry.replay_count_delta) || 0);
+    const aiScore = (telemetry.last_ai_tone_score !== undefined && telemetry.last_ai_tone_score !== null)
+      ? Number(telemetry.last_ai_tone_score)
+      : (existing.last_ai_tone_score ?? null);
 
     const updated = {
       ...existing,
@@ -673,6 +862,13 @@
       spoke_count: (existing.spoke_count || 0) + (spokeAloud ? 1 : 0),
       listen_total: (existing.listen_total || 0) + (drillType === 'listen_tap' ? 1 : 0),
       listen_correct: (existing.listen_correct || 0) + (drillType === 'listen_tap' && rating !== 'again' ? 1 : 0),
+      last_response_ms: respMs,
+      avg_response_ms: avgRespMs,
+      hint_count: (existing.hint_count || 0) + hintDelta,
+      replay_count: (existing.replay_count || 0) + replayDelta,
+      auto_rated: telemetry.auto_rated !== undefined ? Boolean(telemetry.auto_rated) : true,
+      last_auto_reason: String(telemetry.last_auto_reason || ''),
+      last_ai_tone_score: aiScore,
     };
 
     prog.cards[phraseId] = updated;
@@ -685,6 +881,439 @@
       stats: computed.stats,
       nightly_preview: computed.nightly_preview,
     };
+  }
+
+  // ========================================================================
+  // Automatic Private GitHub Gist Cloud Sync (Phone <-> PC <-> Antigravity)
+  // ========================================================================
+
+  function computeStreakFromDates(dailyCounts, fallbackStreak = 0) {
+    const keys = Object.keys(dailyCounts || {}).filter((k) => (Number(dailyCounts[k]) || 0) > 0).sort();
+    if (keys.length === 0) return fallbackStreak || 0;
+    const today = localDateKey();
+    const yesterday = localDateKey(new Date(Date.now() - 86400000));
+    const latest = keys[keys.length - 1];
+    if (latest !== today && latest !== yesterday) return 0;
+
+    let streak = 1;
+    for (let i = keys.length - 1; i > 0; i -= 1) {
+      const a = new Date(`${keys[i]}T00:00:00`);
+      const b = new Date(`${keys[i - 1]}T00:00:00`);
+      const diff = Math.round((a - b) / 86400000);
+      if (diff === 1) streak += 1;
+      else break;
+    }
+    return Math.max(streak, latest === today ? (fallbackStreak || 0) : streak);
+  }
+
+  function parseIsoMs(iso) {
+    if (!iso) return 0;
+    const ms = new Date(iso).getTime();
+    return Number.isNaN(ms) ? 0 : ms;
+  }
+
+  function mergeProgressData(localProg, remoteProg, localCustom, remoteCustom) {
+    const lCards = (localProg && localProg.cards) || {};
+    const rCards = (remoteProg && remoteProg.cards) || {};
+    const mergedCards = {};
+    const allIds = new Set([...Object.keys(lCards), ...Object.keys(rCards)]);
+    let localHadNewer = false;
+
+    for (const id of allIds) {
+      const a = lCards[id];
+      const b = rCards[id];
+      if (a && !b) {
+        mergedCards[id] = { ...a };
+        localHadNewer = true;
+      } else if (!a && b) {
+        mergedCards[id] = { ...b };
+      } else if (a && b) {
+        const ta = parseIsoMs(a.last_reviewed_at || a.covered_at);
+        const tb = parseIsoMs(b.last_reviewed_at || b.covered_at);
+        let winner = a;
+        let loser = b;
+        if (tb > ta) {
+          winner = b;
+          loser = a;
+        } else if (ta > tb) {
+          localHadNewer = true;
+        } else {
+          // Tie-break by max reps -> max lapses -> max spoke_count
+          const scoreA = (a.reps || 0) * 1000 + (a.lapses || 0) * 10 + (a.spoke_count || 0);
+          const scoreB = (b.reps || 0) * 1000 + (b.lapses || 0) * 10 + (b.spoke_count || 0);
+          if (scoreB > scoreA) {
+            winner = b;
+            loser = a;
+          } else if (scoreA > scoreB) {
+            localHadNewer = true;
+          }
+        }
+        const earliestCovered = (a.covered_at && b.covered_at)
+          ? (parseIsoMs(a.covered_at) <= parseIsoMs(b.covered_at) ? a.covered_at : b.covered_at)
+          : (a.covered_at || b.covered_at || null);
+        mergedCards[id] = {
+          ...loser,
+          ...winner,
+          covered: Boolean(a.covered || b.covered),
+          covered_at: earliestCovered,
+          hint_count: Math.max(Number(a.hint_count) || 0, Number(b.hint_count) || 0),
+          replay_count: Math.max(Number(a.replay_count) || 0, Number(b.replay_count) || 0),
+        };
+      }
+    }
+
+    const lDaily = (localProg && localProg.daily_counts) || {};
+    const rDaily = (remoteProg && remoteProg.daily_counts) || {};
+    const mergedDaily = { ...rDaily };
+    for (const [k, v] of Object.entries(lDaily)) {
+      const lv = Number(v) || 0;
+      const rv = Number(mergedDaily[k]) || 0;
+      if (lv > rv) localHadNewer = true;
+      mergedDaily[k] = Math.max(lv, rv);
+    }
+
+    const dates = [localProg && localProg.last_active_date, remoteProg && remoteProg.last_active_date, ...Object.keys(mergedDaily)].filter(Boolean).sort();
+    const lastActive = dates.length > 0 ? dates[dates.length - 1] : null;
+    const streakDays = computeStreakFromDates(
+      mergedDaily,
+      Math.max(Number(localProg && localProg.streak_days) || 0, Number(remoteProg && remoteProg.streak_days) || 0)
+    );
+
+    // Merge custom missions by id
+    const modById = new Map();
+    const phrById = new Map();
+    const rMods = (remoteCustom && remoteCustom.modules) || [];
+    const lMods = (localCustom && localCustom.modules) || [];
+    rMods.forEach((m) => { if (m && m.id) modById.set(m.id, m); });
+    lMods.forEach((m) => {
+      if (m && m.id) {
+        if (!modById.has(m.id)) localHadNewer = true;
+        modById.set(m.id, m);
+      }
+    });
+    const rPhrs = (remoteCustom && remoteCustom.phrases) || [];
+    const lPhrs = (localCustom && localCustom.phrases) || [];
+    rPhrs.forEach((p) => { if (p && p.id) phrById.set(p.id, p); });
+    lPhrs.forEach((p) => {
+      if (p && p.id) {
+        if (!phrById.has(p.id)) localHadNewer = true;
+        phrById.set(p.id, p);
+      }
+    });
+
+    return {
+      progress: {
+        cards: mergedCards,
+        streak_days: streakDays,
+        last_active_date: lastActive,
+        daily_counts: mergedDaily,
+      },
+      customMissions: {
+        modules: Array.from(modById.values()),
+        phrases: Array.from(phrById.values()),
+      },
+      localHadNewer,
+    };
+  }
+
+  function buildGistPayload() {
+    const prog = backendMode === 'server' && appState && appState.progress
+      ? appState.progress
+      : loadStandaloneProgress();
+    return {
+      version: 1,
+      app: 'KhrapFlow',
+      updated_at: new Date().toISOString(),
+      cards: prog.cards || {},
+      streak_days: prog.streak_days || (appState && appState.stats && appState.stats.streak_days) || 0,
+      last_active_date: prog.last_active_date || localDateKey(),
+      daily_counts: prog.daily_counts || {},
+      custom_missions: loadCustomMissions(),
+    };
+  }
+
+  function gistHeaders(token) {
+    return {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+  }
+
+  function updateSyncStatusUI() {
+    const token = getGistToken();
+    const gistId = getGistId();
+    const connected = Boolean(token && gistId);
+    const lastSync = getGistLastSync();
+
+    // Header chip
+    dom.syncStatusChip.classList.remove('sync-local', 'sync-synced', 'sync-syncing', 'sync-offline');
+    if (!connected && gistSyncState !== 'syncing') {
+      dom.syncStatusChip.classList.add('sync-local');
+      dom.syncStatusChip.textContent = 'Local';
+    } else if (gistSyncState === 'syncing') {
+      dom.syncStatusChip.classList.add('sync-syncing');
+      dom.syncStatusChip.textContent = '☁️ Syncing…';
+    } else if (gistSyncState === 'offline') {
+      dom.syncStatusChip.classList.add('sync-offline');
+      dom.syncStatusChip.textContent = '☁️ Offline';
+    } else {
+      dom.syncStatusChip.classList.add('sync-synced');
+      dom.syncStatusChip.textContent = '☁️ Synced';
+    }
+
+    // Settings Cloud Sync card
+    if (dom.gistSyncStatus) {
+      dom.gistSyncStatus.classList.toggle('configured', connected && gistSyncState !== 'offline');
+      if (gistSyncState === 'syncing') dom.gistSyncStatus.textContent = 'Syncing…';
+      else if (connected && gistSyncState === 'offline') dom.gistSyncStatus.textContent = 'Offline';
+      else if (connected) dom.gistSyncStatus.textContent = 'Connected';
+      else if (gistId) dom.gistSyncStatus.textContent = 'Gist ID set — add token';
+      else dom.gistSyncStatus.textContent = 'Local only';
+    }
+
+    if (dom.btnCopyGistId) dom.btnCopyGistId.classList.toggle('hidden', !gistId);
+    if (dom.btnCopyGistLink) dom.btnCopyGistLink.classList.toggle('hidden', !gistId);
+    if (dom.btnGistSyncNow) dom.btnGistSyncNow.classList.toggle('hidden', !connected);
+    if (dom.btnGistDisconnect) dom.btnGistDisconnect.classList.toggle('hidden', !token && !gistId);
+
+    if (dom.gistSyncMeta) {
+      if (gistSyncError) {
+        dom.gistSyncMeta.textContent = gistSyncError;
+        dom.gistSyncMeta.classList.add('error');
+        dom.gistSyncMeta.classList.remove('hidden');
+      } else if (connected && lastSync) {
+        dom.gistSyncMeta.textContent = `Private Gist ${gistId.slice(0, 10)}… · Last synced ${formatDateTime(lastSync)}`;
+        dom.gistSyncMeta.classList.remove('error');
+        dom.gistSyncMeta.classList.remove('hidden');
+      } else {
+        dom.gistSyncMeta.classList.add('hidden');
+      }
+    }
+  }
+
+  function parseGistHashOnLoad() {
+    // Only accept non-secret Gist ID in #gist=<id> (NEVER tokens in URLs!)
+    const hash = String(location.hash || '').trim();
+    const m = hash.match(/^#?gist=([a-fA-F0-9]{8,64})$/);
+    if (!m) return;
+    const incomingId = m[1];
+    if (incomingId && incomingId !== getGistId()) {
+      setGistId(incomingId);
+      if (dom.inputGistId) dom.inputGistId.value = incomingId;
+      if (!getGistToken()) {
+        showToast('Gist ID loaded — paste your gist-only token in Settings to sync.', 'info');
+      }
+    }
+  }
+
+  async function gistPush(useKeepalive = false) {
+    const token = getGistToken();
+    const gistId = getGistId();
+    if (!token || !gistId) return false;
+
+    gistSyncState = 'syncing';
+    gistSyncError = '';
+    updateSyncStatusUI();
+
+    try {
+      const payload = buildGistPayload();
+      const res = await fetch(`${GITHUB_GISTS_API}/${encodeURIComponent(gistId)}`, {
+        method: 'PATCH',
+        headers: gistHeaders(token),
+        keepalive: Boolean(useKeepalive),
+        body: JSON.stringify({
+          files: {
+            [GIST_FILENAME]: {
+              content: JSON.stringify(payload, null, 2),
+            },
+          },
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`GitHub Gist push failed (${res.status})`);
+      }
+      gistDirty = false;
+      gistSyncState = 'synced';
+      setGistLastSync(new Date().toISOString());
+      updateSyncStatusUI();
+      return true;
+    } catch (err) {
+      gistSyncState = 'offline';
+      gistSyncError = err.message || 'Sync push failed (offline). Will retry on next drill.';
+      updateSyncStatusUI();
+      return false;
+    }
+  }
+
+  async function gistPullAndMerge(pushBackIfNewer = true) {
+    const token = getGistToken();
+    const gistId = getGistId();
+    if (!token || !gistId || gistSyncInFlight) return false;
+
+    gistSyncInFlight = true;
+    gistSyncState = 'syncing';
+    gistSyncError = '';
+    updateSyncStatusUI();
+
+    try {
+      const res = await fetch(`${GITHUB_GISTS_API}/${encodeURIComponent(gistId)}`, {
+        method: 'GET',
+        headers: gistHeaders(token),
+      });
+      if (!res.ok) {
+        throw new Error(`Could not fetch Gist (${res.status}). Check token gist scope & Gist ID.`);
+      }
+      const data = await res.json();
+      const fileObj = data && data.files && (data.files[GIST_FILENAME] || Object.values(data.files)[0]);
+      let remoteParsed = null;
+      if (fileObj && fileObj.content) {
+        try {
+          remoteParsed = JSON.parse(fileObj.content);
+        } catch {
+          remoteParsed = null;
+        }
+      }
+
+      if (remoteParsed && typeof remoteParsed === 'object') {
+        const remoteProg = (remoteParsed.progress && remoteParsed.progress.cards)
+          ? remoteParsed.progress
+          : remoteParsed;
+        const localProg = loadStandaloneProgress();
+        const localCustom = loadCustomMissions();
+        const remoteCustom = remoteParsed.custom_missions || { modules: [], phrases: [] };
+
+        const { progress, customMissions, localHadNewer } = mergeProgressData(
+          localProg,
+          remoteProg,
+          localCustom,
+          remoteCustom
+        );
+        saveStandaloneProgress(progress);
+        saveCustomMissions(customMissions);
+        await refreshState(true);
+
+        if (pushBackIfNewer && localHadNewer) {
+          gistSyncInFlight = false;
+          return await gistPush(false);
+        }
+      } else if (pushBackIfNewer) {
+        gistSyncInFlight = false;
+        return await gistPush(false);
+      }
+
+      gistDirty = false;
+      gistSyncState = 'synced';
+      setGistLastSync(new Date().toISOString());
+      updateSyncStatusUI();
+      return true;
+    } catch (err) {
+      gistSyncState = 'offline';
+      gistSyncError = err.message || 'Cloud sync offline.';
+      updateSyncStatusUI();
+      return false;
+    } finally {
+      gistSyncInFlight = false;
+    }
+  }
+
+  async function gistConnectOrSync() {
+    const token = (dom.inputGistToken.value || '').trim();
+    const enteredId = (dom.inputGistId.value || '').trim();
+    if (!token) {
+      showToast('Paste a GitHub token with gist scope first.', 'error');
+      return;
+    }
+
+    setGistToken(token);
+    if (enteredId) setGistId(enteredId);
+
+    gistSyncState = 'syncing';
+    gistSyncError = '';
+    updateSyncStatusUI();
+
+    try {
+      if (!enteredId) {
+        // Auto-create a private secret Gist (public: false)
+        const payload = buildGistPayload();
+        const res = await fetch(GITHUB_GISTS_API, {
+          method: 'POST',
+          headers: gistHeaders(token),
+          body: JSON.stringify({
+            description: 'KhrapFlow Conversational Thai Progress (Private Sync)',
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(payload, null, 2),
+              },
+            },
+          }),
+        });
+        if (!res.ok) {
+          throw new Error(`Could not create private Gist (${res.status}). Ensure token has "gist" scope.`);
+        }
+        const created = await res.json();
+        if (!created || !created.id) {
+          throw new Error('GitHub returned no Gist ID.');
+        }
+        setGistId(created.id);
+        dom.inputGistId.value = created.id;
+        gistDirty = false;
+        gistSyncState = 'synced';
+        setGistLastSync(new Date().toISOString());
+        updateSyncStatusUI();
+        showToast('Private secret Gist created & synced!', 'success');
+      } else {
+        const ok = await gistPullAndMerge(true);
+        if (ok) {
+          await gistPush(false);
+          showToast('Cloud sync connected & merged!', 'success');
+        }
+      }
+    } catch (err) {
+      gistSyncState = 'offline';
+      gistSyncError = err.message || 'Gist connection failed.';
+      updateSyncStatusUI();
+      showToast(gistSyncError, 'error');
+    }
+  }
+
+  function gistDisconnect() {
+    if (gistPushDebounceTimer) {
+      clearTimeout(gistPushDebounceTimer);
+      gistPushDebounceTimer = null;
+    }
+    setGistToken('');
+    setGistId('');
+    setGistLastSync('');
+    gistDirty = false;
+    gistSyncState = 'local';
+    gistSyncError = '';
+    dom.inputGistToken.value = '';
+    dom.inputGistId.value = '';
+    updateSyncStatusUI();
+    showToast('Cloud sync disconnected. Local progress stays safe.', 'info');
+  }
+
+  function scheduleGistAutoPush() {
+    if (!getGistToken() || !getGistId()) return;
+    gistDirty = true;
+    if (gistPushDebounceTimer) clearTimeout(gistPushDebounceTimer);
+    gistPushDebounceTimer = setTimeout(() => {
+      gistPushDebounceTimer = null;
+      if (gistDirty) gistPush(false);
+    }, 1500);
+  }
+
+  function flushGistPush(useKeepalive = false) {
+    if (gistPushDebounceTimer) {
+      clearTimeout(gistPushDebounceTimer);
+      gistPushDebounceTimer = null;
+    }
+    if (gistDirty && getGistToken() && getGistId()) {
+      gistPush(useKeepalive);
+    }
   }
 
   function makeAudioForPhrase(phrase) {
@@ -1219,8 +1848,13 @@
           text: `${pct}% match${heardNote}`,
           verdict: { cls: verdict, label },
         };
+        cardState.speechVerdict = verdict;
         stopMic();
-        renderCurrentCard();
+        if (!cardState.revealed) {
+          handleRevealAndAutoRate(false);
+        } else {
+          recomputeAutoRatingInPlace();
+        }
       };
 
       recognition.onerror = (event) => {
@@ -1370,6 +2004,15 @@
 
       cardState.aiCoachLoading = false;
       cardState.aiCoachResult = result;
+      if (result && Number.isFinite(Number(result.score_10))) {
+        cardState.aiToneScore = Math.max(0, Math.min(10, Math.round(Number(result.score_10))));
+        if (!cardState.revealed) {
+          handleRevealAndAutoRate(false);
+          return;
+        }
+        recomputeAutoRatingInPlace();
+        return;
+      }
       renderCurrentCard();
     } catch (err) {
       cardState.aiCoachLoading = false;
@@ -1497,12 +2140,16 @@
   }
 
   // ========================================================================
-  // Live Covered-Only OLED Sleep Player (Web Audio API — Zero PC Needed!)
+  // Live OLED Sleep Player (Unified Single AudioContext — Steady Uninterrupted Rain!)
   // ========================================================================
 
-  function buildCoveredSleepSequence() {
-    if (!appState || !appState.nightly_preview) return [];
-    const buckets = appState.nightly_preview.buckets || {};
+  const SLEEP_MIN_TOPUP_PHRASES = 12;
+
+  function getEffectiveSleepPlan() {
+    if (!appState) {
+      return { weak: [], today: [], review: [], preview: [], coveredCount: 0, totalCount: 0, estimatedMinutes: 0 };
+    }
+    const buckets = (appState.nightly_preview && appState.nightly_preview.buckets) || {};
     const cards = (appState.progress && appState.progress.cards) || {};
 
     const resolveCoveredOnly = (arr) => {
@@ -1510,7 +2157,6 @@
       for (const raw of arr || []) {
         const id = typeof raw === 'string' ? raw : (raw && (raw.id || raw.phrase_id));
         if (!id) continue;
-        // Double-check strict covered-only invariant!
         const pr = cards[id];
         if (!pr || !pr.covered) continue;
         const full = phraseMap.get(id);
@@ -1523,8 +2169,8 @@
     const today = resolveCoveredOnly(buckets.today);
     const review = resolveCoveredOnly(buckets.review);
 
-    const uniqueCovered = [];
     const seen = new Set();
+    const uniqueCovered = [];
     for (const p of [...weak, ...today, ...review]) {
       if (!seen.has(p.id)) {
         seen.add(p.id);
@@ -1532,25 +2178,85 @@
       }
     }
 
-    if (uniqueCovered.length === 0) return [];
+    // Optional Auto-fill from next chapter (min 12 phrases, default ON; covered phrases ALWAYS first!)
+    const preview = [];
+    if (prefs.sleepAutoFill && uniqueCovered.length < SLEEP_MIN_TOPUP_PHRASES) {
+      const modules = [...((appState.curriculum && appState.curriculum.modules) || [])].sort((a, b) => a.order - b.order);
+      const allPhrases = (appState.curriculum && appState.curriculum.phrases) || [];
+      const need = SLEEP_MIN_TOPUP_PHRASES - uniqueCovered.length;
+
+      for (const mod of modules) {
+        if (preview.length >= need) break;
+        const modPhrases = allPhrases.filter((p) => p.module_id === mod.id);
+        for (const p of modPhrases) {
+          if (preview.length >= need) break;
+          if (!seen.has(p.id) && !(cards[p.id] && cards[p.id].covered)) {
+            seen.add(p.id);
+            preview.push(p);
+          }
+        }
+      }
+    }
+
+    const totalCount = uniqueCovered.length + preview.length;
+    const estMinutes = totalCount > 0
+      ? Math.max(4, Math.round((totalCount * 34 + weak.length * 14 + 180) / 60))
+      : 0;
+
+    return {
+      weak,
+      today,
+      review,
+      preview,
+      uniqueCovered,
+      coveredCount: uniqueCovered.length,
+      previewCount: preview.length,
+      totalCount,
+      estimatedMinutes: estMinutes,
+    };
+  }
+
+  function buildCoveredSleepSequence() {
+    const plan = getEffectiveSleepPlan();
+    if (plan.totalCount === 0) return [];
 
     const seq = [];
+    const allOrdered = [...plan.uniqueCovered, ...plan.preview];
 
-    // Pass 1: Weak -> Today -> Review (+ 2nd recall pass of Weak spots)
-    const pass1List = weak.length > 0 ? [...weak, ...today, ...review, ...weak] : [...today, ...review];
-    for (const phrase of pass1List) {
-      seq.push({ pass: 1, passTitle: 'Pass 1 · Deep Consolidation', kind: 'standard', phrase });
+    // Pass 1: Covered phrases FIRST (Weak -> Today -> Review + Weak 2nd pass), then Next Chapter Preview
+    const pass1Covered = plan.weak.length > 0
+      ? [...plan.weak, ...plan.today, ...plan.review, ...plan.weak]
+      : [...plan.today, ...plan.review];
+
+    for (const phrase of pass1Covered) {
+      seq.push({ pass: 1, passTitle: 'Pass 1 · Covered Consolidation', kind: 'standard', isPreview: false, phrase });
+    }
+    for (const phrase of plan.preview) {
+      seq.push({ pass: 1, passTitle: 'Pass 1 · Next Chapter Preview', kind: 'standard', isPreview: true, phrase });
     }
 
-    // Pass 2: Covered 2-Turn Bangkok Dialogues
-    const dialogueCovered = uniqueCovered.filter((p) => Boolean(p.dialogue_prompt));
-    for (const phrase of dialogueCovered) {
-      seq.push({ pass: 2, passTitle: 'Pass 2 · 2-Turn Bangkok Dialogues', kind: 'dialogue', phrase });
+    // Pass 2: 2-Turn Bangkok Dialogues (covered first, then preview)
+    for (const phrase of allOrdered.filter((p) => Boolean(p.dialogue_prompt))) {
+      const isPreview = plan.preview.some((x) => x.id === phrase.id);
+      seq.push({
+        pass: 2,
+        passTitle: isPreview ? 'Pass 2 · Preview Dialogue' : 'Pass 2 · 2-Turn Bangkok Dialogues',
+        kind: 'dialogue',
+        isPreview,
+        phrase,
+      });
     }
 
-    // Pass 3: Whisper-Calm Recall
-    for (const phrase of uniqueCovered) {
-      seq.push({ pass: 3, passTitle: 'Pass 3 · Whisper-Calm Recall', kind: 'whisper', phrase });
+    // Pass 3: Whisper-Calm Recall (covered first, then preview)
+    for (const phrase of allOrdered) {
+      const isPreview = plan.preview.some((x) => x.id === phrase.id);
+      seq.push({
+        pass: 3,
+        passTitle: isPreview ? 'Pass 3 · Next Chapter Whisper' : 'Pass 3 · Whisper-Calm Recall',
+        kind: 'whisper',
+        isPreview,
+        phrase,
+      });
     }
 
     return seq;
@@ -1565,7 +2271,7 @@
       const rainGain = ctx.createGain();
       const voiceGain = ctx.createGain();
       masterGain.gain.value = 1.0;
-      rainGain.gain.value = Math.max(0.0001, (prefs.rainVol / 100) * 0.55);
+      rainGain.gain.value = getBaseRainGain();
       voiceGain.gain.value = 0.92;
       rainGain.connect(masterGain);
       voiceGain.connect(masterGain);
@@ -1583,23 +2289,7 @@
 
   function getBaseRainGain() {
     const pct = Math.max(0, Math.min(100, Number(prefs.rainVol) || 0));
-    return Math.max(0.0001, (pct / 100) * 0.55);
-  }
-
-  function duckRain(ducked) {
-    if (!sleepCtx.audioCtx || !sleepCtx.rainGain || sleepCtx.inFadeTail) return;
-    const now = sleepCtx.audioCtx.currentTime;
-    const base = getBaseRainGain();
-    // -10 dB under voice (~0.316x amplitude) with smooth exponential ramp — zero clicks/pumps
-    const target = ducked ? Math.max(0.0001, base * 0.316) : base;
-    const dur = ducked ? 0.16 : 0.55;
-    try {
-      sleepCtx.rainGain.gain.cancelScheduledValues(now);
-      sleepCtx.rainGain.gain.setValueAtTime(Math.max(0.0001, sleepCtx.rainGain.gain.value), now);
-      sleepCtx.rainGain.gain.exponentialRampToValueAtTime(target, now + dur);
-    } catch {
-      sleepCtx.rainGain.gain.value = target;
-    }
+    return (pct / 100) * 0.42;
   }
 
   async function fetchDecodedAudioBuffer(relUrl) {
@@ -1612,7 +2302,7 @@
       if (!res.ok) return null;
       const arr = await res.arrayBuffer();
       const buf = await sleepCtx.audioCtx.decodeAudioData(arr);
-      if (sleepCtx.bufferCache.size > 48) {
+      if (sleepCtx.bufferCache.size > 60) {
         const firstKey = sleepCtx.bufferCache.keys().next().value;
         sleepCtx.bufferCache.delete(firstKey);
       }
@@ -1621,6 +2311,18 @@
     } catch {
       return null;
     }
+  }
+
+  function prefetchSleepItem(item) {
+    if (!item || !item.phrase || item.phrase.is_custom || !sleepCtx.audioCtx) return;
+    const p = item.phrase;
+    const urls = [`./audio/en/${p.id}_en.mp3`, `./audio/${p.id}_slow.mp3`, `./audio/${p.id}_nat.mp3`];
+    if (p.dialogue_prompt) urls.push(`./audio/${p.id}_prompt.mp3`);
+    urls.forEach((u) => {
+      if (!sleepCtx.bufferCache.has(u)) {
+        fetchDecodedAudioBuffer(u).catch(() => {});
+      }
+    });
   }
 
   async function startSleepRainBed() {
@@ -1639,9 +2341,12 @@
     src.loop = true;
     src.connect(sleepCtx.rainGain);
 
+    // Gentle single fade-in at session start; rainGain then stays 100% STEADY & UNINTERRUPTED!
     const now = ctx.currentTime;
-    sleepCtx.rainGain.gain.setValueAtTime(0.0001, now);
-    sleepCtx.rainGain.gain.exponentialRampToValueAtTime(getBaseRainGain(), now + 1.2);
+    const target = getBaseRainGain();
+    sleepCtx.rainGain.gain.cancelScheduledValues(now);
+    sleepCtx.rainGain.gain.setValueAtTime(0, now);
+    sleepCtx.rainGain.gain.linearRampToValueAtTime(target, now + 1.4);
     src.start(now);
     sleepCtx.rainSource = src;
   }
@@ -1679,51 +2384,54 @@
     const buf = (ctx && relUrl) ? await fetchDecodedAudioBuffer(relUrl) : null;
     if (!sleepCtx.active || sleepCtx.runToken !== token) return false;
 
+    // Unified single AudioContext playback — rain stays 100% continuous & steady,
+    // while each speech buffer gets a silky 15ms linear fade-in/out for zero clicks!
     if (buf && ctx) {
-      duckRain(true);
       return new Promise((resolve) => {
         const src = ctx.createBufferSource();
+        const clipGain = ctx.createGain();
         src.buffer = buf;
-        src.connect(sleepCtx.voiceGain);
+        src.connect(clipGain);
+        clipGain.connect(sleepCtx.voiceGain);
         sleepCtx.activeVoiceSource = src;
+
+        const now = ctx.currentTime;
+        const dur = Math.max(0.05, buf.duration || 0.5);
+        const fade = Math.min(0.015, dur / 4);
+        clipGain.gain.setValueAtTime(0, now);
+        clipGain.gain.linearRampToValueAtTime(1.0, now + fade);
+        clipGain.gain.setValueAtTime(1.0, Math.max(now + fade, now + dur - fade));
+        clipGain.gain.linearRampToValueAtTime(0, now + dur);
 
         let settled = false;
         const finish = (ok) => {
           if (settled) return;
           settled = true;
           if (sleepCtx.activeVoiceSource === src) sleepCtx.activeVoiceSource = null;
-          setTimeout(() => duckRain(false), 200);
+          try { clipGain.disconnect(); } catch {}
           resolve(ok);
         };
 
         src.onended = () => finish(sleepCtx.active && sleepCtx.runToken === token);
         try {
-          src.start(ctx.currentTime);
+          src.start(now);
         } catch {
           finish(false);
         }
       });
     }
 
-    // Fallback for custom Gemini phrases (no pre-built MP3)
-    if (fallbackText && 'speechSynthesis' in window) {
-      duckRain(true);
+    // Fallback ONLY for custom Gemini phrases that have no MP3 file
+    if (!relUrl && fallbackText && 'speechSynthesis' in window) {
       return new Promise((resolve) => {
         const u = new SpeechSynthesisUtterance(fallbackText);
         u.lang = fallbackLang;
         u.rate = fallbackLang === 'th-TH' ? 0.85 : 0.88;
-        u.onend = () => {
-          setTimeout(() => duckRain(false), 200);
-          resolve(sleepCtx.active && sleepCtx.runToken === token);
-        };
-        u.onerror = () => {
-          duckRain(false);
-          resolve(true);
-        };
+        u.onend = () => resolve(sleepCtx.active && sleepCtx.runToken === token);
+        u.onerror = () => resolve(true);
         try {
           window.speechSynthesis.speak(u);
         } catch {
-          duckRain(false);
           resolve(true);
         }
       });
@@ -1844,6 +2552,8 @@
       }
 
       const item = sleepCtx.items[sleepCtx.itemIndex];
+      const nextItem = sleepCtx.items[sleepCtx.itemIndex + 1];
+      if (nextItem) prefetchSleepItem(nextItem);
       const p = item.phrase;
       const isCustom = Boolean(p.is_custom);
       const enUrl = isCustom ? null : `./audio/en/${p.id}_en.mp3`;
@@ -1907,8 +2617,8 @@
       const now = sleepCtx.audioCtx.currentTime;
       try {
         sleepCtx.rainGain.gain.cancelScheduledValues(now);
-        sleepCtx.rainGain.gain.setValueAtTime(Math.max(0.0001, sleepCtx.rainGain.gain.value), now);
-        sleepCtx.rainGain.gain.exponentialRampToValueAtTime(0.0001, now + fadeSeconds);
+        sleepCtx.rainGain.gain.setValueAtTime(sleepCtx.rainGain.gain.value, now);
+        sleepCtx.rainGain.gain.linearRampToValueAtTime(0, now + fadeSeconds);
       } catch {
         // Ignore
       }
@@ -1922,9 +2632,10 @@
   }
 
   async function startLiveSleepSession() {
+    const plan = getEffectiveSleepPlan();
     const seq = buildCoveredSleepSequence();
     if (seq.length === 0) {
-      showToast('0 covered phrases — complete your first drill to unlock!', 'info');
+      showToast('0 covered phrases — complete your first drill or turn on Auto-fill!', 'info');
       return;
     }
 
@@ -1952,7 +2663,9 @@
     dom.sleepOledContent.style.opacity = String(Math.max(0.2, prefs.oledDim / 100));
     dom.iconOledPause.classList.remove('hidden');
     dom.iconOledPlay.classList.add('hidden');
-    dom.oledCoveredBadge.textContent = `${appState.nightly_preview.phrase_count} covered only`;
+    dom.oledCoveredBadge.textContent = plan.previewCount > 0
+      ? `${plan.coveredCount} covered + ${plan.previewCount} preview`
+      : `${plan.coveredCount} covered only`;
     applySleepTimerSelection(prefs.sleepTimer);
 
     updateOledVisuals(seq[0], 'Starting warm rain...');
@@ -1964,6 +2677,8 @@
     updateOledTimerText();
 
     await startSleepRainBed();
+    prefetchSleepItem(seq[0]);
+    if (seq[1]) prefetchSleepItem(seq[1]);
     if (sleepCtx.active && sleepCtx.runToken === token) {
       runSleepSequenceLoop(token);
     }
@@ -2008,7 +2723,6 @@
     }
     sleepCtx.itemIndex = Math.max(0, Math.min(sleepCtx.items.length - 1, sleepCtx.itemIndex + delta));
     sleepCtx.runToken += 1;
-    duckRain(false);
     runSleepSequenceLoop(sleepCtx.runToken);
   }
 
@@ -2140,9 +2854,11 @@
     dom.streakBadge.textContent = streak > 0 ? `${streak}d streak` : 'Day 1';
     dom.streakBadge.classList.toggle('active-streak', streak > 0);
 
-    const ready = Boolean(appState.nightly_preview && appState.nightly_preview.ready && appState.nightly_preview.phrase_count > 0);
+    const plan = getEffectiveSleepPlan();
+    const ready = plan.totalCount > 0;
     dom.desktopSleepDot.classList.toggle('hidden', !ready);
     dom.mobileSleepDot.classList.toggle('hidden', !ready);
+    updateSyncStatusUI();
   }
 
   function getCardProgress(phraseId) {
@@ -2184,11 +2900,13 @@
     dom.kpiDue.textContent = String(due);
     dom.kpiWeak.textContent = String(weak);
 
-    const sleepCount = preview.phrase_count || 0;
-    if (preview.ready && sleepCount > 0) {
-      dom.kpiSleepStatus.textContent = `${sleepCount} ready`;
+    const sleepPlan = getEffectiveSleepPlan();
+    if (sleepPlan.totalCount > 0) {
+      dom.kpiSleepStatus.textContent = `${sleepPlan.totalCount} ready`;
       dom.kpiSleepStatus.classList.add('ready');
-      dom.kpiSleepSub.textContent = `~${Math.max(1, Math.round(preview.estimated_minutes || 0))} min tonight`;
+      dom.kpiSleepSub.textContent = sleepPlan.previewCount > 0
+        ? `${sleepPlan.coveredCount} cov + ${sleepPlan.previewCount} next`
+        : `~${Math.max(1, sleepPlan.estimatedMinutes)} min tonight`;
     } else {
       dom.kpiSleepStatus.textContent = '0 covered';
       dom.kpiSleepStatus.classList.remove('ready');
@@ -2362,10 +3080,20 @@
 
   function renderSleepTab() {
     const preview = appState.nightly_preview || {};
-    const stats = appState.stats || {};
-    const coveredCount = stats.covered_count || 0;
-    const phraseCount = preview.phrase_count || 0;
-    const isReady = Boolean(preview.ready && coveredCount > 0 && phraseCount > 0);
+    const plan = getEffectiveSleepPlan();
+    const isReady = plan.totalCount > 0;
+
+    // Auto-fill toggle & honest policy banner
+    if (dom.optSleepAutofill) dom.optSleepAutofill.checked = Boolean(prefs.sleepAutoFill);
+    if (dom.sleepPolicyTitle && dom.sleepPolicyDesc) {
+      if (prefs.sleepAutoFill) {
+        dom.sleepPolicyTitle.textContent = 'Covered-First Sleep Queue — Auto-fills to 12 from next chapter';
+        dom.sleepPolicyDesc.textContent = 'Your covered lessons always play first (Weak 2× → Today → Review). Gently tops up to 12 phrases from your next mission while you’re getting started (toggleable).';
+      } else {
+        dom.sleepPolicyTitle.textContent = 'Covered-Only Guarantee — 0 unlearned spoilers';
+        dom.sleepPolicyDesc.textContent = 'Strict mode: only phrases you have actively drilled enter tonight’s sleep queue. Turn on Auto-fill below to preview your next chapter.';
+      }
+    }
 
     // Show local MP4/Drive render controls ONLY when connected to local Python server
     dom.localNightlyRenderBox.classList.toggle('hidden', backendMode !== 'server');
@@ -2384,15 +3112,21 @@
       dom.sleepEmptyState.classList.add('hidden');
       dom.sleepReadyContent.classList.remove('hidden');
 
-      dom.sleepPhraseCount.textContent = String(phraseCount);
-      const mins = Math.max(1, Math.round(preview.estimated_minutes || 0));
+      dom.sleepPhraseCount.textContent = String(plan.totalCount);
+      const labelEl = dom.sleepPhraseCount.nextElementSibling;
+      if (labelEl) {
+        labelEl.textContent = plan.previewCount > 0
+          ? `phrases queued (${plan.coveredCount} covered + ${plan.previewCount} next chapter)`
+          : 'covered phrases queued';
+      }
+      const mins = Math.max(1, Math.round(plan.estimatedMinutes || 0));
       dom.sleepEstDuration.textContent = `~${mins} min recap`;
 
-      const buckets = preview.buckets || {};
       const sections = [
-        { key: 'weak', title: 'Weak Spots · 2× Graduated Recall', items: buckets.weak || [], cls: 'bucket-weak' },
-        { key: 'today', title: 'Learned Today', items: buckets.today || [], cls: 'bucket-today' },
-        { key: 'review', title: 'Review Maintenance', items: buckets.review || [], cls: 'bucket-review' },
+        { key: 'weak', title: 'Weak Spots · 2× Graduated Recall', items: plan.weak, cls: 'bucket-weak' },
+        { key: 'today', title: 'Learned Today', items: plan.today, cls: 'bucket-today' },
+        { key: 'review', title: 'Review Maintenance', items: plan.review, cls: 'bucket-review' },
+        { key: 'preview', title: 'Next Chapter Preview', items: plan.preview, cls: 'bucket-preview' },
       ].filter((s) => s.items.length > 0);
 
       dom.sleepBucketsContainer.innerHTML = sections
@@ -2581,6 +3315,14 @@
     dom.inputGeminiKey.value = savedKey;
     dom.geminiKeyStatus.textContent = savedKey ? 'Saved on device' : 'Not set';
     dom.geminiKeyStatus.classList.toggle('configured', Boolean(savedKey));
+
+    if (dom.inputGistToken && document.activeElement !== dom.inputGistToken) {
+      dom.inputGistToken.value = getGistToken();
+    }
+    if (dom.inputGistId && document.activeElement !== dom.inputGistId) {
+      dom.inputGistId.value = getGistId();
+    }
+    updateSyncStatusUI();
   }
 
   // ========================================================================
@@ -2638,9 +3380,9 @@
     stopAudio();
     stopRecallTimer();
     stopMic();
+    flushGistPush(false);
     session = null;
     cardState = null;
-    isSubmittingReview = false;
     dom.sessionOverlay.classList.add('hidden');
     document.body.style.overflow = '';
     refreshState(true);
@@ -2661,17 +3403,18 @@
     stopAudio();
     stopRecallTimer();
     stopMic();
-    isSubmittingReview = false;
 
     if (!session) return;
     const total = session.cards.length;
     if (session.index >= total) {
+      flushGistPush(false);
       renderSessionSummary();
       return;
     }
 
     const card = session.cards[session.index];
     const drillType = card.drill_type || 'listen_tap';
+    const priorCard = getCardProgress(card.phrase.id);
     cardState = {
       card,
       drillType,
@@ -2690,6 +3433,20 @@
       aiCoachLoading: false,
       aiCoachResult: null,
       aiCoachError: null,
+      // Auto-Rating Telemetry
+      startedAt: Date.now(),
+      responseMs: null,
+      replays: 0,
+      usedSlow: false,
+      hintUsed: false,
+      wrongTaps: 0,
+      forgotClicked: false,
+      speechVerdict: null,
+      aiToneScore: null,
+      autoRating: null, // { rating, reason, autoRated }
+      overridden: null, // 'again' | 'hard' | null
+      loggedReview: false,
+      baseCardSnapshot: priorCard ? { ...priorCard } : null,
     };
 
     const pct = Math.round((session.index / total) * 100);
@@ -2778,9 +3535,10 @@
     const p = card.phrase;
     const audio = card.audio || {};
     const showThai = isThaiVisibleOnCard();
-    const suggestedRating = cardState.drillType === 'listen_tap'
-      ? (cardState.listenCorrect ? 'good' : 'again')
-      : null;
+    const ar = cardState.autoRating || { rating: 'good', reason: 'Logged', autoRated: true };
+    const ratingCap = ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1);
+    const badgePrefix = ar.autoRated ? '⚡ Auto-rated:' : '✓ Updated:';
+    const isLastCard = session && session.index >= session.cards.length - 1;
 
     const audioRow = cardState.drillType !== 'listen_tap'
       ? `<div class="speed-row">
@@ -2827,25 +3585,19 @@
         ${showThai ? `<div class="thai-script-box" lang="th">${esc(p.thai)}</div>` : ''}
       </div>
 
-      <div class="fsrs-section">
-        <span class="fsrs-label">Rate recall · schedules next FSRS review</span>
-        <div class="fsrs-grid">
-          <button type="button" class="fsrs-btn fsrs-again ${suggestedRating === 'again' ? 'suggested' : ''}" data-rate="again">
-            <strong>Again</strong>
-            <span>1 · Weak 2×</span>
-          </button>
-          <button type="button" class="fsrs-btn fsrs-hard" data-rate="hard">
-            <strong>Hard</strong>
-            <span>2 · Soon</span>
-          </button>
-          <button type="button" class="fsrs-btn fsrs-good ${suggestedRating === 'good' ? 'suggested' : ''}" data-rate="good">
-            <strong>Good</strong>
-            <span>3 · Solid</span>
-          </button>
-          <button type="button" class="fsrs-btn fsrs-easy" data-rate="easy">
-            <strong>Easy</strong>
-            <span>4 · Instant</span>
-          </button>
+      <div class="auto-rate-panel">
+        <div class="auto-rate-badge rate-${esc(ar.rating)}" id="auto-rate-badge" data-auto-rating="${esc(ar.rating)}">
+          <span class="auto-rate-main">${badgePrefix} <strong>${esc(ratingCap)}</strong></span>
+          <span class="auto-rate-reason">${esc(ar.reason)}</span>
+        </div>
+
+        <button type="button" id="btn-next-card" class="btn-primary btn-next-card">
+          ${isLastCard ? 'Finish Sprint →' : 'Next Card →'}
+        </button>
+
+        <div class="honest-check-row" aria-label="Optional honest-check override">
+          <button type="button" class="honest-pill ${cardState.overridden === 'again' ? 'active-miss' : ''}" data-honest-override="again">Actually missed</button>
+          <button type="button" class="honest-pill ${cardState.overridden === 'hard' ? 'active-hard' : ''}" data-honest-override="hard">Felt hard</button>
         </div>
       </div>
     </div>`;
@@ -2949,7 +3701,10 @@
 
           ${renderSpeechJudgePanel()}
 
-          <button type="button" id="btn-reveal-answer" class="btn-primary btn-full">Reveal &amp; Compare</button>
+          <div class="speak-action-row">
+            <button type="button" id="btn-reveal-answer" class="btn-primary">I said it — Check</button>
+            <button type="button" id="btn-forgot-answer" class="btn-forgot">Forgot / Need Hint</button>
+          </div>
         ` : renderRevealPanel(card)}
       `;
     }
@@ -2973,7 +3728,10 @@
 
           ${renderSpeechJudgePanel()}
 
-          <button type="button" id="btn-reveal-answer" class="btn-primary btn-full">Reveal &amp; Listen</button>
+          <div class="speak-action-row">
+            <button type="button" id="btn-reveal-answer" class="btn-primary">I said it — Check</button>
+            <button type="button" id="btn-forgot-answer" class="btn-forgot">Forgot / Need Hint</button>
+          </div>
         ` : renderRevealPanel(card)}
       `;
     }
@@ -2996,19 +3754,29 @@
     if (!cardState || cardState.revealed) return;
     const chosen = cardState.choices[idx];
     if (chosen === undefined) return;
+    cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
     cardState.selectedIndex = idx;
     cardState.listenCorrect = chosen === cardState.card.phrase.english;
+    cardState.wrongTaps = cardState.listenCorrect ? 0 : 1;
     cardState.revealed = true;
+    cardState.autoRating = computeAutoRating(cardState, 'listen_tap');
     renderCurrentCard();
+    commitCardReview(cardState.autoRating, false);
   }
 
-  function handleRevealAnswer() {
+  function handleRevealAndAutoRate(forgot = false) {
     if (!cardState || cardState.revealed) return;
     stopRecallTimer();
     stopMic();
     if (isRecording) stopRecording(false);
+
+    cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+    cardState.forgotClicked = Boolean(forgot);
+    if (forgot) cardState.spokeAloud = false;
     cardState.revealed = true;
+    cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
     renderCurrentCard();
+    commitCardReview(cardState.autoRating, false);
 
     if (prefs.autoPlay) {
       const audio = cardState.card.audio || {};
@@ -3020,19 +3788,41 @@
     }
   }
 
-  async function submitRating(rating) {
-    if (!session || !cardState || !cardState.revealed || isSubmittingReview) return;
-    isSubmittingReview = true;
-    cleanupCardRecording();
-    stopAudio();
-    stopRecallTimer();
-    stopMic();
+  function recomputeAutoRatingInPlace() {
+    if (!cardState || !cardState.revealed) return;
+    if (cardState.overridden) {
+      renderCurrentCard();
+      return;
+    }
+    cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
+    renderCurrentCard();
+    commitCardReview(cardState.autoRating, true);
+  }
 
-    const { card, drillType, spokeAloud } = cardState;
+  function overrideCardRating(rating) {
+    if (!cardState || !cardState.revealed) return;
+    cardState.overridden = rating;
+    const reason = rating === 'again' ? 'Honest check: missed' : 'Honest check: felt hard';
+    cardState.autoRating = { rating, reason, autoRated: false };
+    renderCurrentCard();
+    commitCardReview(cardState.autoRating, true);
+  }
+
+  async function commitCardReview(ratingInfo, isOverride = false) {
+    if (!session || !cardState || !ratingInfo) return;
+    const cs = cardState;
+    const { card, drillType, spokeAloud } = cs;
     const phraseId = card.phrase.id;
     const isCustom = Boolean(card.phrase.is_custom);
 
-    $$('[data-rate]', dom.sessionStage).forEach((b) => { b.disabled = true; });
+    const telemetry = {
+      last_response_ms: cs.responseMs,
+      hint_used: Boolean(cs.hintUsed),
+      replay_count_delta: cs.replays,
+      auto_rated: Boolean(ratingInfo.autoRated),
+      last_auto_reason: ratingInfo.reason,
+      last_ai_tone_score: cs.aiToneScore,
+    };
 
     try {
       let resp;
@@ -3041,13 +3831,27 @@
           method: 'POST',
           body: JSON.stringify({
             phrase_id: phraseId,
-            rating,
+            rating: ratingInfo.rating,
             drill_type: drillType,
             spoke_aloud: Boolean(spokeAloud),
+            last_response_ms: telemetry.last_response_ms,
+            hint_count: telemetry.hint_used ? 1 : 0,
+            replay_count: telemetry.replay_count_delta,
+            auto_rated: telemetry.auto_rated,
+            last_auto_reason: telemetry.last_auto_reason,
+            last_ai_tone_score: telemetry.last_ai_tone_score,
           }),
         });
       } else {
-        resp = applyStandaloneReview(phraseId, rating, drillType, Boolean(spokeAloud));
+        resp = applyStandaloneReview(
+          phraseId,
+          ratingInfo.rating,
+          drillType,
+          Boolean(spokeAloud),
+          telemetry,
+          cs.baseCardSnapshot,
+          isOverride
+        );
       }
 
       if (appState && resp) {
@@ -3060,14 +3864,32 @@
         if (resp.nightly_preview) appState.nightly_preview = resp.nightly_preview;
       }
 
-      session.results.push({ phrase_id: phraseId, rating, spoke_aloud: Boolean(spokeAloud) });
-      session.index += 1;
-      loadCurrentCard();
+      cs.loggedReview = true;
+      const existingIdx = session.results.findIndex((r) => r.session_card_idx === session.index);
+      const entry = {
+        session_card_idx: session.index,
+        phrase_id: phraseId,
+        rating: ratingInfo.rating,
+        spoke_aloud: Boolean(spokeAloud),
+        response_ms: cs.responseMs,
+      };
+      if (existingIdx >= 0) session.results[existingIdx] = entry;
+      else session.results.push(entry);
+
+      scheduleGistAutoPush();
     } catch (err) {
-      isSubmittingReview = false;
-      $$('[data-rate]', dom.sessionStage).forEach((b) => { b.disabled = false; });
       showToast(err.message || 'Could not save review.', 'error');
     }
+  }
+
+  function advanceToNextCard() {
+    if (!session || !cardState || !cardState.revealed) return;
+    cleanupCardRecording();
+    stopAudio();
+    stopRecallTimer();
+    stopMic();
+    session.index += 1;
+    loadCurrentCard();
   }
 
   function renderSessionSummary() {
@@ -3078,7 +3900,7 @@
     const solid = session.results.filter((r) => r.rating === 'good' || r.rating === 'easy').length;
     const spoken = session.results.filter((r) => r.spoke_aloud).length;
     const ratePct = total > 0 ? Math.round((solid / total) * 100) : 100;
-    const sleepCount = (appState && appState.nightly_preview && appState.nightly_preview.phrase_count) || 0;
+    const sleepPlan = getEffectiveSleepPlan();
 
     dom.sessionStage.innerHTML = `
       <div class="summary-card">
@@ -3088,7 +3910,7 @@
           </svg>
         </div>
         <h2>Sprint complete.</h2>
-        <p>Every phrase you drilled is now locked into your FSRS schedule.</p>
+        <p>Every phrase was automatically timed, rated, and locked into your FSRS schedule.</p>
 
         <div class="summary-stats">
           <div class="summary-stat">
@@ -3106,7 +3928,7 @@
         </div>
 
         <div class="summary-sleep-note">
-          🌙 <strong>Tonight's Live Sleep Session</strong> now queues <strong>${sleepCount} covered phrase${sleepCount === 1 ? '' : 's'}</strong> — strictly covered-only.
+          🌙 <strong>Tonight's Live Sleep Session</strong> now queues <strong>${sleepPlan.totalCount} phrase${sleepPlan.totalCount === 1 ? '' : 's'}</strong> (${sleepPlan.coveredCount} covered${sleepPlan.previewCount > 0 ? ` + ${sleepPlan.previewCount} next chapter` : ''}).
         </div>
 
         <div class="summary-actions">
@@ -3208,6 +4030,14 @@
       btn.addEventListener('click', () => setTab(btn.dataset.tab));
     });
 
+    // Header Cloud Sync status chip -> jumps to Cloud Sync card in Settings
+    dom.syncStatusChip.addEventListener('click', () => {
+      setTab('settings');
+      if (dom.cloudSyncCard && typeof dom.cloudSyncCard.scrollIntoView === 'function') {
+        dom.cloudSyncCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
     // Home actions
     dom.btnStartDaily.addEventListener('click', () => startSession('daily'));
     dom.btnStartWeak.addEventListener('click', () => startSession('weak'));
@@ -3269,6 +4099,16 @@
     // Sleep tab actions
     dom.btnSleepStartDrill.addEventListener('click', () => startSession('daily'));
     dom.btnStartLiveSleep.addEventListener('click', startLiveSleepSession);
+
+    if (dom.optSleepAutofill) {
+      dom.optSleepAutofill.addEventListener('change', () => {
+        prefs.sleepAutoFill = dom.optSleepAutofill.checked;
+        savePrefs();
+        renderHeader();
+        renderPracticeTab();
+        renderSleepTab();
+      });
+    }
 
     dom.sleepTimerChips.addEventListener('click', (e) => {
       const chip = e.target.closest('[data-sleep-timer]');
@@ -3333,6 +4173,54 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && sleepCtx.active && !sleepCtx.paused) {
         requestSleepWakeLock();
+      } else if (document.visibilityState === 'hidden') {
+        flushGistPush(true);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      parseGistHashOnLoad();
+      syncSettingsInputs();
+    });
+
+    // Cloud Sync (Private GitHub Gist) controls
+    dom.btnToggleGistVis.addEventListener('click', () => {
+      const isPwd = dom.inputGistToken.type === 'password';
+      dom.inputGistToken.type = isPwd ? 'text' : 'password';
+      dom.btnToggleGistVis.textContent = isPwd ? 'Hide' : 'Show';
+    });
+
+    dom.btnGistConnect.addEventListener('click', gistConnectOrSync);
+    dom.btnGistSyncNow.addEventListener('click', async () => {
+      const ok = await gistPullAndMerge(true);
+      if (ok) {
+        await gistPush(false);
+        showToast('Cloud sync up to date!', 'success');
+      }
+    });
+    dom.btnGistDisconnect.addEventListener('click', gistDisconnect);
+
+    dom.btnCopyGistId.addEventListener('click', async () => {
+      const id = getGistId() || dom.inputGistId.value.trim();
+      if (!id) return;
+      try {
+        await navigator.clipboard.writeText(id);
+        showToast('Gist ID copied!', 'success');
+      } catch {
+        showToast(`Gist ID: ${id}`, 'info');
+      }
+    });
+
+    dom.btnCopyGistLink.addEventListener('click', async () => {
+      const id = getGistId();
+      if (!id) return;
+      const base = `${location.origin}${location.pathname}`;
+      const shareUrl = `${base}#gist=${id}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Phone setup link copied (Gist ID only — zero tokens)!', 'success');
+      } catch {
+        showToast(shareUrl, 'info');
       }
     });
 
@@ -3402,14 +4290,23 @@
         return;
       }
 
-      const rateBtn = target.closest('[data-rate]');
-      if (rateBtn && !rateBtn.disabled) {
-        submitRating(rateBtn.dataset.rate);
+      if (target.closest('#btn-next-card')) {
+        advanceToNextCard();
+        return;
+      }
+
+      const honestBtn = target.closest('[data-honest-override]');
+      if (honestBtn) {
+        overrideCardRating(honestBtn.dataset.honestOverride);
         return;
       }
 
       const audioBtn = target.closest('[data-audio-url]');
       if (audioBtn && !audioBtn.disabled) {
+        if (cardState && !cardState.revealed) {
+          cardState.replays += 1;
+          if (audioBtn.id === 'btn-play-slow') cardState.usedSlow = true;
+        }
         const fallbackThai = audioBtn.dataset.audioThai || (cardState ? cardState.card.phrase.thai : null);
         const rate = Number(audioBtn.dataset.audioRate) || 0.94;
         playUrl(audioBtn.dataset.audioUrl, audioBtn, null, fallbackThai, rate);
@@ -3450,12 +4347,18 @@
       }
 
       if (target.closest('#btn-reveal-answer')) {
-        handleRevealAnswer();
+        handleRevealAndAutoRate(false);
+        return;
+      }
+
+      if (target.closest('#btn-forgot-answer')) {
+        handleRevealAndAutoRate(true);
         return;
       }
 
       if (target.closest('#btn-toggle-dialogue-hint')) {
         if (cardState) {
+          if (!cardState.revealed) cardState.hintUsed = true;
           cardState.showDialogueEnHint = !cardState.showDialogueEnHint;
           renderCurrentCard();
         }
@@ -3464,6 +4367,7 @@
 
       if (target.closest('#btn-card-thai-toggle')) {
         if (cardState) {
+          if (!cardState.revealed && !isThaiVisibleOnCard()) cardState.hintUsed = true;
           cardState.localThaiOverride = !isThaiVisibleOnCard();
           renderCurrentCard();
         }
@@ -3519,21 +4423,21 @@
       const key = e.key.toLowerCase();
 
       if (['1', '2', '3', '4'].includes(key)) {
-        e.preventDefault();
-        const idx = Number(key) - 1;
-        if (cardState.revealed) {
-          submitRating(['again', 'hard', 'good', 'easy'][idx]);
-        } else if (cardState.drillType === 'listen_tap') {
-          handleSelectChoice(idx);
+        if (!cardState.revealed && cardState.drillType === 'listen_tap') {
+          e.preventDefault();
+          handleSelectChoice(Number(key) - 1);
         }
         return;
       }
 
-      if (e.code === 'Space') {
+      if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
-        if (!cardState.revealed && (cardState.drillType === 'dialogue_reply' || cardState.drillType === 'speak_recall')) {
-          handleRevealAnswer();
-        } else {
+        if (cardState.revealed) {
+          advanceToNextCard();
+        } else if (cardState.drillType === 'dialogue_reply' || cardState.drillType === 'speak_recall') {
+          handleRevealAndAutoRate(false);
+        } else if (e.code === 'Space') {
+          cardState.replays += 1;
           const a = cardState.card.audio || {};
           playUrl(a.natural_url || a.slow_url, $('#btn-play-natural') || $('#btn-audio-orb'), null, cardState.card.phrase.thai, 0.94);
         }
@@ -3542,6 +4446,7 @@
 
       if (key === 'r') {
         e.preventDefault();
+        if (!cardState.revealed) cardState.replays += 1;
         const a = cardState.card.audio || {};
         if (cardState.drillType === 'dialogue_reply' && !cardState.revealed && a.prompt_url) {
           const dpThai = cardState.card.phrase.dialogue_prompt ? cardState.card.phrase.dialogue_prompt.thai : null;
@@ -3554,6 +4459,10 @@
 
       if (key === 's') {
         e.preventDefault();
+        if (!cardState.revealed) {
+          cardState.replays += 1;
+          cardState.usedSlow = true;
+        }
         const a = cardState.card.audio || {};
         playUrl(a.slow_url, $('#btn-play-slow'), null, cardState.card.phrase.thai, 0.78);
         return;
@@ -3561,6 +4470,7 @@
 
       if (key === 't') {
         e.preventDefault();
+        if (!cardState.revealed && !isThaiVisibleOnCard()) cardState.hintUsed = true;
         cardState.localThaiOverride = !isThaiVisibleOnCard();
         renderCurrentCard();
       }
@@ -3578,6 +4488,7 @@
   }
 
   async function init() {
+    parseGistHashOnLoad();
     renderToneLegend();
     syncSettingsInputs();
     bindEvents();
@@ -3595,6 +4506,13 @@
     } else {
       backendMode = 'standalone';
       await refreshState();
+    }
+
+    // Automatic startup Cloud Sync pull & smart-merge when configured
+    if (getGistToken() && getGistId()) {
+      gistPullAndMerge(true);
+    } else {
+      updateSyncStatusUI();
     }
   }
 
