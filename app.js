@@ -23,9 +23,71 @@
 
   // Verified live Gemini Flash multimodal audio models (fallback order)
   const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3-flash-preview'];
+  // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)
+  const GEMINI_LIVE_MODEL = 'models/gemini-4-live';
+  const GEMINI_LIVE_WS_BASE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+
+  const LIVE_SCENARIOS = [
+    {
+      id: 'cafe_coach',
+      icon: '☕',
+      title: 'Beginner Café Coach',
+      badge: 'Day-1 Friendly',
+      desc: 'Warm Bangkok barista who speaks short, slow Thai using your covered phrases and gives gentle hints if you pause.',
+      voiceName: 'Aoede',
+      partnerGender: 'female',
+      partnerRole: 'Friendly Bangkok Café Barista (female, uses ค่ะ / คะ)',
+      setting: 'a cozy Sukhumvit specialty coffee shop in Bangkok',
+    },
+    {
+      id: 'grab_driver',
+      icon: '🚕',
+      title: 'Grab / Taxi Driver',
+      badge: 'Travel',
+      desc: 'Pickup confirmation, directions, expressway, traffic small talk, and smooth drop-offs.',
+      voiceName: 'Puck',
+      partnerGender: 'male',
+      partnerRole: 'Friendly Bangkok Grab Driver (male, uses ครับ)',
+      setting: 'picking up the user near BTS Asok heading through Bangkok traffic',
+    },
+    {
+      id: 'hotel_checkin',
+      icon: '🏨',
+      title: 'Bangkok Hotel Check-In',
+      badge: 'Travel',
+      desc: 'Check-in, Wi-Fi password, breakfast times, luggage, and polite late checkout requests.',
+      voiceName: 'Aoede',
+      partnerGender: 'female',
+      partnerRole: 'Polite Bangkok Hotel Receptionist (female, uses ค่ะ / คะ)',
+      setting: 'a boutique hotel lobby desk in Bangkok',
+    },
+    {
+      id: 'street_food',
+      icon: '🍜',
+      title: 'Street Food & Restaurant',
+      badge: 'Food',
+      desc: 'Ordering dishes, spice level, ice, water, complimenting the food, and asking for the bill.',
+      voiceName: 'Aoede',
+      partnerGender: 'female',
+      partnerRole: 'Warm Bangkok Street Food / Restaurant Vendor (female, uses ค่ะ / คะ)',
+      setting: 'a lively neighborhood Thai restaurant in Ari, Bangkok',
+    },
+    {
+      id: 'business_host',
+      icon: '💼',
+      title: 'Bangkok Business Host',
+      badge: 'Business',
+      desc: 'Warm Thai partner introductions, business cards, swapping LINE, and client dinner small talk.',
+      voiceName: 'Puck',
+      partnerGender: 'male',
+      partnerRole: 'Gracious Thai Business Partner / Host (male, uses ครับ)',
+      setting: 'meeting a Thai business counterpart at a Silom office / client dinner in Bangkok',
+    },
+  ];
 
   const DEFAULT_PREFS = {
     autoPlay: true,
+    autoRecord: true,
     showThai: false,
     pauseTimer: true,
     slowNew: false,
@@ -68,6 +130,27 @@
   let gistDirty = false;
   let gistSyncInFlight = false;
 
+  // ---- Live Bangkok Roleplay (Gemini 4 Live Full-Duplex) State ----
+  const liveCall = {
+    open: false,
+    active: false,
+    scenarioId: 'cafe_coach',
+    ws: null,
+    setupDone: false,
+    muted: false,
+    micStream: null,
+    micCtx: null,
+    micNode: null,
+    micSource: null,
+    playCtx: null,
+    nextPlayTime: 0,
+    activeSources: new Set(),
+    startedAt: 0,
+    timerInterval: null,
+    currentUserBubble: null,
+    currentLocalBubble: null,
+  };
+
   // ---- Local Server Nightly Polling (server mode only) ----
   let nightlyPollTimer = null;
 
@@ -79,13 +162,18 @@
   let shadowActive = false;
   let recallInterval = null;
 
-  // ---- Tier 1: Voice Recorder (MediaRecorder) ----
+  // ---- Tier 1: Voice Recorder (MediaRecorder) + Smart Auto-Record ----
   let mediaRecorder = null;
   let mediaStream = null;
   let recChunks = [];
   let recTimerInterval = null;
   let recStartTs = 0;
   let isRecording = false;
+  let recAutoMode = false;
+  let recMaxSec = 6.0;
+  let autoRecTimer = null;
+  let autoRecToken = 0;
+  let autoRecordBlockedSession = false;
   const userVoiceAudio = new Audio();
 
   // ---- Tier 2: Web Speech Recognition (th-TH) ----
@@ -132,6 +220,7 @@
     btnStartDaily: $('#btn-start-daily'),
     btnStartWeak: $('#btn-start-weak'),
     btnStartDialogue: $('#btn-start-dialogue'),
+    btnOpenLiveCall: $('#btn-open-live-call'),
     pillWeakCount: $('#pill-weak-count'),
     kpiCovered: $('#kpi-covered'),
     kpiTotal: $('#kpi-total'),
@@ -146,6 +235,7 @@
 
     // Missions
     missionsList: $('#missions-list'),
+    btnMissionsLiveCall: $('#btn-missions-live-call'),
     btnOpenCustomPack: $('#btn-open-custom-pack'),
 
     // Sleep Tab
@@ -206,6 +296,7 @@
     // Settings
     runtimeModeBadge: $('#runtime-mode-badge'),
     prefAutoplay: $('#pref-autoplay'),
+    prefAutoRecord: $('#pref-autorecord'),
     prefShowThai: $('#pref-show-thai'),
     prefPauseTimer: $('#pref-pause-timer'),
     prefSlowNew: $('#pref-slow-new'),
@@ -219,6 +310,8 @@
     btnGistConnect: $('#btn-gist-connect'),
     btnGistSyncNow: $('#btn-gist-sync-now'),
     btnCopyGistLink: $('#btn-copy-gist-link'),
+    btnCopySetupLink: $('#btn-copy-setup-link'),
+    setupLinkNote: $('#setup-link-note'),
     btnGistDisconnect: $('#btn-gist-disconnect'),
     geminiKeyStatus: $('#gemini-key-status'),
     inputGeminiKey: $('#input-gemini-key'),
@@ -233,9 +326,34 @@
     // Session Overlay
     sessionOverlay: $('#session-overlay'),
     btnCloseSession: $('#btn-close-session'),
+    btnSessionAutoRec: $('#btn-session-autorec'),
     sessionProgressFill: $('#session-progress-fill'),
     sessionCounter: $('#session-counter'),
     sessionStage: $('#session-stage'),
+
+    // Live Bangkok Roleplay Overlay
+    liveCallOverlay: $('#live-call-overlay'),
+    liveCallHeaderTitle: $('#live-call-header-title'),
+    liveCallStatusPill: $('#live-call-status-pill'),
+    liveCallTimer: $('#live-call-timer'),
+    btnCloseLiveCall: $('#btn-close-live-call'),
+    liveSetupView: $('#live-setup-view'),
+    liveNoKeyBanner: $('#live-nokey-banner'),
+    btnLiveGotoSettings: $('#btn-live-goto-settings'),
+    liveLevelNote: $('#live-level-note'),
+    liveScenariosGrid: $('#live-scenarios-grid'),
+    liveSetupLifelines: $('#live-setup-lifelines'),
+    btnStartLiveCall: $('#btn-start-live-call'),
+    liveActiveView: $('#live-active-view'),
+    liveTranscript: $('#live-transcript'),
+    liveMeterBars: $('#live-meter-bars'),
+    liveMeterCaption: $('#live-meter-caption'),
+    liveActiveLifelines: $('#live-active-lifelines'),
+    btnLiveMute: $('#btn-live-mute'),
+    liveMuteIcon: $('#live-mute-icon'),
+    liveMuteLabel: $('#live-mute-label'),
+    btnLiveSlower: $('#btn-live-slower'),
+    btnLiveEnd: $('#btn-live-end'),
 
     // Custom Trip Pack Modal
     customPackModal: $('#custom-pack-modal'),
@@ -519,6 +637,22 @@
             <span class="syllable-text">${esc(s.text)}</span>
             ${renderToneSvg(t, 28, 15)}
             <span class="syllable-tone-meta">${meta.mark} ${meta.label}</span>
+          </div>`;
+        })
+        .join('')}
+    </div>`;
+  }
+
+  function renderToneSilhouette(syllables) {
+    if (!Array.isArray(syllables) || syllables.length === 0) return '';
+    return `<div class="tone-strip" aria-label="5-tone contour silhouette">
+      ${syllables
+        .map((s) => {
+          const t = normalizeTone(s.tone);
+          const meta = TONE_META[t];
+          return `<div class="syllable-pill silhouette-pill tone-${t}" title="${meta.label} tone">
+            ${renderToneSvg(t, 28, 16)}
+            <span class="syllable-tone-meta">${meta.mark}</span>
           </div>`;
         })
         .join('')}
@@ -1029,6 +1163,16 @@
       last_active_date: prog.last_active_date || localDateKey(),
       daily_counts: prog.daily_counts || {},
       custom_missions: loadCustomMissions(),
+      settings: {
+        autoPlay: Boolean(prefs.autoPlay),
+        autoRecord: Boolean(prefs.autoRecord),
+        showThai: Boolean(prefs.showThai),
+        pauseTimer: Boolean(prefs.pauseTimer),
+        startSlow: Boolean(prefs.slowNew),
+        sleepAutoFill: Boolean(prefs.sleepAutoFill),
+        sleepRainVol: Number(prefs.rainVol) || 48,
+        sleepDim: Number(prefs.oledDim) || 72,
+      },
     };
   }
 
@@ -1073,8 +1217,11 @@
       else dom.gistSyncStatus.textContent = 'Local only';
     }
 
+    const hasAnyKey = Boolean(token || getGeminiKey());
     if (dom.btnCopyGistId) dom.btnCopyGistId.classList.toggle('hidden', !gistId);
     if (dom.btnCopyGistLink) dom.btnCopyGistLink.classList.toggle('hidden', !gistId);
+    if (dom.btnCopySetupLink) dom.btnCopySetupLink.classList.toggle('hidden', !hasAnyKey);
+    if (dom.setupLinkNote) dom.setupLinkNote.classList.toggle('hidden', !hasAnyKey);
     if (dom.btnGistSyncNow) dom.btnGistSyncNow.classList.toggle('hidden', !connected);
     if (dom.btnGistDisconnect) dom.btnGistDisconnect.classList.toggle('hidden', !token && !gistId);
 
@@ -1093,11 +1240,69 @@
     }
   }
 
+  function encodeBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function decodeBase64Url(b64u) {
+    const padded = b64u.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64u.length + 3) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function copyOneTapPhoneSetupLink() {
+    const payload = {
+      gistToken: getGistToken(),
+      gistId: getGistId(),
+      geminiKey: getGeminiKey(),
+    };
+    if (!payload.gistToken && !payload.geminiKey) {
+      showToast('Save your GitHub Gist token or Gemini key first.', 'info');
+      return;
+    }
+    const encoded = encodeBase64Url(JSON.stringify(payload));
+    const shareUrl = `${location.origin}${location.pathname}#setup=${encoded}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('1-tap phone setup link copied! Send only to yourself.', 'success');
+    } catch {
+      showToast('Could not copy automatically — check browser clipboard permissions.', 'info');
+    }
+  }
+
   function parseGistHashOnLoad() {
-    // Only accept non-secret Gist ID in #gist=<id> (NEVER tokens in URLs!)
     const hash = String(location.hash || '').trim();
+    if (!hash) return false;
+
+    // 1-Tap Private Phone Setup (#setup=<base64url>): decode into localStorage & scrub URL IMMEDIATELY!
+    if (hash.startsWith('#setup=')) {
+      const encoded = hash.slice('#setup='.length).trim();
+      try {
+        history.replaceState(null, '', location.pathname + location.search);
+      } catch {}
+      try {
+        const parsed = JSON.parse(decodeBase64Url(encoded));
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.gistToken) setGistToken(parsed.gistToken);
+          if (parsed.gistId) setGistId(parsed.gistId);
+          if (parsed.geminiKey) setGeminiKey(parsed.geminiKey);
+          showToast('Phone setup imported & syncing…', 'success');
+          return true;
+        }
+      } catch {
+        showToast('Could not decode phone setup link.', 'error');
+      }
+      return false;
+    }
+
+    // Non-secret Gist ID convenience (#gist=<id>)
     const m = hash.match(/^#?gist=([a-fA-F0-9]{8,64})$/);
-    if (!m) return;
+    if (!m) return false;
     const incomingId = m[1];
     if (incomingId && incomingId !== getGistId()) {
       setGistId(incomingId);
@@ -1106,6 +1311,7 @@
         showToast('Gist ID loaded — paste your gist-only token in Settings to sync.', 'info');
       }
     }
+    return false;
   }
 
   async function gistPush(useKeepalive = false) {
@@ -1192,6 +1398,21 @@
         );
         saveStandaloneProgress(progress);
         saveCustomMissions(customMissions);
+
+        // Sync non-secret preferences across PC & phone when present in Gist
+        if (remoteParsed.settings && typeof remoteParsed.settings === 'object') {
+          const rs = remoteParsed.settings;
+          if (typeof rs.autoPlay === 'boolean') prefs.autoPlay = rs.autoPlay;
+          if (typeof rs.autoRecord === 'boolean') prefs.autoRecord = rs.autoRecord;
+          if (typeof rs.showThai === 'boolean') prefs.showThai = rs.showThai;
+          if (typeof rs.pauseTimer === 'boolean') prefs.pauseTimer = rs.pauseTimer;
+          if (typeof rs.startSlow === 'boolean') prefs.slowNew = rs.startSlow;
+          if (typeof rs.sleepAutoFill === 'boolean') prefs.sleepAutoFill = rs.sleepAutoFill;
+          if (Number.isFinite(Number(rs.sleepRainVol))) prefs.rainVol = Number(rs.sleepRainVol);
+          if (Number.isFinite(Number(rs.sleepDim))) prefs.oledDim = Number(rs.sleepDim);
+          savePrefs();
+        }
+
         await refreshState(true);
 
         if (pushBackIfNewer && localHadNewer) {
@@ -1624,15 +1845,62 @@
     return '';
   }
 
+  function cancelAutoRecord() {
+    autoRecToken += 1;
+    if (autoRecTimer) {
+      clearTimeout(autoRecTimer);
+      autoRecTimer = null;
+    }
+  }
+
+  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 4.5) {
+    cancelAutoRecord();
+    if (!prefs.autoRecord || autoRecordBlockedSession || !session || !cardState) return;
+    const myToken = autoRecToken;
+    const targetCard = cardState;
+    targetCard.autoRecLabel = promptLabel;
+
+    autoRecTimer = setTimeout(() => {
+      autoRecTimer = null;
+      if (myToken !== autoRecToken || !session || cardState !== targetCard) return;
+      if (!prefs.autoRecord || autoRecordBlockedSession || isRecording) return;
+      if (targetCard.stage !== 1 && targetCard.revealed) return;
+      startVoiceRecording({ auto: true, maxSec, promptLabel });
+    }, delayMs);
+  }
+
+  function syncSessionAutoRecChip() {
+    if (!dom.btnSessionAutoRec) return;
+    const on = Boolean(prefs.autoRecord && !autoRecordBlockedSession);
+    dom.btnSessionAutoRec.classList.toggle('active', on);
+    dom.btnSessionAutoRec.textContent = on ? '🎙️ Auto-Rec ON' : '🎙️ Auto-Rec OFF';
+  }
+
   async function toggleVoiceRecording() {
     if (!cardState) return;
+    cancelAutoRecord();
     if (isRecording) {
       stopRecording(false);
       return;
     }
+    await startVoiceRecording({ auto: false, maxSec: 6.0, promptLabel: 'Recording...' });
+  }
+
+  async function startVoiceRecording({ auto = false, maxSec = 6.0, promptLabel = 'Recording...' } = {}) {
+    if (!cardState) return;
+    if (isRecording) return;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-      cardState.speechStatus = { text: 'Voice recorder unavailable in this browser — speak aloud & tap Reveal.', verdict: null };
+      if (auto) {
+        if (!autoRecordBlockedSession) {
+          autoRecordBlockedSession = true;
+          syncSessionAutoRecChip();
+          showToast('Mic unavailable — Auto-Rec paused for this session.', 'info');
+        }
+        cardState.autoRecLabel = 'Auto-Rec unavailable — tap Done / Check when ready';
+      } else {
+        cardState.speechStatus = { text: 'Voice recorder unavailable in this browser — speak aloud & tap Check.', verdict: null };
+      }
       renderCurrentCard();
       return;
     }
@@ -1642,6 +1910,8 @@
     cardState.spokeAloud = true;
     cardState.aiCoachResult = null;
     cardState.aiCoachError = null;
+    recAutoMode = Boolean(auto);
+    recMaxSec = maxSec;
 
     try {
       mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1659,6 +1929,8 @@
           mediaStream = null;
         }
         isRecording = false;
+        const wasAuto = recAutoMode;
+        recAutoMode = false;
         if (recTimerInterval) {
           clearInterval(recTimerInterval);
           recTimerInterval = null;
@@ -1671,31 +1943,58 @@
           const blob = new Blob(recChunks, { type: finalMime });
           cardState.recordingBlob = blob;
           cardState.recordingUrl = URL.createObjectURL(blob);
-          const durSec = Math.min(6, Math.max(0.4, (Date.now() - recStartTs) / 1000)).toFixed(1);
+          const durSec = Math.min(recMaxSec, Math.max(0.4, (Date.now() - recStartTs) / 1000)).toFixed(1);
           cardState.speechStatus = { text: `Recorded ${durSec}s — tap Native → Me or ✨ AI Tone Coach`, verdict: null };
+          cardState.autoRecLabel = `Recorded ${durSec}s — tap Native → Me to compare`;
+        }
+        if (wasAuto && cardState) {
+          if (cardState.stage === 1 && !cardState.loggedReview) {
+            completeStage1Echo();
+            return;
+          }
+          if (cardState.stage > 1 && !cardState.revealed) {
+            handleRevealAndAutoRate(false);
+            return;
+          }
         }
         renderCurrentCard();
       };
 
       isRecording = true;
       recStartTs = Date.now();
-      cardState.speechStatus = { text: 'Recording... 0.0s / 6.0s (tap to stop)', verdict: null };
+      cardState.autoRecLabel = `${promptLabel} ${maxSec.toFixed(1)}s`;
+      cardState.speechStatus = { text: `${promptLabel} 0.0s / ${maxSec.toFixed(1)}s (tap Stop)`, verdict: null };
       mediaRecorder.start();
       renderCurrentCard();
 
       recTimerInterval = setInterval(() => {
         const elapsed = (Date.now() - recStartTs) / 1000;
+        const rem = Math.max(0, maxSec - elapsed);
         const statusEl = $('#speech-status-line');
+        const bannerEl = $('#autorec-banner');
         if (statusEl) {
-          statusEl.textContent = `Recording... ${Math.min(6, elapsed).toFixed(1)}s / 6.0s (tap to stop)`;
+          statusEl.textContent = `${promptLabel} ${Math.min(maxSec, elapsed).toFixed(1)}s / ${maxSec.toFixed(1)}s (tap Stop)`;
         }
-        if (elapsed >= 6.0) {
+        if (bannerEl) {
+          bannerEl.textContent = `${promptLabel} ${rem.toFixed(1)}s left`;
+        }
+        if (elapsed >= maxSec) {
           stopRecording(false);
         }
       }, 100);
     } catch {
       stopRecording(true);
-      cardState.speechStatus = { text: 'Microphone permission denied — speak aloud & tap Reveal.', verdict: null };
+      recAutoMode = false;
+      if (auto) {
+        if (!autoRecordBlockedSession) {
+          autoRecordBlockedSession = true;
+          syncSessionAutoRecChip();
+          showToast('Mic permission unavailable — Auto-Rec paused for this session.', 'info');
+        }
+        cardState.autoRecLabel = 'Mic unavailable — speak aloud & tap Check';
+      } else {
+        cardState.speechStatus = { text: 'Microphone permission denied — speak aloud & tap Check.', verdict: null };
+      }
       renderCurrentCard();
     }
   }
@@ -3303,9 +3602,11 @@
   // ---- Settings ----
   function syncSettingsInputs() {
     dom.prefAutoplay.checked = Boolean(prefs.autoPlay);
+    if (dom.prefAutoRecord) dom.prefAutoRecord.checked = Boolean(prefs.autoRecord);
     dom.prefShowThai.checked = Boolean(prefs.showThai);
     dom.prefPauseTimer.checked = Boolean(prefs.pauseTimer);
     dom.prefSlowNew.checked = Boolean(prefs.slowNew);
+    syncSessionAutoRecChip();
 
     const isServer = backendMode === 'server';
     dom.runtimeModeBadge.textContent = isServer ? 'Local Server Connected' : 'Standalone Offline PWA';
@@ -3375,7 +3676,15 @@
     }
   }
 
+  function getCardStage(priorCard) {
+    const reps = (priorCard && priorCard.covered) ? (Number(priorCard.reps) || 0) : 0;
+    if (!priorCard || !priorCard.covered || reps === 0) return 1;
+    if (reps <= 2) return 2;
+    return 3;
+  }
+
   function closeSession(openTab = null) {
+    cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
     stopRecallTimer();
@@ -3399,10 +3708,12 @@
   }
 
   function loadCurrentCard() {
+    cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
     stopRecallTimer();
     stopMic();
+    syncSessionAutoRecChip();
 
     if (!session) return;
     const total = session.cards.length;
@@ -3415,20 +3726,29 @@
     const card = session.cards[session.index];
     const drillType = card.drill_type || 'listen_tap';
     const priorCard = getCardProgress(card.phrase.id);
+    const stage = getCardStage(priorCard);
+    const isStage1 = stage === 1;
+
     cardState = {
       card,
       drillType,
+      stage, // 1 = Learn & Echo (reps 0), 2 = Guided Recall (reps 1-2), 3 = Real Reflex (reps >= 3)
       choices: drillType === 'listen_tap' ? buildChoicesForCard(card) : [],
       selectedIndex: null,
       listenCorrect: null,
-      revealed: false,
-      showDialogueEnHint: false,
-      spokeAloud: drillType !== 'listen_tap',
+      revealed: isStage1, // Stage 1 teaches upfront — never tests cold!
+      showDialogueEnHint: isStage1,
+      showPhoneticsHint: false,
+      showStage3LocalText: false,
+      spokeAloud: isStage1 || drillType !== 'listen_tap',
       localThaiOverride: null,
       recallPct: 0,
       recallText: 'Speak aloud · 3s',
       recordingBlob: null,
       recordingUrl: null,
+      autoRecLabel: prefs.autoRecord && !autoRecordBlockedSession
+        ? (isStage1 ? '🎧 Listening Slow → Natural, then Auto-Rec…' : '🎙️ Auto-Rec armed after prompt')
+        : '',
       speechStatus: { text: 'Tier 1: Record & A/B Compare · Tier 2: Free th-TH · Tier 3: AI Tone Coach', verdict: null },
       aiCoachLoading: false,
       aiCoachResult: null,
@@ -3455,24 +3775,73 @@
 
     renderCurrentCard();
     autoPlayPromptAudio();
-    if (drillType === 'dialogue_reply' || drillType === 'speak_recall') {
+    if (!isStage1 && (drillType === 'dialogue_reply' || drillType === 'speak_recall')) {
       startRecallTimer();
     }
   }
 
   function autoPlayPromptAudio() {
-    if (!prefs.autoPlay || !cardState) return;
-    const { card, drillType } = cardState;
+    if (!cardState) return;
+    const { card, drillType, stage } = cardState;
     const audio = card.audio || {};
+    const targetCard = cardState;
+
+    // STAGE 1 · LEARN & ECHO: Auto-play Slow (-18%) -> 450ms beat -> Natural (-8%) -> 200ms -> Auto-Record!
+    if (stage === 1) {
+      const slowUrl = audio.slow_url;
+      const natUrl = audio.natural_url;
+      const triggerEchoAutoRec = () => {
+        if (cardState !== targetCard || !session) return;
+        scheduleAutoRecordAfterMs(200, '🎙️ Echo aloud now…', 4.5);
+      };
+
+      if (!prefs.autoPlay || (!slowUrl && !natUrl)) {
+        scheduleAutoRecordAfterMs(500, '🎙️ Echo aloud now…', 4.5);
+        return;
+      }
+
+      const slowBtn = $('#btn-play-slow');
+      const natBtn = $('#btn-play-natural');
+      if (slowUrl && natUrl) {
+        playUrl(slowUrl, slowBtn, () => {
+          if (cardState !== targetCard || !session) return;
+          shadowTimer = setTimeout(() => {
+            if (cardState !== targetCard || !session) return;
+            playUrl(natUrl, natBtn, triggerEchoAutoRec, card.phrase.thai, 0.94);
+          }, 450);
+        }, card.phrase.thai, 0.78);
+      } else {
+        playUrl(natUrl || slowUrl, natBtn || slowBtn, triggerEchoAutoRec, card.phrase.thai, 0.92);
+      }
+      return;
+    }
+
+    // STAGE 2 & STAGE 3
     if (drillType === 'listen_tap') {
+      if (!prefs.autoPlay) return;
       const url = (card.is_new && prefs.slowNew && audio.slow_url) ? audio.slow_url : (audio.natural_url || audio.slow_url);
       const orb = $('#btn-audio-orb');
       if (url) playUrl(url, orb, null, card.phrase.thai, 0.92);
-    } else if (drillType === 'dialogue_reply') {
+      return;
+    }
+
+    const recPrompt = stage === 2 ? '🎙️ Your turn…' : '🎙️ Reply now…';
+    if (drillType === 'dialogue_reply') {
       const url = audio.prompt_url;
       const btn = $('#btn-play-prompt');
       const dpThai = card.phrase.dialogue_prompt ? card.phrase.dialogue_prompt.thai : null;
-      if (url) playUrl(url, btn, null, dpThai, 0.94);
+      if (prefs.autoPlay && url) {
+        playUrl(url, btn, () => {
+          if (cardState === targetCard && !targetCard.revealed) {
+            scheduleAutoRecordAfterMs(200, recPrompt, 4.5);
+          }
+        }, dpThai, 0.94);
+      } else {
+        scheduleAutoRecordAfterMs(550, recPrompt, 4.5);
+      }
+    } else {
+      // speak_recall: give learner a brief moment to read the situation/silhouette, then auto-record
+      scheduleAutoRecordAfterMs(stage === 2 ? 700 : 500, recPrompt, 4.5);
     }
   }
 
@@ -3603,16 +3972,33 @@
     </div>`;
   }
 
+  function renderAutoRecIndicator() {
+    if (!cardState || (!prefs.autoRecord && !isRecording && !cardState.autoRecLabel)) return '';
+    if (!cardState.autoRecLabel && !isRecording) return '';
+    const text = isRecording ? (cardState.autoRecLabel || '🎙️ Recording…') : cardState.autoRecLabel;
+    return `<div id="autorec-banner" class="autorec-banner ${isRecording ? 'recording' : ''}">${esc(text)}</div>`;
+  }
+
   function renderCurrentCard() {
-    const { card, drillType, revealed } = cardState;
+    const { card, drillType, stage, revealed } = cardState;
     const p = card.phrase;
     const audio = card.audio || {};
     const mod = moduleMap.get(p.module_id);
     const showThai = isThaiVisibleOnCard();
+    const isLastCard = session && session.index >= session.cards.length - 1;
+
+    const stageMeta = stage === 1
+      ? { cls: 'stage-1', label: 'STAGE 1 · LEARN & ECHO' }
+      : (stage === 2
+        ? { cls: 'stage-2', label: 'STAGE 2 · GUIDED RECALL' }
+        : { cls: 'stage-3', label: 'STAGE 3 · REAL REFLEX' });
 
     let badgeLabel = 'EAR REFLEX';
     let badgeCls = 'drill-listen';
-    if (drillType === 'dialogue_reply') {
+    if (stage === 1) {
+      badgeLabel = 'FIRST ECHO';
+      badgeCls = 'drill-speak';
+    } else if (drillType === 'dialogue_reply') {
       badgeLabel = '2-TURN DIALOGUE';
       badgeCls = 'drill-dialogue';
     } else if (drillType === 'speak_recall') {
@@ -3622,8 +4008,81 @@
 
     let bodyHtml = '';
 
-    // ---- 1. LISTEN & TAP ----
-    if (drillType === 'listen_tap') {
+    // ---- STAGE 1: LEARN & ECHO (Brand-New Phrase — Never Test Cold!) ----
+    if (stage === 1) {
+      const dp = p.dialogue_prompt;
+      const localContextHtml = dp ? `
+        <div class="local-bubble">
+          <div class="local-bubble-top">
+            <span class="local-speaker-label">${esc(dp.role || 'Bangkok Local')} · ${dp.speaker_gender === 'male' ? 'Male local' : 'Female local'}</span>
+            <button type="button" id="btn-play-prompt" class="speed-btn" data-audio-url="${esc(audio.prompt_url || '')}" data-audio-thai="${esc(dp.thai || '')}">🔊 Hear Local</button>
+          </div>
+          ${dp.romanization ? `<p class="local-rom">${esc(dp.romanization)}</p>` : ''}
+          ${showThai && dp.thai ? `<p class="local-thai" lang="th">${esc(dp.thai)}</p>` : ''}
+          ${dp.english ? `<p class="local-en-hint">“${esc(dp.english)}”</p>` : ''}
+        </div>
+      ` : '';
+
+      const ar = cardState.autoRating;
+      const bottomActionHtml = cardState.loggedReview && ar
+        ? `<div class="auto-rate-panel">
+            <div class="auto-rate-badge rate-${esc(ar.rating)}" id="auto-rate-badge" data-auto-rating="${esc(ar.rating)}">
+              <span class="auto-rate-main">${ar.autoRated ? '⚡ Auto-rated:' : '✓ Updated:'} <strong>${esc(ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1))}</strong></span>
+              <span class="auto-rate-reason">${esc(ar.reason)}</span>
+            </div>
+            <button type="button" id="btn-next-card" class="btn-primary btn-next-card">${isLastCard ? 'Finish Sprint →' : 'Next Card →'}</button>
+            <div class="honest-check-row" aria-label="Optional honest-check override">
+              <button type="button" class="honest-pill ${cardState.overridden === 'again' ? 'active-miss' : ''}" data-honest-override="again">Actually missed</button>
+              <button type="button" class="honest-pill ${cardState.overridden === 'hard' ? 'active-hard' : ''}" data-honest-override="hard">Felt hard</button>
+            </div>
+          </div>`
+        : `<button type="button" id="btn-stage1-done" class="btn-primary btn-full">I echoed it — Done →</button>`;
+
+      bodyHtml = `
+        ${localContextHtml}
+        <div class="speed-row">
+          <button type="button" class="speed-btn" id="btn-play-slow" data-audio-url="${esc(audio.slow_url || '')}" data-audio-rate="0.78">🐢 Slow</button>
+          <button type="button" class="speed-btn" id="btn-play-natural" data-audio-url="${esc(audio.natural_url || '')}" data-audio-rate="0.94">⚡ Natural</button>
+          <button type="button" class="speed-btn" id="btn-shadow-loop">🔁 Shadow Loop</button>
+        </div>
+
+        <div class="reveal-phonetics">
+          <p class="reveal-romanization">${esc(p.romanization)}</p>
+          <p class="reveal-english">${esc(p.english)}</p>
+        </div>
+
+        ${renderSyllableStrip(p.syllables)}
+        ${renderAutoRecIndicator()}
+        ${renderSpeechJudgePanel()}
+
+        <div class="gloss-tip-grid">
+          ${p.literal_gloss ? `<div class="info-strip">
+            <span class="info-strip-label">Literal Chunks</span>
+            <span class="info-strip-text">${esc(p.literal_gloss)}</span>
+          </div>` : ''}
+          ${p.usage_tip ? `<div class="info-strip tip-strip">
+            <span class="info-strip-label">Bangkok Tip</span>
+            <span class="info-strip-text">${esc(p.usage_tip)}</span>
+          </div>` : ''}
+        </div>
+
+        <div class="thai-script-footer">
+          <button type="button" id="btn-card-thai-toggle" class="thai-script-toggle">
+            ${showThai ? 'Hide Thai script' : 'Show Thai script'}
+          </button>
+          <button type="button" id="btn-toggle-spoke" class="spoke-check-pill ${cardState.spokeAloud ? 'checked' : ''}">
+            <span>${cardState.spokeAloud ? '✓' : '○'}</span>
+            <span>Spoke aloud</span>
+          </button>
+          ${showThai ? `<div class="thai-script-box" lang="th">${esc(p.thai)}</div>` : ''}
+        </div>
+
+        ${bottomActionHtml}
+      `;
+    }
+
+    // ---- STAGE 2 & 3: LISTEN & TAP ----
+    else if (drillType === 'listen_tap') {
       const choicesHtml = cardState.choices
         .map((choice, idx) => {
           let cls = 'choice-btn';
@@ -3658,7 +4117,7 @@
       `;
     }
 
-    // ---- 2. 2-TURN DIALOGUE REPLY ----
+    // ---- STAGE 2 & 3: 2-TURN DIALOGUE REPLY ----
     else if (drillType === 'dialogue_reply') {
       const dp = p.dialogue_prompt || {
         speaker_gender: 'female',
@@ -3668,6 +4127,17 @@
         thai: '',
       };
       const genderLabel = dp.speaker_gender === 'male' ? 'Male local' : 'Female local';
+      const hideLocalText = stage === 3 && !revealed && !cardState.showStage3LocalText;
+
+      const stage2ScaffoldHtml = (!revealed && stage === 2) ? `
+        <div class="tone-silhouette-wrap" data-stage2-silhouette="true">
+          <span class="tone-silhouette-label">Tone Melody Cue (text hidden)</span>
+          ${renderToneSilhouette(p.syllables)}
+          ${cardState.showPhoneticsHint
+            ? `<div class="phonetics-hint-box">${esc(p.romanization)}</div>`
+            : `<button type="button" id="btn-show-phonetics-hint" class="local-hint-btn">Show Phonetics Hint</button>`}
+        </div>
+      ` : '';
 
       bodyHtml = `
         <div class="local-bubble">
@@ -3677,18 +4147,22 @@
               🔊 Replay Local
             </button>
           </div>
-          ${dp.romanization ? `<p class="local-rom">${esc(dp.romanization)}</p>` : ''}
-          ${showThai && dp.thai ? `<p class="local-thai" lang="th">${esc(dp.thai)}</p>` : ''}
-          <button type="button" id="btn-toggle-dialogue-hint" class="local-hint-btn">
-            ${cardState.showDialogueEnHint ? 'Hide English meaning' : 'Show English hint'}
-          </button>
-          ${cardState.showDialogueEnHint && dp.english ? `<p class="local-en-hint">“${esc(dp.english)}”</p>` : ''}
+          ${hideLocalText
+            ? `<button type="button" id="btn-toggle-stage3-transcript" class="local-hint-btn">Show local transcript (hint)</button>`
+            : `${dp.romanization ? `<p class="local-rom">${esc(dp.romanization)}</p>` : ''}
+               ${showThai && dp.thai ? `<p class="local-thai" lang="th">${esc(dp.thai)}</p>` : ''}
+               <button type="button" id="btn-toggle-dialogue-hint" class="local-hint-btn">
+                 ${cardState.showDialogueEnHint ? 'Hide English meaning' : 'Show English hint'}
+               </button>
+               ${cardState.showDialogueEnHint && dp.english ? `<p class="local-en-hint">“${esc(dp.english)}”</p>` : ''}`}
         </div>
 
         <div class="speak-prompt-box">
           <div class="speak-prompt-eyebrow">Your Male Reply (phǒm / khráp)</div>
           <p class="speak-prompt-english">${esc(p.english)}</p>
         </div>
+
+        ${stage2ScaffoldHtml}
 
         ${!revealed ? `
           ${prefs.pauseTimer ? `<div class="recall-beat">
@@ -3699,6 +4173,7 @@
             <div class="recall-beat-track"><div id="recall-beat-fill" class="recall-beat-fill" style="width:${Math.round(cardState.recallPct || 0)}%"></div></div>
           </div>` : ''}
 
+          ${renderAutoRecIndicator()}
           ${renderSpeechJudgePanel()}
 
           <div class="speak-action-row">
@@ -3709,13 +4184,25 @@
       `;
     }
 
-    // ---- 3. SPEAK & SHADOW RECALL ----
+    // ---- STAGE 2 & 3: SPEAK & SHADOW RECALL ----
     else {
+      const stage2ScaffoldHtml = (!revealed && stage === 2) ? `
+        <div class="tone-silhouette-wrap" data-stage2-silhouette="true">
+          <span class="tone-silhouette-label">Tone Melody Cue (text hidden)</span>
+          ${renderToneSilhouette(p.syllables)}
+          ${cardState.showPhoneticsHint
+            ? `<div class="phonetics-hint-box">${esc(p.romanization)}</div>`
+            : `<button type="button" id="btn-show-phonetics-hint" class="local-hint-btn">Show Phonetics Hint</button>`}
+        </div>
+      ` : '';
+
       bodyHtml = `
         <div class="speak-prompt-box">
           <div class="speak-prompt-eyebrow">Say aloud in male Bangkok Thai</div>
           <p class="speak-prompt-english">${esc(p.english)}</p>
         </div>
+
+        ${stage2ScaffoldHtml}
 
         ${!revealed ? `
           ${prefs.pauseTimer ? `<div class="recall-beat">
@@ -3726,6 +4213,7 @@
             <div class="recall-beat-track"><div id="recall-beat-fill" class="recall-beat-fill" style="width:${Math.round(cardState.recallPct || 0)}%"></div></div>
           </div>` : ''}
 
+          ${renderAutoRecIndicator()}
           ${renderSpeechJudgePanel()}
 
           <div class="speak-action-row">
@@ -3737,9 +4225,10 @@
     }
 
     dom.sessionStage.innerHTML = `
-      <div class="drill-card" data-drill-type="${esc(drillType)}" data-thai-visible="${showThai ? 'true' : 'false'}">
+      <div class="drill-card" data-drill-type="${esc(drillType)}" data-stage="${stage}" data-thai-visible="${showThai ? 'true' : 'false'}">
         <div class="drill-badges">
           <div class="drill-badge-left">
+            <span class="stage-pill ${stageMeta.cls}">${stageMeta.label}</span>
             <span class="drill-type-pill ${badgeCls}">${badgeLabel}</span>
             ${card.is_new ? '<span class="badge-new">NEW</span>' : ''}
           </div>
@@ -3748,6 +4237,23 @@
         ${bodyHtml}
       </div>
     `;
+  }
+
+  function completeStage1Echo() {
+    if (!cardState || cardState.stage !== 1) return;
+    cancelAutoRecord();
+    if (isRecording) stopRecording(false);
+    cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+    cardState.spokeAloud = true;
+
+    let ratingInfo = { rating: 'good', reason: 'First echo completed', autoRated: true };
+    if (cardState.aiToneScore !== null || cardState.speechVerdict) {
+      ratingInfo = computeAutoRating(cardState, cardState.drillType);
+    }
+    cardState.autoRating = ratingInfo;
+    cardState.revealed = true;
+    renderCurrentCard();
+    commitCardReview(ratingInfo, cardState.loggedReview);
   }
 
   function handleSelectChoice(idx) {
@@ -3766,6 +4272,7 @@
 
   function handleRevealAndAutoRate(forgot = false) {
     if (!cardState || cardState.revealed) return;
+    cancelAutoRecord();
     stopRecallTimer();
     stopMic();
     if (isRecording) stopRecording(false);
@@ -3883,7 +4390,13 @@
   }
 
   function advanceToNextCard() {
-    if (!session || !cardState || !cardState.revealed) return;
+    if (!session || !cardState) return;
+    if (cardState.stage === 1 && !cardState.loggedReview) {
+      completeStage1Echo();
+      return;
+    }
+    if (!cardState.revealed) return;
+    cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
     stopRecallTimer();
@@ -4021,6 +4534,678 @@
   }
 
   // ========================================================================
+  // Live Bangkok Roleplay (Gemini 4 Live Full-Duplex Voice)
+  // ========================================================================
+
+  function getSelectedLiveScenario() {
+    return LIVE_SCENARIOS.find((s) => s.id === liveCall.scenarioId) || LIVE_SCENARIOS[0];
+  }
+
+  function getCoveredAndCorePhrases() {
+    const phrases = (appState && appState.curriculum && appState.curriculum.phrases) || [];
+    const cards = (appState && appState.progress && appState.progress.cards) || {};
+    const covered = phrases.filter((p) => Boolean(cards[p.id] && cards[p.id].covered));
+    const coreFallback = phrases.filter((p) => p.module_id === 'm01');
+    return { covered, coreFallback };
+  }
+
+  function getCoveredLifelines() {
+    const { covered, coreFallback } = getCoveredAndCorePhrases();
+    const out = [];
+    const seen = new Set();
+
+    // Always include up to 4 of the user's actual covered phrases first
+    for (const p of covered.slice(0, 4)) {
+      if (!seen.has(p.id)) {
+        seen.add(p.id);
+        out.push({ rom: p.romanization, en: p.english });
+      }
+    }
+
+    // Add essential Day-1 survival lifelines if space remains
+    const essentials = [
+      { id: 'lifeline_slow', rom: 'phûut cháa-cháa nòi khráp', en: 'Speak slowly please' },
+      { id: 'lifeline_again', rom: 'ìik thii dâi mái khráp', en: 'One more time please?' },
+    ];
+    for (const p of coreFallback.slice(0, 4)) {
+      if (out.length >= 4) break;
+      if (!seen.has(p.id)) {
+        seen.add(p.id);
+        out.push({ rom: p.romanization, en: p.english });
+      }
+    }
+    for (const e of essentials) {
+      if (out.length >= 6) break;
+      if (!out.some((x) => x.rom === e.rom)) out.push({ rom: e.rom, en: e.en });
+    }
+    return out;
+  }
+
+  function buildLiveSystemInstruction(scenario) {
+    const { covered, coreFallback } = getCoveredAndCorePhrases();
+    const activePool = covered.length >= 10
+      ? covered.slice(0, 30)
+      : [...covered, ...coreFallback.filter((c) => !covered.some((x) => x.id === c.id))].slice(0, 22);
+
+    const phraseList = activePool
+      .map((p) => `- ${p.thai} (${p.romanization}) = ${p.english}`)
+      .join('\n');
+
+    return [
+      `You are roleplaying as a ${scenario.partnerRole} at ${scenario.setting}.`,
+      'The user is a MALE learner practicing spoken Bangkok Thai for leisure & business trips in Thailand.',
+      `Your persona gender is ${scenario.partnerGender}: speak natural spoken Bangkok Thai matching your persona (${scenario.partnerGender === 'female' ? 'use ค่ะ / คะ naturally' : 'use ครับ naturally'}).`,
+      'The user should reply in male Thai (ผม / ครับ).',
+      'STRICT CONVERSATION RULES:',
+      '1. Keep EVERY turn very short (1 simple spoken Thai sentence at a time, clear and slightly slow) so the learner can respond easily.',
+      '2. Stay close to the learner’s covered vocabulary listed below. Do not overwhelm them with long or literary Thai.',
+      '3. If the learner makes a noticeable tone or male-politeness mistake (for example using ค่ะ instead of ครับ), give ONE warm 1-sentence English + phonetic coaching tip and then smoothly continue the roleplay.',
+      '4. If the learner pauses, says "help", or says "slower" / "พูดช้าๆ หน่อยครับ", repeat your line slower and give a brief English + romanized hint for how they can reply.',
+      `Learner currently has ${covered.length} covered phrases. Active vocabulary to prioritize:`,
+      phraseList || '- สวัสดีครับ (sà-wàt-dii khráp) = Hello\n- ขอบคุณมากครับ (khàwp-khun mâak khráp) = Thank you very much',
+    ].join('\n');
+  }
+
+  function renderLifelinesHtml(items) {
+    return items
+      .map((it) => `<div class="lifeline-chip">
+        <span class="lifeline-rom">${esc(it.rom)}</span>
+        <span class="lifeline-en">${esc(it.en)}</span>
+      </div>`)
+      .join('');
+  }
+
+  function setLiveStatus(statusKey, label) {
+    dom.liveCallStatusPill.className = `live-status-pill status-${statusKey}`;
+    dom.liveCallStatusPill.textContent = label;
+  }
+
+  function renderLiveSetupView() {
+    const hasKey = Boolean(getGeminiKey());
+    dom.liveNoKeyBanner.classList.toggle('hidden', hasKey);
+    dom.btnStartLiveCall.disabled = !hasKey;
+
+    const { covered } = getCoveredAndCorePhrases();
+    dom.liveLevelNote.textContent = covered.length >= 10
+      ? `Tuned to your ${covered.length} covered phrases — natural Bangkok pace.`
+      : `Day-1 Friendly mode: tuned to your ${covered.length} covered phrase${covered.length === 1 ? '' : 's'} + Mission 1 core male reflexes.`;
+
+    dom.liveScenariosGrid.innerHTML = LIVE_SCENARIOS.map((sc) => {
+      const selected = sc.id === liveCall.scenarioId;
+      return `<button type="button" class="scenario-card ${selected ? 'selected' : ''}" data-live-scenario="${esc(sc.id)}" role="radio" aria-checked="${selected ? 'true' : 'false'}">
+        <span class="scenario-icon" aria-hidden="true">${esc(sc.icon)}</span>
+        <div class="scenario-body">
+          <div class="scenario-title-row">
+            <span class="scenario-title">${esc(sc.title)}</span>
+            <span class="scenario-tag">${esc(sc.badge)}</span>
+          </div>
+          <p class="scenario-desc">${esc(sc.desc)}</p>
+        </div>
+      </button>`;
+    }).join('');
+
+    const lifelinesHtml = renderLifelinesHtml(getCoveredLifelines());
+    dom.liveSetupLifelines.innerHTML = lifelinesHtml;
+    dom.liveActiveLifelines.innerHTML = lifelinesHtml;
+  }
+
+  function openLiveCallSheet() {
+    stopAudio();
+    liveCall.open = true;
+    dom.liveCallOverlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    dom.liveSetupView.classList.remove('hidden');
+    dom.liveActiveView.classList.add('hidden');
+    dom.liveCallHeaderTitle.textContent = '📞 Live Bangkok Roleplay';
+    dom.liveCallTimer.classList.add('hidden');
+    setLiveStatus('idle', 'Ready');
+    renderLiveSetupView();
+  }
+
+  function closeLiveCallSheet() {
+    endLiveVoiceCall(false);
+    liveCall.open = false;
+    dom.liveCallOverlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function appendLiveSystemMsg(text) {
+    const div = document.createElement('div');
+    div.className = 'live-msg live-msg-sys';
+    div.textContent = text;
+    dom.liveTranscript.appendChild(div);
+    dom.liveTranscript.scrollTop = dom.liveTranscript.scrollHeight;
+  }
+
+  function appendLiveTranscriptChunk(who, chunk) {
+    if (!chunk) return;
+    const isUser = who === 'user';
+    let bubble = isUser ? liveCall.currentUserBubble : liveCall.currentLocalBubble;
+    if (!bubble) {
+      bubble = document.createElement('div');
+      bubble.className = isUser ? 'live-msg live-msg-user' : 'live-msg live-msg-local';
+      const label = document.createElement('span');
+      label.className = 'live-msg-who';
+      label.textContent = isUser ? 'You (phǒm / khráp)' : getSelectedLiveScenario().title;
+      const body = document.createElement('span');
+      body.className = 'live-msg-text';
+      body.textContent = '';
+      bubble.appendChild(label);
+      bubble.appendChild(body);
+      dom.liveTranscript.appendChild(bubble);
+      if (isUser) {
+        liveCall.currentUserBubble = bubble;
+        liveCall.currentLocalBubble = null;
+      } else {
+        liveCall.currentLocalBubble = bubble;
+        liveCall.currentUserBubble = null;
+      }
+    }
+    const textSpan = bubble.querySelector('.live-msg-text');
+    if (textSpan) textSpan.textContent += chunk;
+    dom.liveTranscript.scrollTop = dom.liveTranscript.scrollHeight;
+  }
+
+  function updateLiveMicMeter(rms) {
+    if (!dom.liveMeterBars) return;
+    dom.liveMeterBars.classList.toggle('muted', liveCall.muted);
+    const bars = Array.from(dom.liveMeterBars.children);
+    const level = liveCall.muted ? 0 : Math.min(1, rms * 6.5);
+    const weights = [0.45, 0.72, 0.92, 1.0, 0.92, 0.72, 0.45];
+    bars.forEach((bar, i) => {
+      const h = Math.max(4, Math.round(4 + level * 22 * weights[i % weights.length]));
+      bar.style.height = `${h}px`;
+    });
+  }
+
+  function int16BufferToBase64(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToInt16Array(b64) {
+    const binary = atob(b64);
+    const len = binary.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i += 1) bytes[i] = binary.charCodeAt(i);
+    return new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
+  }
+
+  function ensureLivePlayContext() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!liveCall.playCtx) {
+      try {
+        liveCall.playCtx = new AC({ sampleRate: 24000 });
+      } catch {
+        liveCall.playCtx = new AC();
+      }
+      liveCall.nextPlayTime = 0;
+    }
+    if (liveCall.playCtx.state === 'suspended') {
+      liveCall.playCtx.resume().catch(() => {});
+    }
+    return liveCall.playCtx;
+  }
+
+  function flushLivePlayback() {
+    liveCall.activeSources.forEach((src) => {
+      try {
+        src.onended = null;
+        src.stop();
+      } catch {}
+    });
+    liveCall.activeSources.clear();
+    liveCall.nextPlayTime = 0;
+  }
+
+  function schedulePcm24kChunk(base64Pcm) {
+    const ctx = ensureLivePlayContext();
+    if (!ctx || !base64Pcm || !liveCall.active) return;
+    try {
+      const int16 = base64ToInt16Array(base64Pcm);
+      if (int16.length === 0) return;
+      const float32 = new Float32Array(int16.length);
+      for (let i = 0; i < int16.length; i += 1) {
+        float32[i] = int16[i] / 32768;
+      }
+      const buffer = ctx.createBuffer(1, float32.length, 24000);
+      buffer.copyToChannel(float32, 0);
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(ctx.destination);
+
+      const now = ctx.currentTime;
+      const startAt = Math.max(now + 0.015, liveCall.nextPlayTime);
+      liveCall.nextPlayTime = startAt + buffer.duration;
+      liveCall.activeSources.add(src);
+      setLiveStatus('speaking', 'Speaking');
+
+      src.onended = () => {
+        liveCall.activeSources.delete(src);
+        if (liveCall.active && liveCall.activeSources.size === 0) {
+          setLiveStatus(liveCall.muted ? 'muted' : 'listening', liveCall.muted ? 'Muted' : 'Listening');
+        }
+      };
+      src.start(startAt);
+    } catch {
+      // Ignore malformed audio chunk gracefully
+    }
+  }
+
+  function sendLivePcm16Chunk(pcmArrayBuffer) {
+    if (!liveCall.active || !liveCall.setupDone || liveCall.muted) return;
+    if (!liveCall.ws || liveCall.ws.readyState !== WebSocket.OPEN) return;
+    try {
+      liveCall.ws.send(JSON.stringify({
+        realtimeInput: {
+          audio: {
+            mimeType: 'audio/pcm;rate=16000',
+            data: int16BufferToBase64(pcmArrayBuffer),
+          },
+        },
+      }));
+    } catch {
+      // Ignore send error on closing socket
+    }
+  }
+
+  async function startLiveMicCapture() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      appendLiveSystemMsg('Microphone unavailable in this browser — connected in listen & hint mode.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+      });
+      if (!liveCall.active) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const micCtx = new AC();
+      if (micCtx.state === 'suspended') await micCtx.resume().catch(() => {});
+      const micSource = micCtx.createMediaStreamSource(stream);
+
+      liveCall.micStream = stream;
+      liveCall.micCtx = micCtx;
+      liveCall.micSource = micSource;
+
+      // Prefer AudioWorkletNode via inline Blob URL (zero external files) with ScriptProcessorNode fallback
+      if (micCtx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+        const workletCode = `
+          class Pcm16Downsampler extends AudioWorkletProcessor {
+            constructor() {
+              super();
+              this.targetRate = 16000;
+              this.ratio = sampleRate / this.targetRate;
+              this.phase = 0;
+              this.out = new Int16Array(1600);
+              this.idx = 0;
+              this.sumSq = 0;
+            }
+            process(inputs) {
+              const ch = inputs[0] && inputs[0][0];
+              if (!ch) return true;
+              while (this.phase < ch.length) {
+                const pos = Math.floor(this.phase);
+                const frac = this.phase - pos;
+                const s0 = ch[pos] || 0;
+                const s1 = ch[Math.min(pos + 1, ch.length - 1)] || s0;
+                const sample = s0 + (s1 - s0) * frac;
+                const clamped = Math.max(-1, Math.min(1, sample));
+                this.sumSq += clamped * clamped;
+                this.out[this.idx++] = clamped < 0 ? clamped * 32768 : clamped * 32767;
+                if (this.idx >= this.out.length) {
+                  const rms = Math.sqrt(this.sumSq / this.out.length);
+                  const copy = this.out.buffer.slice(0);
+                  this.port.postMessage({ pcm: copy, rms }, [copy]);
+                  this.idx = 0;
+                  this.sumSq = 0;
+                }
+                this.phase += this.ratio;
+              }
+              this.phase -= ch.length;
+              return true;
+            }
+          }
+          registerProcessor('khrapflow-pcm16', Pcm16Downsampler);
+        `;
+        const blob = new Blob([workletCode], { type: 'application/javascript' });
+        const blobUrl = URL.createObjectURL(blob);
+        try {
+          await micCtx.audioWorklet.addModule(blobUrl);
+          URL.revokeObjectURL(blobUrl);
+          if (!liveCall.active) return;
+          const workletNode = new AudioWorkletNode(micCtx, 'khrapflow-pcm16');
+          workletNode.port.onmessage = (ev) => {
+            if (!ev.data) return;
+            updateLiveMicMeter(ev.data.rms || 0);
+            if (ev.data.pcm) sendLivePcm16Chunk(ev.data.pcm);
+          };
+          micSource.connect(workletNode);
+          liveCall.micNode = workletNode;
+          return;
+        } catch {
+          URL.revokeObjectURL(blobUrl);
+        }
+      }
+
+      // ScriptProcessorNode fallback
+      const proc = micCtx.createScriptProcessor(4096, 1, 1);
+      const ratio = micCtx.sampleRate / 16000;
+      let phase = 0;
+      let out = new Int16Array(1600);
+      let idx = 0;
+      let sumSq = 0;
+      proc.onaudioprocess = (ev) => {
+        const ch = ev.inputBuffer.getChannelData(0);
+        while (phase < ch.length) {
+          const pos = Math.floor(phase);
+          const sample = Math.max(-1, Math.min(1, ch[pos] || 0));
+          sumSq += sample * sample;
+          out[idx] = sample < 0 ? sample * 32768 : sample * 32767;
+          idx += 1;
+          if (idx >= out.length) {
+            updateLiveMicMeter(Math.sqrt(sumSq / out.length));
+            sendLivePcm16Chunk(out.buffer.slice(0));
+            idx = 0;
+            sumSq = 0;
+          }
+          phase += ratio;
+        }
+        phase -= ch.length;
+      };
+      const silentGain = micCtx.createGain();
+      silentGain.gain.value = 0;
+      micSource.connect(proc);
+      proc.connect(silentGain);
+      silentGain.connect(micCtx.destination);
+      liveCall.micNode = proc;
+    } catch {
+      appendLiveSystemMsg('Mic permission unavailable — connected in listen & Slower/Hint mode.');
+    }
+  }
+
+  async function handleLiveServerMessage(ev) {
+    if (!liveCall.active) return;
+    let msg;
+    try {
+      // CRITICAL (#59): Gemini Live sends UTF-8 JSON inside binary Blob/ArrayBuffer frames!
+      const text = typeof ev.data === 'string'
+        ? ev.data
+        : (ev.data instanceof Blob ? await ev.data.text() : new TextDecoder().decode(ev.data));
+      msg = JSON.parse(text);
+    } catch {
+      return;
+    }
+
+    if (msg.setupComplete) {
+      liveCall.setupDone = true;
+      setLiveStatus(liveCall.muted ? 'muted' : 'listening', liveCall.muted ? 'Muted' : 'Listening');
+      dom.liveMeterCaption.textContent = 'Connected — speak naturally in Thai or interrupt anytime';
+
+      // Kick off the roleplay immediately so the Bangkok local greets the user!
+      if (liveCall.ws && liveCall.ws.readyState === WebSocket.OPEN) {
+        try {
+          liveCall.ws.send(JSON.stringify({
+            clientContent: {
+              turns: [{
+                role: 'user',
+                parts: [{ text: 'Start the Bangkok roleplay now with a warm, very short 1-sentence Thai greeting suited to my level.' }],
+              }],
+              turnComplete: true,
+            },
+          }));
+        } catch {}
+      }
+      return;
+    }
+
+    const sc = msg.serverContent;
+    if (!sc) return;
+
+    if (sc.interrupted === true) {
+      flushLivePlayback();
+      liveCall.currentLocalBubble = null;
+      setLiveStatus(liveCall.muted ? 'muted' : 'listening', liveCall.muted ? 'Muted' : 'Listening');
+    }
+
+    if (sc.inputTranscription && sc.inputTranscription.text) {
+      appendLiveTranscriptChunk('user', sc.inputTranscription.text);
+    }
+
+    if (sc.outputTranscription && sc.outputTranscription.text) {
+      appendLiveTranscriptChunk('local', sc.outputTranscription.text);
+    }
+
+    if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+      for (const part of sc.modelTurn.parts) {
+        if (part && part.inlineData && part.inlineData.data) {
+          schedulePcm24kChunk(part.inlineData.data);
+        }
+      }
+    }
+
+    if (sc.turnComplete === true) {
+      liveCall.currentLocalBubble = null;
+      liveCall.currentUserBubble = null;
+      if (liveCall.activeSources.size === 0) {
+        setLiveStatus(liveCall.muted ? 'muted' : 'listening', liveCall.muted ? 'Muted' : 'Listening');
+      }
+    }
+  }
+
+  async function startLiveVoiceCall() {
+    const apiKey = getGeminiKey();
+    if (!apiKey) {
+      showToast('Add your personal Gemini API key in Settings first.', 'info');
+      return;
+    }
+
+    const scenario = getSelectedLiveScenario();
+    endLiveVoiceCall(false);
+
+    liveCall.active = true;
+    liveCall.setupDone = false;
+    liveCall.muted = false;
+    liveCall.startedAt = Date.now();
+    liveCall.currentUserBubble = null;
+    liveCall.currentLocalBubble = null;
+
+    dom.liveSetupView.classList.add('hidden');
+    dom.liveActiveView.classList.remove('hidden');
+    dom.liveCallHeaderTitle.textContent = `${scenario.icon} ${scenario.title}`;
+    dom.liveCallTimer.classList.remove('hidden');
+    dom.liveCallTimer.textContent = '0:00';
+    dom.liveTranscript.innerHTML = '';
+    dom.btnLiveMute.classList.remove('active-mute');
+    dom.liveMuteIcon.textContent = '🎙️';
+    dom.liveMuteLabel.textContent = 'Mute';
+    dom.liveActiveLifelines.innerHTML = renderLifelinesHtml(getCoveredLifelines());
+    setLiveStatus('connecting', 'Connecting…');
+    dom.liveMeterCaption.textContent = 'Connecting to Gemini Live Bangkok voice…';
+    appendLiveSystemMsg(`Connecting to ${scenario.title}…`);
+
+    ensureLivePlayContext();
+
+    if (liveCall.timerInterval) clearInterval(liveCall.timerInterval);
+    liveCall.timerInterval = setInterval(() => {
+      if (!liveCall.active) return;
+      dom.liveCallTimer.textContent = formatClock((Date.now() - liveCall.startedAt) / 1000);
+    }, 1000);
+
+    const wsUrl = `${GEMINI_LIVE_WS_BASE}?key=${encodeURIComponent(apiKey)}`;
+    let ws;
+    try {
+      ws = new WebSocket(wsUrl);
+      ws.binaryType = 'arraybuffer';
+    } catch (err) {
+      setLiveStatus('error', 'Error');
+      appendLiveSystemMsg(`WebSocket error: ${err.message}`);
+      return;
+    }
+    liveCall.ws = ws;
+
+    ws.onopen = () => {
+      if (!liveCall.active || liveCall.ws !== ws) return;
+      const setupPayload = {
+        setup: {
+          model: GEMINI_LIVE_MODEL,
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: scenario.voiceName },
+              },
+            },
+          },
+          systemInstruction: {
+            parts: [{ text: buildLiveSystemInstruction(scenario) }],
+          },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+        },
+      };
+      try {
+        ws.send(JSON.stringify(setupPayload));
+      } catch {
+        setLiveStatus('error', 'Error');
+      }
+      startLiveMicCapture();
+    };
+
+    ws.onmessage = handleLiveServerMessage;
+
+    ws.onerror = () => {
+      if (!liveCall.active || liveCall.ws !== ws) return;
+      setLiveStatus('error', 'Error');
+      appendLiveSystemMsg('Connection error — verify your Gemini API key and network.');
+    };
+
+    ws.onclose = (ev) => {
+      if (liveCall.ws !== ws) return;
+      if (liveCall.active) {
+        const reason = ev && ev.reason ? ` (${ev.reason})` : '';
+        appendLiveSystemMsg(`Call ended${reason}.`);
+        setLiveStatus('idle', 'Ended');
+        liveCall.active = false;
+        cleanupLiveMediaOnly();
+      }
+    };
+  }
+
+  function cleanupLiveMediaOnly() {
+    if (liveCall.timerInterval) {
+      clearInterval(liveCall.timerInterval);
+      liveCall.timerInterval = null;
+    }
+    flushLivePlayback();
+    if (liveCall.micNode) {
+      try { liveCall.micNode.disconnect(); } catch {}
+      liveCall.micNode = null;
+    }
+    if (liveCall.micSource) {
+      try { liveCall.micSource.disconnect(); } catch {}
+      liveCall.micSource = null;
+    }
+    if (liveCall.micStream) {
+      liveCall.micStream.getTracks().forEach((t) => t.stop());
+      liveCall.micStream = null;
+    }
+    if (liveCall.micCtx) {
+      liveCall.micCtx.close().catch(() => {});
+      liveCall.micCtx = null;
+    }
+    if (liveCall.playCtx) {
+      liveCall.playCtx.close().catch(() => {});
+      liveCall.playCtx = null;
+    }
+    updateLiveMicMeter(0);
+  }
+
+  function toggleLiveMute() {
+    if (!liveCall.active) return;
+    liveCall.muted = !liveCall.muted;
+    dom.btnLiveMute.classList.toggle('active-mute', liveCall.muted);
+    dom.liveMuteIcon.textContent = liveCall.muted ? '🔇' : '🎙️';
+    dom.liveMuteLabel.textContent = liveCall.muted ? 'Unmute' : 'Mute';
+    updateLiveMicMeter(0);
+
+    if (liveCall.muted) {
+      setLiveStatus('muted', 'Muted');
+      if (liveCall.ws && liveCall.ws.readyState === WebSocket.OPEN) {
+        try {
+          liveCall.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+        } catch {}
+      }
+    } else {
+      setLiveStatus(liveCall.activeSources.size > 0 ? 'speaking' : 'listening', liveCall.activeSources.size > 0 ? 'Speaking' : 'Listening');
+    }
+  }
+
+  function sendLiveSlowerHint() {
+    if (!liveCall.active || !liveCall.ws || liveCall.ws.readyState !== WebSocket.OPEN) return;
+    flushLivePlayback();
+    liveCall.currentLocalBubble = null;
+    appendLiveSystemMsg('Asked for slower speech & a quick hint…');
+    try {
+      liveCall.ws.send(JSON.stringify({
+        clientContent: {
+          turns: [{
+            role: 'user',
+            parts: [{ text: 'Please speak slower, repeat what you just said simply, and give me a quick 1-line English and phonetic hint for how I can reply in male Thai (khráp).' }],
+          }],
+          turnComplete: true,
+        },
+      }));
+    } catch {}
+  }
+
+  function endLiveVoiceCall(returnToSetup = true) {
+    liveCall.active = false;
+    liveCall.setupDone = false;
+    const ws = liveCall.ws;
+    liveCall.ws = null;
+    if (ws) {
+      try {
+        ws.onopen = null;
+        ws.onmessage = null;
+        ws.onerror = null;
+        ws.onclose = null;
+        if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+          ws.close();
+        }
+      } catch {}
+    }
+    cleanupLiveMediaOnly();
+    liveCall.currentUserBubble = null;
+    liveCall.currentLocalBubble = null;
+    if (returnToSetup && liveCall.open) {
+      dom.liveActiveView.classList.add('hidden');
+      dom.liveSetupView.classList.remove('hidden');
+      dom.liveCallHeaderTitle.textContent = '📞 Live Bangkok Roleplay';
+      dom.liveCallTimer.classList.add('hidden');
+      setLiveStatus('idle', 'Ready');
+      renderLiveSetupView();
+    }
+  }
+
+  // ========================================================================
   // Event Binding
   // ========================================================================
 
@@ -4042,7 +5227,27 @@
     dom.btnStartDaily.addEventListener('click', () => startSession('daily'));
     dom.btnStartWeak.addEventListener('click', () => startSession('weak'));
     dom.btnStartDialogue.addEventListener('click', () => startSession('dialogue'));
+    dom.btnOpenLiveCall.addEventListener('click', openLiveCallSheet);
+    dom.btnMissionsLiveCall.addEventListener('click', openLiveCallSheet);
     dom.kpiSleepCard.addEventListener('click', () => setTab('sleep'));
+
+    // Live Bangkok Roleplay controls
+    dom.btnCloseLiveCall.addEventListener('click', closeLiveCallSheet);
+    dom.btnLiveGotoSettings.addEventListener('click', () => {
+      closeLiveCallSheet();
+      setTab('settings');
+      dom.inputGeminiKey.focus();
+    });
+    dom.liveScenariosGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-live-scenario]');
+      if (!card) return;
+      liveCall.scenarioId = card.dataset.liveScenario;
+      renderLiveSetupView();
+    });
+    dom.btnStartLiveCall.addEventListener('click', startLiveVoiceCall);
+    dom.btnLiveMute.addEventListener('click', toggleLiveMute);
+    dom.btnLiveSlower.addEventListener('click', sendLiveSlowerHint);
+    dom.btnLiveEnd.addEventListener('click', () => endLiveVoiceCall(true));
 
     dom.nextMissionContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-launch-mission]');
@@ -4179,8 +5384,11 @@
     });
 
     window.addEventListener('hashchange', () => {
-      parseGistHashOnLoad();
+      const importedSetup = parseGistHashOnLoad();
       syncSettingsInputs();
+      if (importedSetup && getGistToken() && getGistId()) {
+        gistPullAndMerge(true);
+      }
     });
 
     // Cloud Sync (Private GitHub Gist) controls
@@ -4224,24 +5432,42 @@
       }
     });
 
+    if (dom.btnCopySetupLink) {
+      dom.btnCopySetupLink.addEventListener('click', copyOneTapPhoneSetupLink);
+    }
+
     // Settings toggles & Gemini API Key
     dom.prefAutoplay.addEventListener('change', () => {
       prefs.autoPlay = dom.prefAutoplay.checked;
       savePrefs();
+      scheduleGistAutoPush();
     });
+    if (dom.prefAutoRecord) {
+      dom.prefAutoRecord.addEventListener('change', () => {
+        prefs.autoRecord = dom.prefAutoRecord.checked;
+        if (!prefs.autoRecord) cancelAutoRecord();
+        else autoRecordBlockedSession = false;
+        savePrefs();
+        syncSessionAutoRecChip();
+        scheduleGistAutoPush();
+      });
+    }
     dom.prefShowThai.addEventListener('change', () => {
       prefs.showThai = dom.prefShowThai.checked;
       savePrefs();
       renderMissionsTab();
       renderSleepTab();
+      scheduleGistAutoPush();
     });
     dom.prefPauseTimer.addEventListener('change', () => {
       prefs.pauseTimer = dom.prefPauseTimer.checked;
       savePrefs();
+      scheduleGistAutoPush();
     });
     dom.prefSlowNew.addEventListener('change', () => {
       prefs.slowNew = dom.prefSlowNew.checked;
       savePrefs();
+      scheduleGistAutoPush();
     });
 
     dom.btnToggleKeyVis.addEventListener('click', () => {
@@ -4280,6 +5506,21 @@
 
     // Session Overlay events
     dom.btnCloseSession.addEventListener('click', () => closeSession());
+    if (dom.btnSessionAutoRec) {
+      dom.btnSessionAutoRec.addEventListener('click', () => {
+        if (prefs.autoRecord && !autoRecordBlockedSession) {
+          prefs.autoRecord = false;
+          cancelAutoRecord();
+          if (isRecording && recAutoMode) stopRecording(true);
+        } else {
+          prefs.autoRecord = true;
+          autoRecordBlockedSession = false;
+        }
+        savePrefs();
+        syncSettingsInputs();
+        showToast(prefs.autoRecord ? 'Auto-Rec ON' : 'Auto-Rec OFF (quiet mode)', 'info');
+      });
+    }
 
     dom.sessionStage.addEventListener('click', (e) => {
       const target = e.target;
@@ -4292,6 +5533,29 @@
 
       if (target.closest('#btn-next-card')) {
         advanceToNextCard();
+        return;
+      }
+
+      if (target.closest('#btn-stage1-done')) {
+        completeStage1Echo();
+        return;
+      }
+
+      if (target.closest('#btn-show-phonetics-hint')) {
+        if (cardState) {
+          cardState.showPhoneticsHint = true;
+          cardState.hintUsed = true;
+          renderCurrentCard();
+        }
+        return;
+      }
+
+      if (target.closest('#btn-toggle-stage3-transcript')) {
+        if (cardState) {
+          cardState.showStage3LocalText = true;
+          cardState.hintUsed = true;
+          renderCurrentCard();
+        }
         return;
       }
 
@@ -4399,6 +5663,10 @@
       }
       if (!dom.customPackModal.classList.contains('hidden')) {
         if (e.key === 'Escape') closeCustomPackModal();
+        return;
+      }
+      if (liveCall.open) {
+        if (e.key === 'Escape') closeLiveCallSheet();
         return;
       }
       if (sleepCtx.active) {

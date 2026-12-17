@@ -76,7 +76,7 @@
             <span class="btn-hero-meta" id="daily-sprint-meta">12 cards · Ear, Dialogue &amp; Speak</span>
           </button>
 
-          <div class="quick-pills">
+          <div class="quick-pills quick-pills-3">
             <button type="button" id="btn-start-weak" class="pill-btn">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -90,6 +90,11 @@
               </svg>
               <span>2-Turn Dialogues</span>
               <span class="pill-tag">Bangkok</span>
+            </button>
+            <button type="button" id="btn-open-live-call" class="pill-btn pill-btn-live">
+              <span aria-hidden="true">📞</span>
+              <span>Live Call</span>
+              <span class="pill-tag pill-tag-live">Voice AI</span>
             </button>
           </div>
         </div>
@@ -150,9 +155,14 @@
             <h2 class="panel-title">Trip &amp; Business Missions</h2>
             <p class="panel-subtitle">Drill the exact scenario right before your flight, Grab ride, or client dinner.</p>
           </div>
-          <button type="button" id="btn-open-custom-pack" class="btn-ai-chip" title="Generate a tailored male Thai trip pack with Gemini">
-            <span>✨ Custom Trip Pack</span>
-          </button>
+          <div class="header-action-chips">
+            <button type="button" id="btn-missions-live-call" class="btn-live-chip" title="Start live voice roleplay with Gemini Live">
+              <span>📞 Live Call</span>
+            </button>
+            <button type="button" id="btn-open-custom-pack" class="btn-ai-chip" title="Generate a tailored male Thai trip pack with Gemini">
+              <span>✨ Custom Trip Pack</span>
+            </button>
+          </div>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter missions by track">
@@ -319,6 +329,15 @@
 
           <label class="toggle-row">
             <div class="toggle-info">
+              <span class="toggle-label">Auto-record after prompt</span>
+              <span class="toggle-desc">Automatically starts 4.5s mic capture after native Thai audio finishes</span>
+            </div>
+            <input type="checkbox" id="pref-autorecord" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
               <span class="toggle-label">Show Thai script</span>
               <span class="toggle-desc">Off by default — stay focused on ears, phonetics &amp; 5-tone contours</span>
             </div>
@@ -373,9 +392,11 @@
           <div class="key-actions-row">
             <button type="button" id="btn-gist-connect" class="btn-primary btn-sm-primary">Connect &amp; Sync</button>
             <button type="button" id="btn-gist-sync-now" class="btn-secondary hidden">Sync Now</button>
-            <button type="button" id="btn-copy-gist-link" class="btn-ghost-sm hidden" title="Copy phone setup link with Gist ID only (no token)">Copy #gist Link</button>
+            <button type="button" id="btn-copy-gist-link" class="btn-ghost-sm hidden" title="Copy setup link with Gist ID only (no token)">Copy #gist Link</button>
+            <button type="button" id="btn-copy-setup-link" class="btn-ghost-sm hidden" title="Private 1-tap phone setup link encoding your local keys in URL hash only">📱 Copy 1-Tap Phone Setup Link</button>
             <button type="button" id="btn-gist-disconnect" class="btn-ghost-sm hidden">Disconnect</button>
           </div>
+          <p id="setup-link-note" class="setup-link-note hidden">Private — send only to yourself to set up your phone in 1 tap; the URL <code>#setup=</code> hash stays strictly in your browser and is scrubbed immediately on load.</p>
         </div>
 
         <!-- Optional Personal Gemini API Key (Local-Only) -->
@@ -508,6 +529,7 @@
             </div>
           </div>
 
+          <button type="button" id="btn-session-autorec" class="autorec-chip active" title="Toggle hands-free auto-record after audio">🎙️ Auto-Rec ON</button>
           <span id="session-counter" class="session-counter">1 / 12</span>
         </div>
 
@@ -580,6 +602,81 @@
             <button type="button" class="oled-timer-pill" data-oled-timer="15">15m</button>
             <button type="button" class="oled-timer-pill" data-oled-timer="30">30m</button>
             <button type="button" class="oled-timer-pill" data-oled-timer="loop">Loop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Live Bangkok Roleplay Overlay (Gemini Live Full-Duplex Voice) -->
+    <div id="live-call-overlay" class="live-call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live Bangkok Roleplay">
+      <div class="live-call-inner">
+        <div class="live-call-topbar">
+          <div class="live-call-title-wrap">
+            <span class="live-call-title" id="live-call-header-title">📞 Live Bangkok Roleplay</span>
+            <span id="live-call-status-pill" class="live-status-pill status-idle">Ready</span>
+          </div>
+          <div class="live-call-top-right">
+            <span id="live-call-timer" class="live-call-timer hidden">0:00</span>
+            <button type="button" id="btn-close-live-call" class="icon-btn" aria-label="Close Live Roleplay" title="Close (Esc)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Scenario Picker -->
+        <div id="live-setup-view" class="live-setup-view">
+          <p class="live-setup-intro">Practice real-time, hands-free spoken Bangkok Thai with sub-second replies and natural barge-in — tailored to your male <code>phǒm / khráp</code> level.</p>
+
+          <div id="live-nokey-banner" class="inline-notice hidden">
+            <span>Add your personal device-only Gemini API key in Settings to unlock Live Bangkok Voice Calls.</span>
+            <button type="button" id="btn-live-goto-settings" class="btn-ghost-sm">Open Settings</button>
+          </div>
+
+          <div id="live-level-note" class="live-level-note"></div>
+
+          <div id="live-scenarios-grid" class="live-scenarios-grid" role="radiogroup" aria-label="Bangkok roleplay scenarios"></div>
+
+          <div class="live-setup-lifelines-preview">
+            <span class="live-lifelines-label">Your Covered Lifelines (visible during call)</span>
+            <div id="live-setup-lifelines" class="live-lifelines-strip"></div>
+          </div>
+
+          <button type="button" id="btn-start-live-call" class="btn-primary btn-full btn-live-start">
+            <span>📞 Start Live Voice Call</span>
+          </button>
+          <p class="live-privacy-foot">Audio streams directly from your browser to Google Gemini Live using your local key — zero middleman server.</p>
+        </div>
+
+        <!-- Step 2: Active Full-Duplex Call -->
+        <div id="live-active-view" class="live-active-view hidden">
+          <div id="live-transcript" class="live-transcript" aria-live="polite"></div>
+
+          <div class="live-meter-wrap" aria-hidden="true">
+            <div class="live-meter-bars" id="live-meter-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="live-meter-caption" class="live-meter-caption">Speak naturally in Thai — interrupt anytime</span>
+          </div>
+
+          <div class="live-lifelines-box">
+            <span class="live-lifelines-label">Your Covered Lifelines · glance anytime</span>
+            <div id="live-active-lifelines" class="live-lifelines-strip"></div>
+          </div>
+
+          <div class="live-controls-bar">
+            <button type="button" id="btn-live-mute" class="live-ctrl-btn">
+              <span id="live-mute-icon">🎙️</span>
+              <span id="live-mute-label">Mute</span>
+            </button>
+            <button type="button" id="btn-live-slower" class="live-ctrl-btn">
+              <span>🐢</span>
+              <span>Slower / Hint</span>
+            </button>
+            <button type="button" id="btn-live-end" class="live-ctrl-btn live-ctrl-end">
+              <span>End Call</span>
+            </button>
           </div>
         </div>
       </div>
