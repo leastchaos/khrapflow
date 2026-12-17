@@ -3,8 +3,8 @@
    - Strictly relative paths (./) for GitHub Pages subpath & local LAN hosting
    - Auto-fallback Standalone localStorage FSRS engine (zero server required)
    - Live Web Audio API Covered-Only OLED Sleep Player (gapless rain + ducking)
-   - 3-Tier Speech Judge (Record A/B + Free th-TH + On-Demand Gemini 3.8 Flash)
-   - Custom Trip Pack generator (localStorage) + Import/Export JSON backup
+   - 3-Tier Speech Judge (Mic VAD + Free th-TH + Auto Gemini 4 Hydrogen Tone Judge)
+   - Custom Trip Pack generator (Gemini 4 Neon / Hydrogen -> localStorage) + JSON backup
    Zero external CDN dependencies. Zero hardcoded API keys.
    ========================================================================== */
 
@@ -21,8 +21,10 @@
   const GIST_FILENAME = 'khrapflow_progress.json';
   const GITHUB_GISTS_API = 'https://api.github.com/gists';
 
-  // Verified live Gemini Flash multimodal audio models (fallback order)
-  const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3-flash-preview'];
+  // Verified live Gemini 4 Interactions API models (stable v1/interactions)
+  const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
+  const GEMINI_TONE_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+  const GEMINI_PACK_MODELS = ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
   // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)
   const GEMINI_LIVE_MODEL = 'models/gemini-4-live';
   const GEMINI_LIVE_WS_BASE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
@@ -162,7 +164,7 @@
   let shadowActive = false;
   let recallInterval = null;
 
-  // ---- Tier 1: Voice Recorder (MediaRecorder) + Smart Auto-Record ----
+  // ---- Tier 1: Voice Recorder (MediaRecorder) + Web Audio VAD Silence Gate ----
   let mediaRecorder = null;
   let mediaStream = null;
   let recChunks = [];
@@ -171,6 +173,16 @@
   let isRecording = false;
   let recAutoMode = false;
   let recMaxSec = 6.0;
+  let recAudioCtx = null;
+  let recAnalyser = null;
+  let recMicSource = null;
+  let recPcmBuf = null;
+  let recAnalyzerActive = false;
+  let recHadSpeech = false;
+  let recSpeechFrames = 0;
+  let recNoiseFloor = 0.006;
+  let recLastSpeechTs = 0;
+  let recPeakRms = 0;
   let autoRecTimer = null;
   let autoRecToken = 0;
   let autoRecordBlockedSession = false;
@@ -824,12 +836,14 @@
     const hintUsed = Boolean(m.hintUsed);
     const wrongTaps = Number(m.wrongTaps) || 0;
     const forgotClicked = Boolean(m.forgotClicked);
+    const voiceDetected = Boolean(m.voiceDetected);
+    const stageNum = Number(m.stage) || 2;
     const speechVerdict = m.speechVerdict || null;
     const aiToneScore = (m.aiToneScore !== null && m.aiToneScore !== undefined && Number.isFinite(Number(m.aiToneScore)))
       ? Math.max(0, Math.min(10, Math.round(Number(m.aiToneScore))))
       : null;
 
-    if (drillType === 'listen_tap') {
+    if (drillType === 'listen_tap' && stageNum > 1) {
       if (wrongTaps > 0) {
         return { rating: 'again', reason: 'Missed first tap', autoRated: true };
       }
@@ -843,22 +857,44 @@
       return { rating: 'hard', reason: `Needed ${extraNote} (${sec}s)`, autoRated: true };
     }
 
-    // dialogue_reply & speak_recall
+    // Stage 1 · Learn & Echo (brand-new phrase echoed right after native prompt; cap at 'good' so Stage 2 still tests cold tomorrow)
+    if (stageNum === 1) {
+      if (aiToneScore !== null) {
+        if (aiToneScore >= 7) {
+          return { rating: 'good', reason: `Gemini 4 tone ${aiToneScore}/10 · clean echo`, autoRated: true };
+        }
+        if (aiToneScore >= 5) {
+          return { rating: 'hard', reason: `Gemini 4 tone ${aiToneScore}/10 · watch tones`, autoRated: true };
+        }
+        return { rating: 'again', reason: `Gemini 4 tone ${aiToneScore}/10 — retry echo`, autoRated: true };
+      }
+      if (speechVerdict) {
+        if (speechVerdict === 'pass') return { rating: 'good', reason: 'th-TH echo matched', autoRated: true };
+        if (speechVerdict === 'close') return { rating: 'hard', reason: 'th-TH echo close', autoRated: true };
+        return { rating: 'again', reason: 'th-TH echo retry', autoRated: true };
+      }
+      if (voiceDetected) {
+        return { rating: 'good', reason: 'Voice echo recorded (add Gemini key for AI tone score)', autoRated: true };
+      }
+      return { rating: 'good', reason: 'Manual self-check (off-mic)', autoRated: false };
+    }
+
+    // Stage 2 & Stage 3: dialogue_reply & speak_recall
     if (forgotClicked) {
       return { rating: 'again', reason: 'Needed answer reveal', autoRated: true };
     }
 
     if (aiToneScore !== null) {
       if (aiToneScore >= 9 && !hintUsed && replays === 0) {
-        return { rating: 'easy', reason: `AI tone ${aiToneScore}/10 (${sec}s)`, autoRated: true };
+        return { rating: 'easy', reason: `Gemini 4 tone ${aiToneScore}/10 (${sec}s)`, autoRated: true };
       }
       if (aiToneScore >= 7 && !hintUsed) {
-        return { rating: 'good', reason: `AI tone ${aiToneScore}/10`, autoRated: true };
+        return { rating: 'good', reason: `Gemini 4 tone ${aiToneScore}/10`, autoRated: true };
       }
-      if (aiToneScore >= 5 || hintUsed) {
-        return { rating: 'hard', reason: `AI tone ${aiToneScore}/10${hintUsed ? ', used hint' : ''}`, autoRated: true };
+      if (aiToneScore >= 5 || (aiToneScore >= 4 && hintUsed)) {
+        return { rating: 'hard', reason: `Gemini 4 tone ${aiToneScore}/10${hintUsed ? ', used hint' : ''}`, autoRated: true };
       }
-      return { rating: 'again', reason: `AI tone ${aiToneScore}/10 — retry`, autoRated: true };
+      return { rating: 'again', reason: `Gemini 4 tone ${aiToneScore}/10 — retry`, autoRated: true };
     }
 
     if (speechVerdict) {
@@ -874,11 +910,20 @@
       return { rating: 'again', reason: `th-TH retry (${sec}s)`, autoRated: true };
     }
 
+    // No speech judge ran: never grant unearned 'easy' or claim 'Auto-rated' if mic detected zero voice
+    if (!voiceDetected) {
+      if (hintUsed || replays > 1) {
+        const note = hintUsed ? 'used hint' : `${replays} replays`;
+        return { rating: 'hard', reason: `Self-checked (${note}, off-mic)`, autoRated: false };
+      }
+      return { rating: 'good', reason: 'Self-checked (off-mic)', autoRated: false };
+    }
+
     if (responseMs <= 4500 && !hintUsed && replays === 0 && !usedSlow) {
-      return { rating: 'easy', reason: `Fast recall (${sec}s, no hints)`, autoRated: true };
+      return { rating: 'easy', reason: `Fast recall (${sec}s, voice recorded)`, autoRated: true };
     }
     if (responseMs <= 9000 && !hintUsed && replays <= 1) {
-      return { rating: 'good', reason: `${sec}s, no hints`, autoRated: true };
+      return { rating: 'good', reason: `${sec}s, voice recorded`, autoRated: true };
     }
     const hardNote = hintUsed ? 'used hint' : (replays > 1 ? `${replays} replays` : 'extra recall time');
     return { rating: 'hard', reason: `${sec}s, ${hardNote}`, autoRated: true };
@@ -1828,11 +1873,88 @@
     }
   }
 
+  function stopMicAnalyzer() {
+    if (recMicSource) {
+      try { recMicSource.disconnect(); } catch {}
+      recMicSource = null;
+    }
+    recAnalyser = null;
+    recPcmBuf = null;
+    if (recAudioCtx) {
+      try { recAudioCtx.close(); } catch {}
+      recAudioCtx = null;
+    }
+  }
+
+  function startMicAnalyzer(stream) {
+    stopMicAnalyzer();
+    recAnalyzerActive = false;
+    recHadSpeech = false;
+    recSpeechFrames = 0;
+    recNoiseFloor = 0.006;
+    recLastSpeechTs = 0;
+    recPeakRms = 0;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || !stream) return;
+    try {
+      recAudioCtx = new AudioCtx();
+      if (recAudioCtx.state === 'suspended' && typeof recAudioCtx.resume === 'function') {
+        recAudioCtx.resume().catch(() => {});
+      }
+      recMicSource = recAudioCtx.createMediaStreamSource(stream);
+      recAnalyser = recAudioCtx.createAnalyser();
+      recAnalyser.fftSize = 1024;
+      recAnalyser.smoothingTimeConstant = 0.2;
+      recMicSource.connect(recAnalyser);
+      recPcmBuf = new Float32Array(recAnalyser.fftSize);
+    } catch {
+      stopMicAnalyzer();
+    }
+  }
+
+  function sampleMicVoiceActivity() {
+    if (!recAnalyser || !recPcmBuf || !recAudioCtx || recAudioCtx.state !== 'running') {
+      return false;
+    }
+    try {
+      recAnalyser.getFloatTimeDomainData(recPcmBuf);
+    } catch {
+      return false;
+    }
+    let sumSq = 0;
+    let peak = 0;
+    for (let i = 0; i < recPcmBuf.length; i += 1) {
+      const v = recPcmBuf[i];
+      const av = Math.abs(v);
+      if (av > peak) peak = av;
+      sumSq += v * v;
+    }
+    const rms = Math.sqrt(sumSq / recPcmBuf.length);
+    if (peak > 0.00005) recAnalyzerActive = true;
+    if (rms > recPeakRms) recPeakRms = rms;
+
+    const speechThresh = Math.max(0.013, recNoiseFloor * 2.5);
+    const isSpeech = rms >= speechThresh || peak >= 0.062;
+    if (isSpeech) {
+      recSpeechFrames += 1;
+      recLastSpeechTs = Date.now();
+      if (recSpeechFrames >= 3) {
+        recHadSpeech = true;
+      }
+    } else if (rms > 0.0001 && rms < 0.022 && !recHadSpeech) {
+      // Gently adapt ambient floor during initial pre-speech quiet frames
+      recNoiseFloor = Math.max(0.003, Math.min(0.020, recNoiseFloor * 0.85 + rms * 0.15));
+    }
+    return isSpeech;
+  }
+
   function stopRecording(discard = false) {
     if (recTimerInterval) {
       clearInterval(recTimerInterval);
       recTimerInterval = null;
     }
+    stopMicAnalyzer();
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
       try {
         if (discard) mediaRecorder.onstop = null;
@@ -1872,7 +1994,7 @@
     }
   }
 
-  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 4.5) {
+  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 5.0) {
     cancelAutoRecord();
     if (!prefs.autoRecord || autoRecordBlockedSession || !session || !cardState) return;
     const myToken = autoRecToken;
@@ -1899,10 +2021,12 @@
     if (!cardState) return;
     cancelAutoRecord();
     if (isRecording) {
+      // Treat manual stop as ready for automatic speech & tone evaluation
+      recAutoMode = true;
       stopRecording(false);
       return;
     }
-    await startVoiceRecording({ auto: false, maxSec: 6.0, promptLabel: 'Recording...' });
+    await startVoiceRecording({ auto: true, maxSec: 6.0, promptLabel: '🎙️ Speak aloud now…' });
   }
 
   async function startVoiceRecording({ auto = false, maxSec = 6.0, promptLabel = 'Recording...' } = {}) {
@@ -1926,14 +2050,16 @@
 
     stopAudio();
     stopMic();
-    cardState.spokeAloud = true;
     cardState.aiCoachResult = null;
     cardState.aiCoachError = null;
+    cardState.autoRecState = 'listening';
     recAutoMode = Boolean(auto);
     recMaxSec = maxSec;
+    const targetCard = cardState;
 
     try {
       mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      startMicAnalyzer(mediaStream);
       const mimeType = pickSupportedRecorderMime();
       recChunks = [];
       mediaRecorder = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
@@ -1943,6 +2069,10 @@
       };
 
       mediaRecorder.onstop = () => {
+        // Snapshot VAD metrics before cleaning up analyzer & stream
+        const analyzerRan = recAnalyzerActive;
+        const detectedVoice = recHadSpeech;
+        stopMicAnalyzer();
         if (mediaStream) {
           mediaStream.getTracks().forEach((t) => t.stop());
           mediaStream = null;
@@ -1954,19 +2084,74 @@
           clearInterval(recTimerInterval);
           recTimerInterval = null;
         }
-        if (recChunks.length > 0 && cardState) {
+        if (!cardState || cardState !== targetCard) {
+          return;
+        }
+
+        let blob = null;
+        const durNum = Math.min(recMaxSec, Math.max(0.3, (Date.now() - recStartTs) / 1000));
+        const durSec = durNum.toFixed(1);
+        if (recChunks.length > 0) {
           if (cardState.recordingUrl) {
             try { URL.revokeObjectURL(cardState.recordingUrl); } catch {}
           }
           const finalMime = (mediaRecorder && mediaRecorder.mimeType) || mimeType || 'audio/webm';
-          const blob = new Blob(recChunks, { type: finalMime });
+          blob = new Blob(recChunks, { type: finalMime });
           cardState.recordingBlob = blob;
           cardState.recordingUrl = URL.createObjectURL(blob);
-          const durSec = Math.min(recMaxSec, Math.max(0.4, (Date.now() - recStartTs) / 1000)).toFixed(1);
-          cardState.speechStatus = { text: `Recorded ${durSec}s — tap Native → Me or ✨ AI Tone Coach`, verdict: null };
-          cardState.autoRecLabel = `Recorded ${durSec}s — tap Native → Me to compare`;
         }
-        if (wasAuto && cardState) {
+
+        // If Web Audio Analyser ran cleanly and detected zero vocal energy, block silent auto-pass ($0 API spend!)
+        // If an exotic mobile WebView could not run AnalyserNode (!analyzerRan), fall back to Gemini's speech_detected check when key exists.
+        const hasUsableBlob = Boolean(blob && blob.size > 800);
+        const passedVoiceGate = hasUsableBlob && (detectedVoice || (!analyzerRan && Boolean(getGeminiKey())));
+
+        if (!passedVoiceGate) {
+          cardState.voiceDetected = false;
+          cardState.spokeAloud = false;
+          cardState.autoRecState = 'silent';
+          if (cardState.stage === 1) {
+            cardState.autoRecLabel = '🔇 No voice detected — tap 🎙️ Record & echo aloud';
+            cardState.speechStatus = {
+              text: 'No speech detected in mic — tap 🎙️ Record to echo aloud.',
+              verdict: { cls: 'retry', label: 'No Voice' },
+            };
+          } else {
+            cardState.autoRecLabel = '🔇 No voice detected — tap 🎙️ Record to speak, or Forgot / Need Hint';
+            cardState.speechStatus = {
+              text: 'No speech detected — tap 🎙️ Record to answer aloud, or tap Forgot / Need Hint.',
+              verdict: { cls: 'retry', label: 'No Voice' },
+            };
+          }
+          renderCurrentCard();
+          return;
+        }
+
+        // Real voice detected! Lock responseMs before any network roundtrip to Gemini 4
+        cardState.voiceDetected = true;
+        cardState.spokeAloud = true;
+        cardState.autoRecState = 'heard';
+        if (cardState.responseMs === null) {
+          cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+        }
+
+        // Primary path: automatically evaluate pronunciation & 5 tones with Gemini 4 Hydrogen whenever key is configured
+        if (getGeminiKey()) {
+          cardState.autoRecLabel = '✨ Gemini 4 Hydrogen checking your tones…';
+          cardState.speechStatus = { text: `Heard ${durSec}s — analyzing Bangkok tones with Gemini 4…`, verdict: null };
+          renderCurrentCard();
+          runAiToneCoach({ autoTriggered: true });
+          return;
+        }
+
+        // Zero-key / offline fallback (still protected by local Web Audio RMS voice gate so silence never passes!)
+        cardState.speechStatus = {
+          text: `Recorded ${durSec}s — tap Native → Me or add Gemini key in Settings for AI tone scoring`,
+          verdict: { cls: 'pass', label: 'Voice Heard' },
+        };
+        cardState.autoRecLabel = `Recorded ${durSec}s — tap Native → Me to compare`;
+
+        if (wasAuto) {
           if (cardState.stage === 1 && !cardState.loggedReview) {
             completeStage1Echo();
             return;
@@ -1987,20 +2172,35 @@
       renderCurrentCard();
 
       recTimerInterval = setInterval(() => {
-        const elapsed = (Date.now() - recStartTs) / 1000;
+        const nowTs = Date.now();
+        const elapsed = (nowTs - recStartTs) / 1000;
         const rem = Math.max(0, maxSec - elapsed);
+        sampleMicVoiceActivity();
+
+        const livePrefix = recHadSpeech ? '🟢 Hearing you…' : promptLabel;
+        if (cardState) {
+          cardState.autoRecState = recHadSpeech ? 'hearing' : 'listening';
+          cardState.autoRecLabel = `${livePrefix} ${rem.toFixed(1)}s left`;
+        }
         const statusEl = $('#speech-status-line');
         const bannerEl = $('#autorec-banner');
         if (statusEl) {
-          statusEl.textContent = `${promptLabel} ${Math.min(maxSec, elapsed).toFixed(1)}s / ${maxSec.toFixed(1)}s (tap Stop)`;
+          statusEl.textContent = `${livePrefix} ${Math.min(maxSec, elapsed).toFixed(1)}s / ${maxSec.toFixed(1)}s (tap Stop when done)`;
         }
         if (bannerEl) {
-          bannerEl.textContent = `${promptLabel} ${rem.toFixed(1)}s left`;
+          bannerEl.textContent = `${livePrefix} ${rem.toFixed(1)}s left`;
+          bannerEl.classList.toggle('hearing', recHadSpeech);
+        }
+
+        // Smart early speech-end auto-stop: once speech was heard (>=240ms) and >=1.25s elapsed, stop after 0.95s of trailing quiet
+        if (recAutoMode && recHadSpeech && elapsed >= 1.25 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 950) {
+          stopRecording(false);
+          return;
         }
         if (elapsed >= maxSec) {
           stopRecording(false);
         }
-      }, 100);
+      }, 80);
     } catch {
       stopRecording(true);
       recAutoMode = false;
@@ -2200,7 +2400,79 @@
     }
   }
 
-  // ---- Tier 3: On-Demand Gemini Flash AI Tone Coach ----
+  // ---- Tier 3: Automatic Gemini 4 Hydrogen AI Tone Coach (v1/interactions) ----
+  const TONE_COACH_SCHEMA = {
+    type: 'object',
+    properties: {
+      speech_detected: { type: 'boolean' },
+      target_attempted: { type: 'boolean' },
+      heard_thai: { type: 'string' },
+      score_10: { type: 'integer' },
+      verdict: { type: 'string' },
+      syllables: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            text: { type: 'string' },
+            status: { type: 'string', enum: ['ok', 'fix'] },
+            note: { type: 'string' },
+          },
+          required: ['text', 'status', 'note'],
+        },
+      },
+      overall_tip: { type: 'string' },
+    },
+    required: ['speech_detected', 'target_attempted', 'heard_thai', 'score_10', 'verdict', 'syllables', 'overall_tip'],
+  };
+
+  const CUSTOM_PACK_SCHEMA = {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      subtitle: { type: 'string' },
+      icon: { type: 'string' },
+      phrases: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            english: { type: 'string' },
+            thai: { type: 'string' },
+            romanization: { type: 'string' },
+            syllables: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  text: { type: 'string' },
+                  tone: { type: 'string', enum: ['mid', 'low', 'falling', 'high', 'rising'] },
+                },
+                required: ['text', 'tone'],
+              },
+            },
+            literal_gloss: { type: 'string' },
+            usage_tip: { type: 'string' },
+            distractors_en: { type: 'array', items: { type: 'string' } },
+            dialogue_prompt: {
+              type: 'object',
+              nullable: true,
+              properties: {
+                speaker_gender: { type: 'string', enum: ['female', 'male'] },
+                role: { type: 'string' },
+                thai: { type: 'string' },
+                romanization: { type: 'string' },
+                english: { type: 'string' },
+              },
+            },
+          },
+          required: ['english', 'thai', 'romanization', 'syllables', 'literal_gloss', 'usage_tip', 'distractors_en'],
+        },
+      },
+    },
+    required: ['title', 'subtitle', 'icon', 'phrases'],
+  };
+
   function blobToBase64(blob) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -2219,43 +2491,68 @@
     return raw || 'audio/webm';
   }
 
-  function extractJsonFromGeminiResponse(data) {
-    const text =
-      data &&
-      data.candidates &&
-      data.candidates[0] &&
-      data.candidates[0].content &&
-      data.candidates[0].content.parts &&
-      data.candidates[0].content.parts.map((p) => p.text || '').join('').trim();
-    if (!text) throw new Error('Empty Gemini response');
+  function extractJsonFromInteractionResponse(data) {
+    let text = '';
+    if (data && Array.isArray(data.steps)) {
+      for (let i = data.steps.length - 1; i >= 0; i -= 1) {
+        const step = data.steps[i];
+        if (step && step.type === 'model_output' && Array.isArray(step.content)) {
+          text = step.content
+            .filter((c) => c && c.type === 'text' && typeof c.text === 'string')
+            .map((c) => c.text)
+            .join('')
+            .trim();
+          if (text) break;
+        }
+      }
+    }
+    if (!text && data && typeof data.output_text === 'string') {
+      text = data.output_text.trim();
+    }
+    if (!text) throw new Error('Empty Gemini 4 response');
     const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/, '').trim();
     return JSON.parse(cleaned);
   }
 
-  async function callGeminiJson(parts, temperature = 0.2) {
+  async function callGeminiInteractionJson({
+    models = GEMINI_TONE_MODELS,
+    input,
+    schema,
+    thinkingLevel = 'low',
+    temperature = 0.2,
+  }) {
     const apiKey = getGeminiKey();
     if (!apiKey) {
       throw new Error('NO_KEY');
     }
 
+    const url = `${GEMINI_INTERACTIONS_URL}?key=${encodeURIComponent(apiKey)}`;
     let lastErr = null;
-    for (const model of GEMINI_MODELS) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    for (let idx = 0; idx < models.length; idx += 1) {
+      const model = models[idx];
+      const payload = {
+        model,
+        input,
+        generation_config: {
+          thinking_level: thinkingLevel,
+          temperature,
+        },
+        response_format: schema
+          ? { type: 'text', mime_type: 'application/json', schema }
+          : { type: 'text', mime_type: 'application/json' },
+        store: false,
+      };
+
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature,
-          },
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (res.ok) {
         const json = await res.json();
-        return extractJsonFromGeminiResponse(json);
+        return extractJsonFromInteractionResponse(json);
       }
 
       let errMsg = `Gemini API error (${res.status})`;
@@ -2268,75 +2565,140 @@
         // Ignore
       }
       lastErr = new Error(errMsg);
-      // Retry fallback model only on 404/503
-      if (res.status !== 404 && res.status !== 503) {
+      // Allow fallback from paid-only models (e.g. gemini-4-neon on Free Tier -> 403/429) or transient 404/500/503
+      const retryable = [403, 404, 429, 500, 503].includes(res.status);
+      if (!retryable || idx === models.length - 1) {
         throw lastErr;
       }
     }
-    throw lastErr || new Error('Gemini request failed');
+    throw lastErr || new Error('Gemini 4 request failed');
   }
 
-  async function runAiToneCoach() {
+  async function runAiToneCoach({ autoTriggered = false } = {}) {
     if (!cardState) return;
+    const targetCard = cardState;
     const apiKey = getGeminiKey();
     if (!apiKey) {
-      showToast('Add your personal Gemini key in Settings to use AI Tone Coach.', 'info');
-      cardState.aiCoachError = 'No Gemini key saved yet. Open Settings → AI Tone Coach to add your device-only key.';
-      renderCurrentCard();
+      if (!autoTriggered) {
+        showToast('Add your personal Gemini key in Settings to use AI Tone Coach.', 'info');
+        targetCard.aiCoachError = 'No Gemini key saved yet. Open Settings → AI Tone Coach to add your device-only key.';
+        renderCurrentCard();
+      }
       return;
     }
-    if (!cardState.recordingBlob) {
-      showToast('Tap 🎙️ Record first (1–6s), then tap ✨ AI Tone Coach.', 'info');
-      cardState.aiCoachError = 'Record your voice first (🎙️ Record), then tap ✨ AI Tone Coach.';
-      renderCurrentCard();
+    if (!targetCard.recordingBlob) {
+      if (!autoTriggered) {
+        showToast('Tap 🎙️ Record first (1–6s), then tap ✨ AI Tone Coach.', 'info');
+        targetCard.aiCoachError = 'Record your voice first (🎙️ Record), then tap ✨ AI Tone Coach.';
+        renderCurrentCard();
+      }
       return;
     }
 
-    cardState.aiCoachLoading = true;
-    cardState.aiCoachError = null;
-    cardState.aiCoachResult = null;
+    targetCard.aiCoachLoading = true;
+    targetCard.aiCoachError = null;
+    targetCard.aiCoachResult = null;
     renderCurrentCard();
 
     try {
-      const p = cardState.card.phrase;
-      const base64Audio = await blobToBase64(cardState.recordingBlob);
-      const mimeType = cleanAudioMime(cardState.recordingBlob.type);
+      const p = targetCard.card.phrase;
+      const base64Audio = await blobToBase64(targetCard.recordingBlob);
+      const mimeType = cleanAudioMime(targetCard.recordingBlob.type);
       const expectedSyllables = (p.syllables || []).map((s) => `${s.text}(${s.tone})`).join(' ');
 
       const prompt = [
-        'You are an expert Bangkok Thai pronunciation and tone coach for a male learner.',
+        'You are an expert Bangkok Thai pronunciation and 5-tone coach for a male learner.',
         `Target phrase: Thai="${p.thai}", Romanization="${p.romanization}", English="${p.english}".`,
         `Expected 5-tone syllable targets: ${expectedSyllables}.`,
-        'Listen carefully to the learner audio and judge their Thai tones, vowel lengths, and male politeness (khráp).',
-        'Return strict JSON ONLY with this exact shape:',
-        '{"score_10": <integer 1-10>, "verdict": "<short 2-4 word label like Natural Bangkok Flow | Watch 1 Tone | Retry Tones>", "syllables": [{"text": "<syllable>", "status": "ok"|"fix", "note": "<very short 2-6 word tone note>"}], "overall_tip": "<1 concise actionable tip in plain English>"}',
+        'CRITICAL HONESTY RULES:',
+        '1. If the audio contains ONLY silence, room noise, clicks, coughs, sighs, or unintelligible mumbles, set speech_detected=false, target_attempted=false, heard_thai="", score_10=0, verdict="No Speech Heard", syllables=[], and ask them to speak clearly into the mic in overall_tip. NEVER hallucinate target words in silent or noisy clips.',
+        '2. If the learner spoke unrelated non-Thai words or a completely different phrase, set speech_detected=true, target_attempted=false, score_10=1 or 2, verdict="Wrong Phrase", and note what was heard.',
+        '3. Otherwise set speech_detected=true, target_attempted=true, and strictly grade every target syllable for Bangkok Thai tone contour, vowel length, and male politeness (khráp) on a 1-10 scale (9-10 = natural Bangkok tones, 7-8 = understandable with minor drift, 5-6 = noticeable tone error, 1-4 = major tone/word errors).',
       ].join('\n');
 
-      const result = await callGeminiJson(
-        [
-          { inlineData: { mimeType, data: base64Audio } },
-          { text: prompt },
+      const result = await callGeminiInteractionJson({
+        models: GEMINI_TONE_MODELS,
+        input: [
+          { type: 'audio', mime_type: mimeType, data: base64Audio },
+          { type: 'text', text: prompt },
         ],
-        0.2
-      );
+        schema: TONE_COACH_SCHEMA,
+        thinkingLevel: 'low',
+        temperature: 0.2,
+      });
 
-      cardState.aiCoachLoading = false;
-      cardState.aiCoachResult = result;
-      if (result && Number.isFinite(Number(result.score_10))) {
-        cardState.aiToneScore = Math.max(0, Math.min(10, Math.round(Number(result.score_10))));
-        if (!cardState.revealed) {
+      if (!cardState || cardState !== targetCard) return;
+      targetCard.aiCoachLoading = false;
+      targetCard.aiCoachResult = result;
+
+      const rawScore = Number(result && result.score_10);
+      const speechDetected = Boolean(result && result.speech_detected !== false && Number.isFinite(rawScore) && rawScore > 0);
+      const targetAttempted = Boolean(speechDetected && result.target_attempted !== false);
+
+      if (!speechDetected) {
+        targetCard.voiceDetected = false;
+        targetCard.spokeAloud = false;
+        targetCard.aiToneScore = null;
+        targetCard.autoRecState = 'silent';
+        targetCard.autoRecLabel = '🔇 No clear Thai speech heard — tap 🎙️ Record & speak aloud';
+        targetCard.speechStatus = {
+          text: (result && result.overall_tip) || 'No clear voice heard — tap 🎙️ Record to speak again.',
+          verdict: { cls: 'retry', label: 'No Voice' },
+        };
+        renderCurrentCard();
+        return;
+      }
+
+      const clampedScore = Math.max(1, Math.min(10, Math.round(rawScore)));
+      const effectiveScore = targetAttempted ? clampedScore : Math.min(clampedScore, 2);
+      targetCard.aiToneScore = effectiveScore;
+      targetCard.voiceDetected = true;
+      targetCard.spokeAloud = true;
+      targetCard.autoRecState = 'heard';
+
+      const pillCls = effectiveScore >= 7 ? 'pass' : (effectiveScore >= 5 ? 'close' : 'retry');
+      const pillLabel = effectiveScore >= 7 ? 'Pass' : (effectiveScore >= 5 ? 'Close' : 'Retry');
+      const heardNote = (isThaiVisibleOnCard() && result.heard_thai) ? ` (“${result.heard_thai}”)` : '';
+      targetCard.speechStatus = {
+        text: `Gemini 4 score ${effectiveScore}/10${heardNote}`,
+        verdict: { cls: pillCls, label: pillLabel },
+      };
+
+      if (targetCard.stage === 1) {
+        if (!targetCard.loggedReview && effectiveScore < 5) {
+          targetCard.autoRecLabel = `🎯 Tone ${effectiveScore}/10 — check tips below & tap 🎙️ Retry Echo`;
+          renderCurrentCard();
+          return;
+        }
+        targetCard.autoRecLabel = `✨ Gemini 4 Tone Score: ${effectiveScore}/10`;
+        completeStage1Echo();
+        return;
+      }
+
+      targetCard.autoRecLabel = `✨ Gemini 4 Tone Score: ${effectiveScore}/10`;
+      if (!targetCard.revealed) {
+        handleRevealAndAutoRate(false);
+        return;
+      }
+      recomputeAutoRatingInPlace();
+    } catch (err) {
+      if (!cardState || cardState !== targetCard) return;
+      targetCard.aiCoachLoading = false;
+      targetCard.aiCoachError = err.message === 'NO_KEY'
+        ? 'Add your personal Gemini key in Settings first.'
+        : `Gemini 4 Tone Coach unavailable (${err.message})`;
+
+      if (autoTriggered && targetCard.voiceDetected) {
+        targetCard.autoRecLabel = '🎙️ Voice recorded (AI Tone Coach temporarily unavailable)';
+        if (targetCard.stage === 1 && !targetCard.loggedReview) {
+          completeStage1Echo();
+          return;
+        }
+        if (targetCard.stage > 1 && !targetCard.revealed) {
           handleRevealAndAutoRate(false);
           return;
         }
-        recomputeAutoRatingInPlace();
-        return;
       }
-      renderCurrentCard();
-    } catch (err) {
-      cardState.aiCoachLoading = false;
-      cardState.aiCoachError = err.message === 'NO_KEY'
-        ? 'Add your personal Gemini key in Settings first.'
-        : `AI Tone Coach failed: ${err.message}`;
       renderCurrentCard();
     }
   }
@@ -2369,7 +2731,7 @@
 
     dom.btnGenerateCustomPack.disabled = true;
     dom.customPackStatus.classList.remove('hidden', 'error');
-    dom.customPackStatus.textContent = 'Generating 8 male spoken Bangkok Thai phrases with 5-tone contours...';
+    dom.customPackStatus.textContent = 'Generating 8 male spoken Bangkok Thai phrases with Gemini 4...';
 
     const prompt = [
       'Create a custom spoken Bangkok Thai phrase pack for a MALE learner traveling for leisure/business in Thailand.',
@@ -2386,7 +2748,13 @@
     ].join('\n');
 
     try {
-      const pack = await callGeminiJson([{ text: prompt }], 0.35);
+      const pack = await callGeminiInteractionJson({
+        models: GEMINI_PACK_MODELS,
+        input: [{ type: 'text', text: prompt }],
+        schema: CUSTOM_PACK_SCHEMA,
+        thinkingLevel: 'medium',
+        temperature: 0.35,
+      });
       if (!pack || !Array.isArray(pack.phrases) || pack.phrases.length === 0) {
         throw new Error('Gemini returned no phrases.');
       }
@@ -3759,7 +4127,9 @@
       showDialogueEnHint: isStage1,
       showPhoneticsHint: false,
       showStage3LocalText: false,
-      spokeAloud: isStage1 || drillType !== 'listen_tap',
+      spokeAloud: false,
+      voiceDetected: false,
+      autoRecState: 'idle',
       localThaiOverride: null,
       recallPct: 0,
       recallText: 'Speak aloud · 3s',
@@ -3768,7 +4138,12 @@
       autoRecLabel: prefs.autoRecord && !autoRecordBlockedSession
         ? (isStage1 ? '🎧 Listening Slow → Natural, then Auto-Rec…' : '🎙️ Auto-Rec armed after prompt')
         : '',
-      speechStatus: { text: 'Tier 1: Record & A/B Compare · Tier 2: Free th-TH · Tier 3: AI Tone Coach', verdict: null },
+      speechStatus: {
+        text: getGeminiKey()
+          ? '✨ Gemini 4 Hydrogen auto tone judge ready · speak after prompt'
+          : '🎙️ Mic silence gate active · add Gemini key in Settings for AI 5-tone scoring',
+        verdict: null,
+      },
       aiCoachLoading: false,
       aiCoachResult: null,
       aiCoachError: null,
@@ -3811,11 +4186,11 @@
       const natUrl = audio.natural_url;
       const triggerEchoAutoRec = () => {
         if (cardState !== targetCard || !session) return;
-        scheduleAutoRecordAfterMs(200, '🎙️ Echo aloud now…', 4.5);
+        scheduleAutoRecordAfterMs(200, '🎙️ Echo aloud now…', 5.0);
       };
 
       if (!prefs.autoPlay || (!slowUrl && !natUrl)) {
-        scheduleAutoRecordAfterMs(500, '🎙️ Echo aloud now…', 4.5);
+        scheduleAutoRecordAfterMs(500, '🎙️ Echo aloud now…', 5.0);
         return;
       }
 
@@ -3852,15 +4227,15 @@
       if (prefs.autoPlay && url) {
         playUrl(url, btn, () => {
           if (cardState === targetCard && !targetCard.revealed) {
-            scheduleAutoRecordAfterMs(200, recPrompt, 4.5);
+            scheduleAutoRecordAfterMs(200, recPrompt, 5.0);
           }
         }, dpThai, 0.94);
       } else {
-        scheduleAutoRecordAfterMs(550, recPrompt, 4.5);
+        scheduleAutoRecordAfterMs(550, recPrompt, 5.0);
       }
     } else {
       // speak_recall: give learner a brief moment to read the situation/silhouette, then auto-record
-      scheduleAutoRecordAfterMs(stage === 2 ? 700 : 500, recPrompt, 4.5);
+      scheduleAutoRecordAfterMs(stage === 2 ? 700 : 500, recPrompt, 5.0);
     }
   }
 
@@ -3878,7 +4253,7 @@
 
     let aiBlock = '';
     if (cardState.aiCoachLoading) {
-      aiBlock = `<div class="ai-coach-card"><div class="ai-coach-head"><span class="ai-coach-verdict">✨ Analyzing tones with Gemini...</span></div></div>`;
+      aiBlock = `<div class="ai-coach-card"><div class="ai-coach-head"><span class="ai-coach-verdict">✨ Analyzing 5 tones with Gemini 4 Hydrogen...</span></div></div>`;
     } else if (cardState.aiCoachError) {
       aiBlock = `<div class="ai-coach-card"><p class="ai-coach-tip">${esc(cardState.aiCoachError)}</p></div>`;
     } else if (cardState.aiCoachResult) {
@@ -3995,7 +4370,10 @@
     if (!cardState || (!prefs.autoRecord && !isRecording && !cardState.autoRecLabel)) return '';
     if (!cardState.autoRecLabel && !isRecording) return '';
     const text = isRecording ? (cardState.autoRecLabel || '🎙️ Recording…') : cardState.autoRecLabel;
-    return `<div id="autorec-banner" class="autorec-banner ${isRecording ? 'recording' : ''}">${esc(text)}</div>`;
+    const stateCls = isRecording
+      ? (cardState.autoRecState === 'hearing' ? 'recording hearing' : 'recording')
+      : (cardState.autoRecState === 'silent' ? 'silent' : '');
+    return `<div id="autorec-banner" class="autorec-banner ${stateCls}">${esc(text)}</div>`;
   }
 
   function renderCurrentCard() {
@@ -4043,10 +4421,27 @@
       ` : '';
 
       const ar = cardState.autoRating;
+      let unloggedStage1Cta = '';
+      if (isRecording) {
+        unloggedStage1Cta = `<button type="button" id="btn-stage1-stop" class="btn-primary btn-full">⏹ Done Speaking — Check Tones →</button>`;
+      } else if (cardState.aiCoachLoading) {
+        unloggedStage1Cta = `<button type="button" class="btn-primary btn-full" disabled>✨ Gemini 4 Hydrogen checking tones…</button>`;
+      } else if (cardState.aiToneScore !== null && cardState.aiToneScore < 5) {
+        unloggedStage1Cta = `<div class="speak-action-row">
+          <button type="button" id="btn-record-voice-cta" class="btn-primary">🎙️ Retry Echo</button>
+          <button type="button" id="btn-stage1-done" class="btn-forgot">Log Needs Retry →</button>
+        </div>`;
+      } else {
+        unloggedStage1Cta = `<div class="speak-action-row">
+          <button type="button" id="btn-record-voice-cta" class="btn-primary">🎙️ Record &amp; Echo Aloud</button>
+          <button type="button" id="btn-stage1-done" class="btn-forgot">Skip mic (off-mic) →</button>
+        </div>`;
+      }
+
       const bottomActionHtml = cardState.loggedReview && ar
         ? `<div class="auto-rate-panel">
             <div class="auto-rate-badge rate-${esc(ar.rating)}" id="auto-rate-badge" data-auto-rating="${esc(ar.rating)}">
-              <span class="auto-rate-main">${ar.autoRated ? '⚡ Auto-rated:' : '✓ Updated:'} <strong>${esc(ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1))}</strong></span>
+              <span class="auto-rate-main">${ar.autoRated ? '⚡ Auto-rated:' : '✓ Self-checked:'} <strong>${esc(ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1))}</strong></span>
               <span class="auto-rate-reason">${esc(ar.reason)}</span>
             </div>
             <button type="button" id="btn-next-card" class="btn-primary btn-next-card">${isLastCard ? 'Finish Sprint →' : 'Next Card →'}</button>
@@ -4055,7 +4450,7 @@
               <button type="button" class="honest-pill ${cardState.overridden === 'hard' ? 'active-hard' : ''}" data-honest-override="hard">Felt hard</button>
             </div>
           </div>`
-        : `<button type="button" id="btn-stage1-done" class="btn-primary btn-full">I echoed it — Done →</button>`;
+        : unloggedStage1Cta;
 
       bodyHtml = `
         ${localContextHtml}
@@ -4258,21 +4653,30 @@
     `;
   }
 
-  function completeStage1Echo() {
+  function completeStage1Echo({ manualOffMic = false } = {}) {
     if (!cardState || cardState.stage !== 1) return;
-    cancelAutoRecord();
-    if (isRecording) stopRecording(false);
-    cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
-    cardState.spokeAloud = true;
-
-    let ratingInfo = { rating: 'good', reason: 'First echo completed', autoRated: true };
-    if (cardState.aiToneScore !== null || cardState.speechVerdict) {
-      ratingInfo = computeAutoRating(cardState, cardState.drillType);
+    if (isRecording) {
+      recAutoMode = true;
+      stopRecording(false);
+      return;
     }
+    if (cardState.aiCoachLoading) return;
+    cancelAutoRecord();
+    if (cardState.responseMs === null) {
+      cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+    }
+    if (manualOffMic && !cardState.voiceDetected && cardState.aiToneScore === null && !cardState.speechVerdict) {
+      cardState.spokeAloud = true;
+    }
+
+    const wasAlreadyLogged = Boolean(cardState.loggedReview);
+    const ratingInfo = cardState.overridden
+      ? cardState.autoRating
+      : computeAutoRating(cardState, cardState.drillType);
     cardState.autoRating = ratingInfo;
     cardState.revealed = true;
     renderCurrentCard();
-    commitCardReview(ratingInfo, cardState.loggedReview);
+    commitCardReview(ratingInfo, wasAlreadyLogged);
   }
 
   function handleSelectChoice(idx) {
@@ -4291,14 +4695,26 @@
 
   function handleRevealAndAutoRate(forgot = false) {
     if (!cardState || cardState.revealed) return;
+    // If learner taps "I said it — Check" while still recording, stop recording so Gemini 4 grades their captured audio
+    if (!forgot && isRecording) {
+      recAutoMode = true;
+      stopRecording(false);
+      return;
+    }
+    if (!forgot && cardState.aiCoachLoading) return;
     cancelAutoRecord();
     stopRecallTimer();
     stopMic();
-    if (isRecording) stopRecording(false);
+    if (isRecording) stopRecording(true);
 
-    cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+    if (cardState.responseMs === null) {
+      cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
+    }
     cardState.forgotClicked = Boolean(forgot);
-    if (forgot) cardState.spokeAloud = false;
+    if (forgot) {
+      cardState.spokeAloud = false;
+      cardState.voiceDetected = false;
+    }
     cardState.revealed = true;
     cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
     renderCurrentCard();
@@ -4320,9 +4736,10 @@
       renderCurrentCard();
       return;
     }
+    const wasLogged = Boolean(cardState.loggedReview);
     cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
     renderCurrentCard();
-    commitCardReview(cardState.autoRating, true);
+    commitCardReview(cardState.autoRating, wasLogged);
   }
 
   function overrideCardRating(rating) {
@@ -4410,8 +4827,14 @@
 
   function advanceToNextCard() {
     if (!session || !cardState) return;
+    if (isRecording) {
+      recAutoMode = true;
+      stopRecording(false);
+      return;
+    }
+    if (cardState.aiCoachLoading) return;
     if (cardState.stage === 1 && !cardState.loggedReview) {
-      completeStage1Echo();
+      completeStage1Echo({ manualOffMic: true });
       return;
     }
     if (!cardState.revealed) return;
@@ -5570,8 +5993,13 @@
         return;
       }
 
+      if (target.closest('#btn-stage1-stop') || target.closest('#btn-record-voice-cta')) {
+        toggleVoiceRecording();
+        return;
+      }
+
       if (target.closest('#btn-stage1-done')) {
-        completeStage1Echo();
+        completeStage1Echo({ manualOffMic: true });
         return;
       }
 
@@ -5640,7 +6068,7 @@
       }
 
       if (target.closest('#btn-ai-tone-coach')) {
-        runAiToneCoach();
+        runAiToneCoach({ autoTriggered: false });
         return;
       }
 
@@ -5734,7 +6162,14 @@
 
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
-        if (cardState.revealed) {
+        if (isRecording) {
+          recAutoMode = true;
+          stopRecording(false);
+        } else if (cardState.aiCoachLoading) {
+          return;
+        } else if (cardState.stage === 1 && !cardState.loggedReview) {
+          toggleVoiceRecording();
+        } else if (cardState.revealed) {
           advanceToNextCard();
         } else if (cardState.drillType === 'dialogue_reply' || cardState.drillType === 'speak_recall') {
           handleRevealAndAutoRate(false);

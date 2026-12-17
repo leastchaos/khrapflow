@@ -3838,6 +3838,18 @@ kbd {
   color: #FECACA;
 }
 
+.autorec-banner.recording.hearing {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34D399;
+  color: #D1FAE5;
+}
+
+.autorec-banner.silent {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #FDE68A;
+}
+
 .setup-link-note {
   margin: 10px 0 0;
   font-size: 11.5px;
