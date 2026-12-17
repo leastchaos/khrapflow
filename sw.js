@@ -1,8 +1,8 @@
 /* KhrapFlow Service Worker — subpath-safe relative caching for GitHub Pages & local LAN.
    Caches static shell, curriculum JSON, and audio clips; bypasses /api/* and /nightly/*. */
 
-const SHELL_CACHE = 'khrapflow-shell-v6';
-const AUDIO_CACHE = 'khrapflow-audio-v6';
+const SHELL_CACHE = 'khrapflow-shell-v7';
+const AUDIO_CACHE = 'khrapflow-audio-v7';
 
 const RELATIVE_SHELL_ASSETS = [
   './',

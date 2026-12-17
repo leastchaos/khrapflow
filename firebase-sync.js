@@ -10,10 +10,9 @@
  */
 
 const FIREBASE_SDK_VERSION = '11.6.0';
-const ALLOWED_OWNER_EMAIL = 'leastchaos@gmail.com';
 
 // Public Firebase Web client config (identifies project khrapflow-thai; access is strictly
-// enforced server-side by Cloud Firestore Security Rules for verified leastchaos@gmail.com).
+// isolated per verified Google UID server-side by Cloud Firestore Security Rules).
 const FIREBASE_CONFIG = {
   projectId: 'khrapflow-thai',
   appId: '1:1082727401627:web:612cbf93762e1c492c5e3e',
@@ -106,7 +105,7 @@ function buildValidFirestoreStateDoc(payload) {
   const cardsObj = (payload && payload.cards && typeof payload.cards === 'object') ? payload.cards : {};
   const settingsObj = (payload && payload.settings && typeof payload.settings === 'object') ? payload.settings : {};
 
-  return stripUndefined({
+  const docObj = {
     version: 1,
     streak_days: streakInt,
     last_active_date: lastActive,
@@ -116,7 +115,11 @@ function buildValidFirestoreStateDoc(payload) {
     cards: cardsObj,
     settings: settingsObj,
     updated_at: new Date().toISOString(),
-  });
+  };
+  if (currentUser && typeof currentUser.email === 'string' && currentUser.email.trim()) {
+    docObj.owner_email = currentUser.email.trim().slice(0, 128);
+  }
+  return stripUndefined(docObj);
 }
 
 function getBridge() {
@@ -301,7 +304,7 @@ async function pullAndMergeAll(pushIfLocalNewer = true) {
     const code = (err && err.code) || '';
     if (code === 'permission-denied') {
       syncState = 'error';
-      syncError = `Access restricted to ${ALLOWED_OWNER_EMAIL}. Sign in with your owner Google account.`;
+      syncError = 'Sync permission denied — ensure your Google account has a verified email.';
     } else if (!navigator.onLine || code === 'unavailable') {
       syncState = 'offline';
       syncError = 'Offline — changes saved locally and will sync automatically when online.';
@@ -515,12 +518,6 @@ async function bootFirebaseSync() {
   fbMod.onAuthStateChanged(fbAuth, async (user) => {
     if (user) {
       currentUser = user;
-      if (user.email && user.email.toLowerCase() !== ALLOWED_OWNER_EMAIL) {
-        syncState = 'error';
-        syncError = `Signed in as ${user.email}, but this personal DB is locked to ${ALLOWED_OWNER_EMAIL}.`;
-        notifyUI();
-        return;
-      }
       await pullAndMergeAll(true);
       attachRealtimeListener(user.uid);
     } else {
