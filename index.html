@@ -399,49 +399,14 @@
           </div>
         </div>
 
-        <!-- Private GitHub Gist Cloud Sync (Phone <-> PC <-> Antigravity) -->
-        <div id="cloud-sync-card" class="settings-card cloud-sync-card">
-          <div class="settings-title-row">
-            <h3 class="card-section-title">☁️ Backup Sync (Private GitHub Gist)</h3>
-            <span id="gist-sync-status" class="key-status-pill">Local only</span>
-          </div>
-          <p class="ai-key-privacy">
-            Auto-syncs progress &amp; telemetry privately across your phone, PC, and Antigravity using a <strong>secret Gist</strong> (<code>public: false</code>). Token stays <strong>only in your browser</strong> <code>localStorage</code> — never uploaded to any repo.
-            Create a free <code>gist</code>-only token at <a class="inline-link" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=KhrapFlow+Sync" target="_blank" rel="noopener noreferrer">GitHub Token Settings ↗</a>.
-          </p>
-
-          <label class="field-label" for="input-gist-token">GitHub Token (gist scope only)</label>
-          <div class="key-input-row">
-            <input type="password" id="input-gist-token" class="text-input" placeholder="Paste personal gist-only GitHub token..." autocomplete="off" spellcheck="false" aria-label="GitHub Gist token">
-            <button type="button" id="btn-toggle-gist-vis" class="btn-ghost-sm" aria-label="Toggle GitHub token visibility">Show</button>
-          </div>
-
-          <label class="field-label" for="input-gist-id">Private Gist ID <span class="label-opt">(optional — auto-created if blank)</span></label>
-          <div class="key-input-row">
-            <input type="text" id="input-gist-id" class="text-input" placeholder="Leave blank to create new, or paste Gist ID..." autocomplete="off" spellcheck="false" aria-label="Private Gist ID">
-            <button type="button" id="btn-copy-gist-id" class="btn-ghost-sm hidden" title="Copy Gist ID">Copy ID</button>
-          </div>
-
-          <div id="gist-sync-meta" class="sync-meta-line hidden"></div>
-
-          <div class="key-actions-row">
-            <button type="button" id="btn-gist-connect" class="btn-primary btn-sm-primary">Connect &amp; Sync</button>
-            <button type="button" id="btn-gist-sync-now" class="btn-secondary hidden">Sync Now</button>
-            <button type="button" id="btn-copy-gist-link" class="btn-ghost-sm hidden" title="Copy setup link with Gist ID only (no token)">Copy #gist Link</button>
-            <button type="button" id="btn-copy-setup-link" class="btn-ghost-sm hidden" title="Private 1-tap phone setup link encoding your local keys in URL hash only">📱 Copy 1-Tap Phone Setup Link</button>
-            <button type="button" id="btn-gist-disconnect" class="btn-ghost-sm hidden">Disconnect</button>
-          </div>
-          <p id="setup-link-note" class="setup-link-note hidden">Private — send only to yourself to set up your phone in 1 tap; the URL <code>#setup=</code> hash stays strictly in your browser and is scrubbed immediately on load.</p>
-        </div>
-
-        <!-- Optional Personal Gemini API Key (Local-Only) -->
+        <!-- Optional Personal Gemini API Key (Local + Auto-Synced via Google Sign-In) -->
         <div class="settings-card ai-key-card">
           <div class="settings-title-row">
-            <h3 class="card-section-title">✨ AI Tone Coach &amp; Custom Packs (Optional)</h3>
+            <h3 class="card-section-title">✨ AI Tone Coach &amp; Live Call Key</h3>
             <span id="gemini-key-status" class="key-status-pill">Not set</span>
           </div>
           <p class="ai-key-privacy">
-            Stored <strong>only on your device</strong> in browser <code>localStorage</code> — never uploaded to GitHub or any server. Used only when you tap <em>AI Tone Coach</em> or <em>Custom Trip Pack</em>.
+            Stored safely on this device — and when signed in with <strong>Google Cloud Sync</strong> above, automatically saved to your owner-locked Firebase Firestore account (<code>leastchaos@gmail.com</code>) so every phone &amp; PC stays filled automatically. Never exposed publicly.
           </p>
           <div class="key-input-row">
             <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste personal Gemini API key..." autocomplete="off" spellcheck="false" aria-label="Personal Gemini API key">

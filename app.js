@@ -5411,47 +5411,51 @@
       }
     });
 
-    // Cloud Sync (Private GitHub Gist) controls
-    dom.btnToggleGistVis.addEventListener('click', () => {
-      const isPwd = dom.inputGistToken.type === 'password';
-      dom.inputGistToken.type = isPwd ? 'text' : 'password';
-      dom.btnToggleGistVis.textContent = isPwd ? 'Hide' : 'Show';
-    });
-
-    dom.btnGistConnect.addEventListener('click', gistConnectOrSync);
-    dom.btnGistSyncNow.addEventListener('click', async () => {
-      const ok = await gistPullAndMerge(true);
-      if (ok) {
-        await gistPush(false);
-        showToast('Cloud sync up to date!', 'success');
-      }
-    });
-    dom.btnGistDisconnect.addEventListener('click', gistDisconnect);
-
-    dom.btnCopyGistId.addEventListener('click', async () => {
-      const id = getGistId() || dom.inputGistId.value.trim();
-      if (!id) return;
-      try {
-        await navigator.clipboard.writeText(id);
-        showToast('Gist ID copied!', 'success');
-      } catch {
-        showToast(`Gist ID: ${id}`, 'info');
-      }
-    });
-
-    dom.btnCopyGistLink.addEventListener('click', async () => {
-      const id = getGistId();
-      if (!id) return;
-      const base = `${location.origin}${location.pathname}`;
-      const shareUrl = `${base}#gist=${id}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('Phone setup link copied (Gist ID only — zero tokens)!', 'success');
-      } catch {
-        showToast(shareUrl, 'info');
-      }
-    });
-
+    // Optional legacy Cloud Sync (GitHub Gist) controls (null-safe when hidden/removed)
+    if (dom.btnToggleGistVis && dom.inputGistToken) {
+      dom.btnToggleGistVis.addEventListener('click', () => {
+        const isPwd = dom.inputGistToken.type === 'password';
+        dom.inputGistToken.type = isPwd ? 'text' : 'password';
+        dom.btnToggleGistVis.textContent = isPwd ? 'Hide' : 'Show';
+      });
+    }
+    if (dom.btnGistConnect) dom.btnGistConnect.addEventListener('click', gistConnectOrSync);
+    if (dom.btnGistSyncNow) {
+      dom.btnGistSyncNow.addEventListener('click', async () => {
+        const ok = await gistPullAndMerge(true);
+        if (ok) {
+          await gistPush(false);
+          showToast('Cloud sync up to date!', 'success');
+        }
+      });
+    }
+    if (dom.btnGistDisconnect) dom.btnGistDisconnect.addEventListener('click', gistDisconnect);
+    if (dom.btnCopyGistId) {
+      dom.btnCopyGistId.addEventListener('click', async () => {
+        const id = getGistId() || (dom.inputGistId ? dom.inputGistId.value.trim() : '');
+        if (!id) return;
+        try {
+          await navigator.clipboard.writeText(id);
+          showToast('Gist ID copied!', 'success');
+        } catch {
+          showToast(`Gist ID: ${id}`, 'info');
+        }
+      });
+    }
+    if (dom.btnCopyGistLink) {
+      dom.btnCopyGistLink.addEventListener('click', async () => {
+        const id = getGistId();
+        if (!id) return;
+        const base = `${location.origin}${location.pathname}`;
+        const shareUrl = `${base}#gist=${id}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('Phone setup link copied (Gist ID only — zero tokens)!', 'success');
+        } catch {
+          showToast(shareUrl, 'info');
+        }
+      });
+    }
     if (dom.btnCopySetupLink) {
       dom.btnCopySetupLink.addEventListener('click', copyOneTapPhoneSetupLink);
     }
