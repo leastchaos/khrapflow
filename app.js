@@ -25,6 +25,12 @@
   const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
   const GEMINI_TONE_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
   const GEMINI_PACK_MODELS = ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
+  // Flagship native Bangkok Thai TTS (Gemini 3.8 Flash TTS) & cache version
+  const GEMINI_TTS_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+  const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
+  const GEMINI_THAI_MALE_VOICE = 'th-th-storyteller-1';
+  const GEMINI_THAI_FEMALE_VOICE = 'th-th-podcaster-1';
+  const AUDIO_ASSET_VERSION = 'g38v1';
   // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)
   const GEMINI_LIVE_MODEL = 'models/gemini-4-live';
   const GEMINI_LIVE_WS_BASE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
@@ -36,7 +42,7 @@
       title: 'Beginner Café Coach',
       badge: 'Day-1 Friendly',
       desc: 'Warm Bangkok barista who speaks short, slow Thai using your covered phrases and gives gentle hints if you pause.',
-      voiceName: 'Aoede',
+      voiceName: GEMINI_THAI_FEMALE_VOICE,
       partnerGender: 'female',
       partnerRole: 'Friendly Bangkok Café Barista (female, uses ค่ะ / คะ)',
       setting: 'a cozy Sukhumvit specialty coffee shop in Bangkok',
@@ -47,7 +53,7 @@
       title: 'Grab / Taxi Driver',
       badge: 'Travel',
       desc: 'Pickup confirmation, directions, expressway, traffic small talk, and smooth drop-offs.',
-      voiceName: 'Puck',
+      voiceName: GEMINI_THAI_MALE_VOICE,
       partnerGender: 'male',
       partnerRole: 'Friendly Bangkok Grab Driver (male, uses ครับ)',
       setting: 'picking up the user near BTS Asok heading through Bangkok traffic',
@@ -58,7 +64,7 @@
       title: 'Bangkok Hotel Check-In',
       badge: 'Travel',
       desc: 'Check-in, Wi-Fi password, breakfast times, luggage, and polite late checkout requests.',
-      voiceName: 'Aoede',
+      voiceName: GEMINI_THAI_FEMALE_VOICE,
       partnerGender: 'female',
       partnerRole: 'Polite Bangkok Hotel Receptionist (female, uses ค่ะ / คะ)',
       setting: 'a boutique hotel lobby desk in Bangkok',
@@ -69,7 +75,7 @@
       title: 'Street Food & Restaurant',
       badge: 'Food',
       desc: 'Ordering dishes, spice level, ice, water, complimenting the food, and asking for the bill.',
-      voiceName: 'Aoede',
+      voiceName: GEMINI_THAI_FEMALE_VOICE,
       partnerGender: 'female',
       partnerRole: 'Warm Bangkok Street Food / Restaurant Vendor (female, uses ค่ะ / คะ)',
       setting: 'a lively neighborhood Thai restaurant in Ari, Bangkok',
@@ -80,7 +86,7 @@
       title: 'Bangkok Business Host',
       badge: 'Business',
       desc: 'Warm Thai partner introductions, business cards, swapping LINE, and client dinner small talk.',
-      voiceName: 'Puck',
+      voiceName: GEMINI_THAI_MALE_VOICE,
       partnerGender: 'male',
       partnerRole: 'Gracious Thai Business Partner / Host (male, uses ครับ)',
       setting: 'meeting a Thai business counterpart at a Silom office / client dinner in Bangkok',
@@ -560,9 +566,14 @@
     if (/^https?:\/\//i.test(url) || url.startsWith('blob:') || url.startsWith('data:')) {
       return url;
     }
-    if (url.startsWith('./') || url.startsWith('../')) return url;
-    if (url.startsWith('/')) return `.${url}`;
-    return `./${url}`;
+    let rel = url;
+    if (!rel.startsWith('./') && !rel.startsWith('../')) {
+      rel = rel.startsWith('/') ? `.${rel}` : `./${rel}`;
+    }
+    if (/^\.\/audio\//i.test(rel) && !rel.includes('?')) {
+      return `${rel}?v=${AUDIO_ASSET_VERSION}`;
+    }
+    return rel;
   }
 
   function isLocalHostEnv() {
@@ -1712,15 +1723,124 @@
     }
   }
 
-  function speakBrowserThai(text, rate = 0.92, triggerEl = null, onEnded = null) {
+  const customTtsBlobCache = new Map();
+  let customTtsReqToken = 0;
+
+  function playRawBlobUrl(blobUrl, triggerEl = null, onEnded = null) {
+    if (triggerEl) {
+      activeAudioBtn = triggerEl;
+      triggerEl.classList.add('playing');
+    }
+    audioEl.src = blobUrl;
+    audioEl.onended = () => {
+      clearPlayingIndicator();
+      if (typeof onEnded === 'function') onEnded();
+    };
+    audioEl.onerror = () => {
+      clearPlayingIndicator();
+      if (typeof onEnded === 'function') onEnded();
+    };
+    const p = audioEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        clearPlayingIndicator();
+        if (typeof onEnded === 'function') onEnded();
+      });
+    }
+  }
+
+  async function speakNativeGeminiOrBrowserThai(text, rate = 0.92, triggerEl = null, onEnded = null) {
     stopAudio();
-    if (!('speechSynthesis' in window) || !text) {
+    if (!text) {
+      if (typeof onEnded === 'function') onEnded();
+      return;
+    }
+
+    const apiKey = getGeminiKey();
+    if (apiKey) {
+      const myToken = ++customTtsReqToken;
+      const isFemale = /[ค่ะคะ]|ดิฉัน|หนู/.test(text);
+      const voice = isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE;
+      const isSlow = rate <= 0.85;
+      const cacheKey = `${voice}|${isSlow ? 'slow' : 'nat'}|${text}`;
+
+      if (customTtsBlobCache.has(cacheKey)) {
+        playRawBlobUrl(customTtsBlobCache.get(cacheKey), triggerEl, onEnded);
+        return;
+      }
+
+      if (triggerEl) {
+        activeAudioBtn = triggerEl;
+        triggerEl.classList.add('playing');
+      }
+
+      try {
+        const style = isSlow
+          ? 'Clear, unhurried, slightly slower everyday Bangkok Thai for a language learner, articulating each syllable and tone cleanly at a calm steady pace'
+          : 'Natural, warm, friendly everyday Bangkok Thai conversation';
+        const res = await fetch(`${GEMINI_TTS_INTERACTIONS_URL}?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: GEMINI_TTS_MODEL,
+            input: [{
+              type: 'user_input',
+              content: [{
+                type: 'text',
+                text,
+                annotations: [{ type: 'speech_metadata', style }],
+              }],
+            }],
+            response_format: { type: 'audio' },
+            generation_config: { speech_config: [{ voice }] },
+            store: false,
+          }),
+        });
+        if (myToken !== customTtsReqToken) return;
+        if (res.ok) {
+          const data = await res.json();
+          if (myToken !== customTtsReqToken) return;
+          let b64 = '';
+          if (data && Array.isArray(data.steps)) {
+            for (const step of data.steps) {
+              if (step && step.type === 'model_output' && Array.isArray(step.content)) {
+                for (const item of step.content) {
+                  if (item && item.type === 'audio' && item.data) b64 = item.data;
+                }
+              }
+            }
+          }
+          if (b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+            const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+            customTtsBlobCache.set(cacheKey, blobUrl);
+            playRawBlobUrl(blobUrl, triggerEl, onEnded);
+            return;
+          }
+        }
+      } catch {
+        if (myToken !== customTtsReqToken) return;
+      }
+      clearPlayingIndicator();
+    }
+
+    // Offline / no-key fallback: only speak if a genuine th-TH OS voice is installed (never read Thai with an English voice!)
+    if (!('speechSynthesis' in window)) {
       if (typeof onEnded === 'function') onEnded();
       return;
     }
     try {
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const thaiVoice = voices.find((v) => /^th(-|_|$)/i.test(v.lang || ''));
+      if (voices.length > 0 && !thaiVoice) {
+        if (typeof onEnded === 'function') onEnded();
+        return;
+      }
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'th-TH';
+      if (thaiVoice) utter.voice = thaiVoice;
       utter.rate = rate;
       if (triggerEl) {
         activeAudioBtn = triggerEl;
@@ -1742,6 +1862,7 @@
   }
 
   function stopAudio() {
+    customTtsReqToken += 1;
     shadowActive = false;
     if (shadowTimer) {
       clearTimeout(shadowTimer);
@@ -1768,7 +1889,7 @@
   function playUrl(url, triggerEl = null, onEnded = null, fallbackThaiText = null, fallbackRate = 0.92) {
     if (!url) {
       if (fallbackThaiText) {
-        speakBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
+        speakNativeGeminiOrBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
       }
       return;
     }
@@ -1786,7 +1907,7 @@
     audioEl.onerror = () => {
       clearPlayingIndicator();
       if (fallbackThaiText) {
-        speakBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
+        speakNativeGeminiOrBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
       }
     };
     const p = audioEl.play();
@@ -2980,11 +3101,12 @@
 
   async function fetchDecodedAudioBuffer(relUrl) {
     if (!sleepCtx.audioCtx || !relUrl) return null;
-    if (sleepCtx.bufferCache.has(relUrl)) {
-      return sleepCtx.bufferCache.get(relUrl);
+    const resolvedUrl = normalizeRelativeUrl(relUrl);
+    if (sleepCtx.bufferCache.has(resolvedUrl)) {
+      return sleepCtx.bufferCache.get(resolvedUrl);
     }
     try {
-      const res = await fetch(relUrl);
+      const res = await fetch(resolvedUrl);
       if (!res.ok) return null;
       const arr = await res.arrayBuffer();
       const buf = await sleepCtx.audioCtx.decodeAudioData(arr);
@@ -2992,7 +3114,7 @@
         const firstKey = sleepCtx.bufferCache.keys().next().value;
         sleepCtx.bufferCache.delete(firstKey);
       }
-      sleepCtx.bufferCache.set(relUrl, buf);
+      sleepCtx.bufferCache.set(resolvedUrl, buf);
       return buf;
     } catch {
       return null;
@@ -5511,6 +5633,7 @@
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: {
+              languageCode: 'th-TH',
               voiceConfig: {
                 prebuiltVoiceConfig: { voiceName: scenario.voiceName },
               },
