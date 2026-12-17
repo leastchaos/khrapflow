@@ -330,9 +330,18 @@
           <label class="toggle-row">
             <div class="toggle-info">
               <span class="toggle-label">Auto-record after prompt</span>
-              <span class="toggle-desc">Automatically starts 4.5s mic capture after native Thai audio finishes</span>
+              <span class="toggle-desc">Automatically starts mic capture after native Thai audio finishes</span>
             </div>
             <input type="checkbox" id="pref-autorecord" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Auto-advance on pass</span>
+              <span class="toggle-desc">Immediately jump to the next card after a passing tone score (7+/10) or correct tap</span>
+            </div>
+            <input type="checkbox" id="pref-autoadvance" class="switch-input" checked>
             <span class="switch-track" aria-hidden="true"></span>
           </label>
 

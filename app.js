@@ -104,6 +104,7 @@
   const DEFAULT_PREFS = {
     autoPlay: true,
     autoRecord: true,
+    autoAdvance: true,
     showThai: false,
     pauseTimer: true,
     slowNew: false,
@@ -185,6 +186,8 @@
   let recTimerInterval = null;
   let recStartTs = 0;
   let isRecording = false;
+  let isStartingRecording = false;
+  let recStartToken = 0;
   let recAutoMode = false;
   let recMaxSec = 6.0;
   let recAudioCtx = null;
@@ -199,6 +202,8 @@
   let recPeakRms = 0;
   let autoRecTimer = null;
   let autoRecToken = 0;
+  let autoAdvanceTimer = null;
+  let autoAdvanceToken = 0;
   let autoRecordBlockedSession = false;
   const userVoiceAudio = new Audio();
 
@@ -323,6 +328,7 @@
     runtimeModeBadge: $('#runtime-mode-badge'),
     prefAutoplay: $('#pref-autoplay'),
     prefAutoRecord: $('#pref-autorecord'),
+    prefAutoAdvance: $('#pref-autoadvance'),
     prefShowThai: $('#pref-show-thai'),
     prefPauseTimer: $('#pref-pause-timer'),
     prefSlowNew: $('#pref-slow-new'),
@@ -1230,6 +1236,7 @@
       settings: {
         autoPlay: Boolean(prefs.autoPlay),
         autoRecord: Boolean(prefs.autoRecord),
+        autoAdvance: Boolean(prefs.autoAdvance),
         showThai: Boolean(prefs.showThai),
         pauseTimer: Boolean(prefs.pauseTimer),
         startSlow: Boolean(prefs.slowNew),
@@ -1481,6 +1488,7 @@
           const rs = remoteParsed.settings;
           if (typeof rs.autoPlay === 'boolean') prefs.autoPlay = rs.autoPlay;
           if (typeof rs.autoRecord === 'boolean') prefs.autoRecord = rs.autoRecord;
+          if (typeof rs.autoAdvance === 'boolean') prefs.autoAdvance = rs.autoAdvance;
           if (typeof rs.showThai === 'boolean') prefs.showThai = rs.showThai;
           if (typeof rs.pauseTimer === 'boolean') prefs.pauseTimer = rs.pauseTimer;
           if (typeof rs.startSlow === 'boolean') prefs.slowNew = rs.startSlow;
@@ -1958,7 +1966,7 @@
     clearPlayingIndicator();
   }
 
-  function playUrl(url, triggerEl = null, onEnded = null, fallbackThaiText = null, fallbackRate = 0.92) {
+  function playUrl(url, triggerEl = null, onEnded = null, fallbackThaiText = null, fallbackRate = 0.92, onBlocked = null) {
     if (!url) {
       if (fallbackThaiText) {
         speakNativeGeminiOrBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
@@ -1982,7 +1990,12 @@
         audioEl.dataset.retriedBase = '1';
         audioEl.src = baseFallbackUrl;
         const rp = audioEl.play();
-        if (rp && typeof rp.catch === 'function') rp.catch(() => clearPlayingIndicator());
+        if (rp && typeof rp.catch === 'function') {
+          rp.catch(() => {
+            clearPlayingIndicator();
+            if (typeof onBlocked === 'function') onBlocked();
+          });
+        }
         return;
       }
       delete audioEl.dataset.retriedBase;
@@ -1994,7 +2007,10 @@
     delete audioEl.dataset.retriedBase;
     const p = audioEl.play();
     if (p && typeof p.catch === 'function') {
-      p.catch(() => clearPlayingIndicator());
+      p.catch(() => {
+        clearPlayingIndicator();
+        if (typeof onBlocked === 'function') onBlocked();
+      });
     }
   }
 
@@ -2076,6 +2092,22 @@
     }
   }
 
+  function warmMicAudioContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try {
+      if (!recAudioCtx || recAudioCtx.state === 'closed') {
+        recAudioCtx = new AudioCtx();
+      }
+      if (recAudioCtx.state === 'suspended' && typeof recAudioCtx.resume === 'function') {
+        recAudioCtx.resume().catch(() => {});
+      }
+      return recAudioCtx;
+    } catch {
+      return null;
+    }
+  }
+
   function stopMicAnalyzer() {
     if (recMicSource) {
       try { recMicSource.disconnect(); } catch {}
@@ -2083,10 +2115,6 @@
     }
     recAnalyser = null;
     recPcmBuf = null;
-    if (recAudioCtx) {
-      try { recAudioCtx.close(); } catch {}
-      recAudioCtx = null;
-    }
   }
 
   function startMicAnalyzer(stream) {
@@ -2094,19 +2122,16 @@
     recAnalyzerActive = false;
     recHadSpeech = false;
     recSpeechFrames = 0;
-    recNoiseFloor = 0.006;
+    recNoiseFloor = 0.005;
     recLastSpeechTs = 0;
     recPeakRms = 0;
 
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx || !stream) return;
+    if (!stream) return;
+    const ctx = warmMicAudioContext();
+    if (!ctx) return;
     try {
-      recAudioCtx = new AudioCtx();
-      if (recAudioCtx.state === 'suspended' && typeof recAudioCtx.resume === 'function') {
-        recAudioCtx.resume().catch(() => {});
-      }
-      recMicSource = recAudioCtx.createMediaStreamSource(stream);
-      recAnalyser = recAudioCtx.createAnalyser();
+      recMicSource = ctx.createMediaStreamSource(stream);
+      recAnalyser = ctx.createAnalyser();
       recAnalyser.fftSize = 1024;
       recAnalyser.smoothingTimeConstant = 0.2;
       recMicSource.connect(recAnalyser);
@@ -2137,25 +2162,33 @@
     if (peak > 0.00005) recAnalyzerActive = true;
     if (rms > recPeakRms) recPeakRms = rms;
 
-    const speechThresh = Math.max(0.013, recNoiseFloor * 2.5);
-    const isSpeech = rms >= speechThresh || peak >= 0.062;
+    const speechThresh = Math.max(0.0085, recNoiseFloor * 2.2);
+    const isSpeech = rms >= speechThresh || peak >= 0.045;
     if (isSpeech) {
       recSpeechFrames += 1;
       recLastSpeechTs = Date.now();
-      if (recSpeechFrames >= 3) {
+      if (recSpeechFrames >= 2 || peak >= 0.08) {
         recHadSpeech = true;
       }
-    } else if (rms > 0.0001 && rms < 0.022 && !recHadSpeech) {
+    } else if (rms > 0.0001 && rms < 0.018 && !recHadSpeech) {
       // Gently adapt ambient floor during initial pre-speech quiet frames
-      recNoiseFloor = Math.max(0.003, Math.min(0.020, recNoiseFloor * 0.85 + rms * 0.15));
+      recNoiseFloor = Math.max(0.0025, Math.min(0.016, recNoiseFloor * 0.85 + rms * 0.15));
     }
     return isSpeech;
   }
 
   function stopRecording(discard = false) {
+    if (discard) {
+      recStartToken += 1;
+      isStartingRecording = false;
+    }
     if (recTimerInterval) {
       clearInterval(recTimerInterval);
       recTimerInterval = null;
+    }
+    if (!discard) {
+      // Capture final frame before disconnecting analyzer so early taps never lose short utterances
+      sampleMicVoiceActivity();
     }
     stopMicAnalyzer();
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
@@ -2191,13 +2224,75 @@
 
   function cancelAutoRecord() {
     autoRecToken += 1;
+    recStartToken += 1;
+    isStartingRecording = false;
     if (autoRecTimer) {
       clearTimeout(autoRecTimer);
       autoRecTimer = null;
     }
   }
 
-  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 5.0) {
+  function cancelAutoAdvance() {
+    autoAdvanceToken += 1;
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+    if (cardState) {
+      cardState.autoAdvancing = false;
+    }
+  }
+
+  function isPassingGradeForAutoAdvance(cs, ratingInfo) {
+    if (!cs || !ratingInfo || cs.overridden || cs.forgotClicked) return false;
+    if (cs.aiToneScore !== null && cs.aiToneScore !== undefined) {
+      return Number(cs.aiToneScore) >= 7;
+    }
+    if (cs.speechVerdict) {
+      return cs.speechVerdict === 'pass';
+    }
+    if (cs.drillType === 'listen_tap' && cs.stage > 1) {
+      return Boolean(cs.listenCorrect && cs.wrongTaps === 0);
+    }
+    if (cs.voiceDetected) {
+      return ratingInfo.rating === 'good' || ratingInfo.rating === 'easy';
+    }
+    return false;
+  }
+
+  function scheduleAutoAdvanceOnPass(cs, ratingInfo, delayMs = 450) {
+    cancelAutoAdvance();
+    if (!prefs.autoAdvance || !session || !cs || cardState !== cs) return false;
+    if (!isPassingGradeForAutoAdvance(cs, ratingInfo)) return false;
+
+    const myToken = autoAdvanceToken;
+    const isLast = session.index >= session.cards.length - 1;
+    const scoreBadge = (cs.aiToneScore !== null && cs.aiToneScore !== undefined)
+      ? `${cs.aiToneScore}/10`
+      : (ratingInfo.rating === 'easy' ? 'Easy' : 'Pass');
+
+    cs.autoAdvancing = true;
+    cs.autoRecState = 'passed';
+    cs.autoRecLabel = isLast
+      ? `✅ ${scoreBadge} Pass · Finishing sprint…`
+      : `✅ ${scoreBadge} Pass · Next card…`;
+
+    showToast(
+      isLast ? `✓ ${scoreBadge} Pass · Sprint complete!` : `✓ ${scoreBadge} Pass · Next →`,
+      'success'
+    );
+
+    autoAdvanceTimer = setTimeout(() => {
+      autoAdvanceTimer = null;
+      if (myToken !== autoAdvanceToken || !session || cardState !== cs) return;
+      cs.autoAdvancing = false;
+      advanceToNextCard();
+    }, delayMs);
+
+    return true;
+  }
+
+  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 5.5) {
     cancelAutoRecord();
     if (!prefs.autoRecord || autoRecordBlockedSession || !session || !cardState) return;
     const myToken = autoRecToken;
@@ -2207,7 +2302,7 @@
     autoRecTimer = setTimeout(() => {
       autoRecTimer = null;
       if (myToken !== autoRecToken || !session || cardState !== targetCard) return;
-      if (!prefs.autoRecord || autoRecordBlockedSession || isRecording) return;
+      if (!prefs.autoRecord || autoRecordBlockedSession || isRecording || isStartingRecording) return;
       if (targetCard.stage !== 1 && targetCard.revealed) return;
       startVoiceRecording({ auto: true, maxSec, promptLabel });
     }, delayMs);
@@ -2222,6 +2317,8 @@
 
   async function toggleVoiceRecording() {
     if (!cardState) return;
+    warmMicAudioContext();
+    cancelAutoAdvance();
     cancelAutoRecord();
     if (isRecording) {
       // Treat manual stop as ready for automatic speech & tone evaluation
@@ -2229,12 +2326,13 @@
       stopRecording(false);
       return;
     }
+    if (isStartingRecording) return;
     await startVoiceRecording({ auto: true, maxSec: 6.0, promptLabel: '🎙️ Speak aloud now…' });
   }
 
   async function startVoiceRecording({ auto = false, maxSec = 6.0, promptLabel = 'Recording...' } = {}) {
     if (!cardState) return;
-    if (isRecording) return;
+    if (isRecording || isStartingRecording) return;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       if (auto) {
@@ -2251,6 +2349,7 @@
       return;
     }
 
+    cancelAutoAdvance();
     stopAudio();
     stopMic();
     cardState.aiCoachResult = null;
@@ -2259,9 +2358,18 @@
     recAutoMode = Boolean(auto);
     recMaxSec = maxSec;
     const targetCard = cardState;
+    const myStartToken = ++recStartToken;
+    isStartingRecording = true;
 
     try {
-      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (myStartToken !== recStartToken || !session || cardState !== targetCard) {
+        isStartingRecording = false;
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      mediaStream = stream;
+      isStartingRecording = false;
       startMicAnalyzer(mediaStream);
       const mimeType = pickSupportedRecorderMime();
       recChunks = [];
@@ -2281,6 +2389,7 @@
           mediaStream = null;
         }
         isRecording = false;
+        isStartingRecording = false;
         const wasAuto = recAutoMode;
         recAutoMode = false;
         if (recTimerInterval) {
@@ -2306,7 +2415,7 @@
 
         // If Web Audio Analyser ran cleanly and detected zero vocal energy, block silent auto-pass ($0 API spend!)
         // If an exotic mobile WebView could not run AnalyserNode (!analyzerRan), fall back to Gemini's speech_detected check when key exists.
-        const hasUsableBlob = Boolean(blob && blob.size > 800);
+        const hasUsableBlob = Boolean(blob && blob.size > 500);
         const passedVoiceGate = hasUsableBlob && (detectedVoice || (!analyzerRan && Boolean(getGeminiKey())));
 
         if (!passedVoiceGate) {
@@ -2355,12 +2464,16 @@
         cardState.autoRecLabel = `Recorded ${durSec}s — tap Native → Me to compare`;
 
         if (wasAuto) {
-          if (cardState.stage === 1 && !cardState.loggedReview) {
+          if (cardState.stage === 1) {
             completeStage1Echo();
             return;
           }
           if (cardState.stage > 1 && !cardState.revealed) {
             handleRevealAndAutoRate(false);
+            return;
+          }
+          if (cardState.stage > 1 && cardState.revealed) {
+            recomputeAutoRatingInPlace();
             return;
           }
         }
@@ -2395,16 +2508,17 @@
           bannerEl.classList.toggle('hearing', recHadSpeech);
         }
 
-        // Smart early speech-end auto-stop: once speech was heard (>=240ms) and >=1.25s elapsed, stop after 0.95s of trailing quiet
-        if (recAutoMode && recHadSpeech && elapsed >= 1.25 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 950) {
+        // Smart early speech-end auto-stop: once speech was heard and >=1.0s elapsed, stop after 0.8s of trailing quiet
+        if (recAutoMode && recHadSpeech && elapsed >= 1.0 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 800) {
           stopRecording(false);
           return;
         }
         if (elapsed >= maxSec) {
           stopRecording(false);
         }
-      }, 80);
+      }, 50);
     } catch {
+      isStartingRecording = false;
       stopRecording(true);
       recAutoMode = false;
       if (auto) {
@@ -2893,7 +3007,7 @@
 
       if (autoTriggered && targetCard.voiceDetected) {
         targetCard.autoRecLabel = '🎙️ Voice recorded (AI Tone Coach temporarily unavailable)';
-        if (targetCard.stage === 1 && !targetCard.loggedReview) {
+        if (targetCard.stage === 1) {
           completeStage1Echo();
           return;
         }
@@ -4208,6 +4322,7 @@
   function syncSettingsInputs() {
     dom.prefAutoplay.checked = Boolean(prefs.autoPlay);
     if (dom.prefAutoRecord) dom.prefAutoRecord.checked = Boolean(prefs.autoRecord);
+    if (dom.prefAutoAdvance) dom.prefAutoAdvance.checked = Boolean(prefs.autoAdvance);
     dom.prefShowThai.checked = Boolean(prefs.showThai);
     dom.prefPauseTimer.checked = Boolean(prefs.pauseTimer);
     dom.prefSlowNew.checked = Boolean(prefs.slowNew);
@@ -4237,6 +4352,7 @@
 
   async function startSession(mode, moduleId = null, limit = 12) {
     stopAudio();
+    warmMicAudioContext();
     const isCustomMission = Boolean(moduleId && String(moduleId).startsWith('custom_'));
 
     try {
@@ -4289,6 +4405,7 @@
   }
 
   function closeSession(openTab = null) {
+    cancelAutoAdvance();
     cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
@@ -4313,6 +4430,7 @@
   }
 
   function loadCurrentCard() {
+    cancelAutoAdvance();
     cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
@@ -4381,6 +4499,7 @@
       autoRating: null, // { rating, reason, autoRated }
       overridden: null, // 'again' | 'hard' | null
       loggedReview: false,
+      autoAdvancing: false,
       baseCardSnapshot: priorCard ? { ...priorCard } : null,
     };
 
@@ -4400,18 +4519,23 @@
     const { card, drillType, stage } = cardState;
     const audio = card.audio || {};
     const targetCard = cardState;
+    const handleAutoplayBlocked = () => {
+      if (cardState !== targetCard || !session || isRecording) return;
+      targetCard.autoRecLabel = 'Tap 🔊 to play or 🎙️ Record to speak';
+      renderCurrentCard();
+    };
 
-    // STAGE 1 · LEARN & ECHO: Auto-play Slow (-18%) -> 450ms beat -> Natural (-8%) -> 200ms -> Auto-Record!
+    // STAGE 1 · LEARN & ECHO: Auto-play Slow (-18%) -> 380ms beat -> Natural (-8%) -> 120ms -> Auto-Record!
     if (stage === 1) {
       const slowUrl = audio.slow_url;
       const natUrl = audio.natural_url;
       const triggerEchoAutoRec = () => {
         if (cardState !== targetCard || !session) return;
-        scheduleAutoRecordAfterMs(200, '🎙️ Echo aloud now…', 5.0);
+        scheduleAutoRecordAfterMs(120, '🎙️ Echo aloud now…', 5.5);
       };
 
       if (!prefs.autoPlay || (!slowUrl && !natUrl)) {
-        scheduleAutoRecordAfterMs(500, '🎙️ Echo aloud now…', 5.0);
+        scheduleAutoRecordAfterMs(400, '🎙️ Echo aloud now…', 5.5);
         return;
       }
 
@@ -4422,11 +4546,11 @@
           if (cardState !== targetCard || !session) return;
           shadowTimer = setTimeout(() => {
             if (cardState !== targetCard || !session) return;
-            playUrl(natUrl, natBtn, triggerEchoAutoRec, card.phrase.thai, 0.94);
-          }, 450);
-        }, card.phrase.thai, 0.78);
+            playUrl(natUrl, natBtn, triggerEchoAutoRec, card.phrase.thai, 0.94, handleAutoplayBlocked);
+          }, 380);
+        }, card.phrase.thai, 0.78, handleAutoplayBlocked);
       } else {
-        playUrl(natUrl || slowUrl, natBtn || slowBtn, triggerEchoAutoRec, card.phrase.thai, 0.92);
+        playUrl(natUrl || slowUrl, natBtn || slowBtn, triggerEchoAutoRec, card.phrase.thai, 0.92, handleAutoplayBlocked);
       }
       return;
     }
@@ -4448,15 +4572,15 @@
       if (prefs.autoPlay && url) {
         playUrl(url, btn, () => {
           if (cardState === targetCard && !targetCard.revealed) {
-            scheduleAutoRecordAfterMs(200, recPrompt, 5.0);
+            scheduleAutoRecordAfterMs(120, recPrompt, 5.5);
           }
-        }, dpThai, 0.94);
+        }, dpThai, 0.94, handleAutoplayBlocked);
       } else {
-        scheduleAutoRecordAfterMs(550, recPrompt, 5.0);
+        scheduleAutoRecordAfterMs(450, recPrompt, 5.5);
       }
     } else {
       // speak_recall: give learner a brief moment to read the situation/silhouette, then auto-record
-      scheduleAutoRecordAfterMs(stage === 2 ? 700 : 500, recPrompt, 5.0);
+      scheduleAutoRecordAfterMs(stage === 2 ? 600 : 450, recPrompt, 5.5);
     }
   }
 
@@ -4578,7 +4702,9 @@
         </div>
 
         <button type="button" id="btn-next-card" class="btn-primary btn-next-card">
-          ${isLastCard ? 'Finish Sprint →' : 'Next Card →'}
+          ${cardState.autoAdvancing
+            ? (isLastCard ? '✓ Pass · Finishing sprint…' : '✓ Pass · Next card…')
+            : (isLastCard ? 'Finish Sprint →' : 'Next Card →')}
         </button>
 
         <div class="honest-check-row" aria-label="Optional honest-check override">
@@ -4595,7 +4721,9 @@
     const text = isRecording ? (cardState.autoRecLabel || '🎙️ Recording…') : cardState.autoRecLabel;
     const stateCls = isRecording
       ? (cardState.autoRecState === 'hearing' ? 'recording hearing' : 'recording')
-      : (cardState.autoRecState === 'silent' ? 'silent' : '');
+      : (cardState.autoRecState === 'silent'
+        ? 'silent'
+        : (cardState.autoRecState === 'passed' ? 'passed' : ''));
     return `<div id="autorec-banner" class="autorec-banner ${stateCls}">${esc(text)}</div>`;
   }
 
@@ -4661,13 +4789,22 @@
         </div>`;
       }
 
+      const nextLabel = cardState.autoAdvancing
+        ? (isLastCard ? '✓ Pass · Finishing sprint…' : '✓ Pass · Next card…')
+        : (isLastCard ? 'Finish Sprint →' : 'Next Card →');
+      const canRetryForPass = !cardState.autoAdvancing && cardState.aiToneScore !== null && cardState.aiToneScore < 7;
       const bottomActionHtml = cardState.loggedReview && ar
         ? `<div class="auto-rate-panel">
             <div class="auto-rate-badge rate-${esc(ar.rating)}" id="auto-rate-badge" data-auto-rating="${esc(ar.rating)}">
               <span class="auto-rate-main">${ar.autoRated ? '⚡ Auto-rated:' : '✓ Self-checked:'} <strong>${esc(ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1))}</strong></span>
               <span class="auto-rate-reason">${esc(ar.reason)}</span>
             </div>
-            <button type="button" id="btn-next-card" class="btn-primary btn-next-card">${isLastCard ? 'Finish Sprint →' : 'Next Card →'}</button>
+            ${canRetryForPass
+              ? `<div class="speak-action-row">
+                  <button type="button" id="btn-record-voice-cta" class="btn-forgot">🎙️ Retry for Pass</button>
+                  <button type="button" id="btn-next-card" class="btn-primary">${nextLabel}</button>
+                </div>`
+              : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">${nextLabel}</button>`}
             <div class="honest-check-row" aria-label="Optional honest-check override">
               <button type="button" class="honest-pill ${cardState.overridden === 'again' ? 'active-miss' : ''}" data-honest-override="again">Actually missed</button>
               <button type="button" class="honest-pill ${cardState.overridden === 'hard' ? 'active-hard' : ''}" data-honest-override="hard">Felt hard</button>
@@ -4878,7 +5015,7 @@
     `;
   }
 
-  function completeStage1Echo({ manualOffMic = false } = {}) {
+  function completeStage1Echo({ manualOffMic = false, advanceAfter = false } = {}) {
     if (!cardState || cardState.stage !== 1) return;
     if (isRecording) {
       recAutoMode = true;
@@ -4900,8 +5037,17 @@
       : computeAutoRating(cardState, cardState.drillType);
     cardState.autoRating = ratingInfo;
     cardState.revealed = true;
-    renderCurrentCard();
+    // Mark logged BEFORE rendering so Next Card appears immediately on the first attempt!
+    cardState.loggedReview = true;
     commitCardReview(ratingInfo, wasAlreadyLogged);
+
+    if (advanceAfter) {
+      advanceToNextCard();
+      return;
+    }
+
+    scheduleAutoAdvanceOnPass(cardState, ratingInfo, 420);
+    renderCurrentCard();
   }
 
   function handleSelectChoice(idx) {
@@ -4913,9 +5059,11 @@
     cardState.listenCorrect = chosen === cardState.card.phrase.english;
     cardState.wrongTaps = cardState.listenCorrect ? 0 : 1;
     cardState.revealed = true;
+    cardState.loggedReview = true;
     cardState.autoRating = computeAutoRating(cardState, 'listen_tap');
-    renderCurrentCard();
     commitCardReview(cardState.autoRating, false);
+    scheduleAutoAdvanceOnPass(cardState, cardState.autoRating, 650);
+    renderCurrentCard();
   }
 
   function handleRevealAndAutoRate(forgot = false) {
@@ -4941,11 +5089,15 @@
       cardState.voiceDetected = false;
     }
     cardState.revealed = true;
+    cardState.loggedReview = true;
     cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
-    renderCurrentCard();
     commitCardReview(cardState.autoRating, false);
 
-    if (prefs.autoPlay) {
+    const willAutoAdvance = !forgot && scheduleAutoAdvanceOnPass(cardState, cardState.autoRating, 450);
+    renderCurrentCard();
+
+    // Only auto-play reference audio when staying on the card (miss / close / auto-advance off)
+    if (!willAutoAdvance && prefs.autoPlay) {
       const audio = cardState.card.audio || {};
       const url = (cardState.card.is_new && prefs.slowNew && audio.slow_url)
         ? audio.slow_url
@@ -4963,25 +5115,44 @@
     }
     const wasLogged = Boolean(cardState.loggedReview);
     cardState.autoRating = computeAutoRating(cardState, cardState.drillType);
-    renderCurrentCard();
+    cardState.loggedReview = true;
     commitCardReview(cardState.autoRating, wasLogged);
+    scheduleAutoAdvanceOnPass(cardState, cardState.autoRating, 450);
+    renderCurrentCard();
   }
 
   function overrideCardRating(rating) {
     if (!cardState || !cardState.revealed) return;
+    cancelAutoAdvance();
     cardState.overridden = rating;
     const reason = rating === 'again' ? 'Honest check: missed' : 'Honest check: felt hard';
     cardState.autoRating = { rating, reason, autoRated: false };
+    cardState.loggedReview = true;
     renderCurrentCard();
     commitCardReview(cardState.autoRating, true);
   }
 
   async function commitCardReview(ratingInfo, isOverride = false) {
     if (!session || !cardState || !ratingInfo) return;
+    const targetSession = session;
+    const cardIdx = targetSession.index;
     const cs = cardState;
     const { card, drillType, spokeAloud } = cs;
     const phraseId = card.phrase.id;
     const isCustom = Boolean(card.phrase.is_custom);
+
+    // Record session summary entry synchronously so immediate auto-advance on the last card always has exact counts
+    cs.loggedReview = true;
+    const entry = {
+      session_card_idx: cardIdx,
+      phrase_id: phraseId,
+      rating: ratingInfo.rating,
+      spoke_aloud: Boolean(spokeAloud),
+      response_ms: cs.responseMs,
+    };
+    const existingIdx = targetSession.results.findIndex((r) => r.session_card_idx === cardIdx);
+    if (existingIdx >= 0) targetSession.results[existingIdx] = entry;
+    else targetSession.results.push(entry);
 
     const telemetry = {
       last_response_ms: cs.responseMs,
@@ -5032,18 +5203,6 @@
         if (resp.nightly_preview) appState.nightly_preview = resp.nightly_preview;
       }
 
-      cs.loggedReview = true;
-      const existingIdx = session.results.findIndex((r) => r.session_card_idx === session.index);
-      const entry = {
-        session_card_idx: session.index,
-        phrase_id: phraseId,
-        rating: ratingInfo.rating,
-        spoke_aloud: Boolean(spokeAloud),
-        response_ms: cs.responseMs,
-      };
-      if (existingIdx >= 0) session.results[existingIdx] = entry;
-      else session.results.push(entry);
-
       scheduleGistAutoPush();
     } catch (err) {
       showToast(err.message || 'Could not save review.', 'error');
@@ -5059,10 +5218,11 @@
     }
     if (cardState.aiCoachLoading) return;
     if (cardState.stage === 1 && !cardState.loggedReview) {
-      completeStage1Echo({ manualOffMic: true });
+      completeStage1Echo({ manualOffMic: true, advanceAfter: true });
       return;
     }
     if (!cardState.revealed) return;
+    cancelAutoAdvance();
     cancelAutoRecord();
     cleanupCardRecording();
     stopAudio();
@@ -6133,6 +6293,14 @@
         scheduleGistAutoPush();
       });
     }
+    if (dom.prefAutoAdvance) {
+      dom.prefAutoAdvance.addEventListener('change', () => {
+        prefs.autoAdvance = dom.prefAutoAdvance.checked;
+        if (!prefs.autoAdvance) cancelAutoAdvance();
+        savePrefs();
+        scheduleGistAutoPush();
+      });
+    }
     dom.prefShowThai.addEventListener('change', () => {
       prefs.showThai = dom.prefShowThai.checked;
       savePrefs();
@@ -6233,7 +6401,7 @@
       }
 
       if (target.closest('#btn-stage1-done')) {
-        completeStage1Echo({ manualOffMic: true });
+        completeStage1Echo({ manualOffMic: true, advanceAfter: true });
         return;
       }
 
@@ -6263,6 +6431,7 @@
 
       const audioBtn = target.closest('[data-audio-url]');
       if (audioBtn && !audioBtn.disabled) {
+        cancelAutoAdvance();
         if (cardState && !cardState.revealed) {
           cardState.replays += 1;
           if (audioBtn.id === 'btn-play-slow') cardState.usedSlow = true;
@@ -6274,11 +6443,13 @@
       }
 
       if (target.closest('#btn-cycle-voice')) {
+        cancelAutoAdvance();
         cycleCardVoiceVariant();
         return;
       }
 
       if (target.closest('#btn-shadow-loop')) {
+        cancelAutoAdvance();
         if (cardState) {
           const a = cardState.card.audio || {};
           startShadowLoop(a.slow_url, a.natural_url, target.closest('#btn-shadow-loop'), cardState.card.phrase.thai);
@@ -6292,11 +6463,13 @@
       }
 
       if (target.closest('#btn-play-my-voice')) {
+        cancelAutoAdvance();
         playUserRecording(target.closest('#btn-play-my-voice'));
         return;
       }
 
       if (target.closest('#btn-ab-compare')) {
+        cancelAutoAdvance();
         playNativeThenMe(target.closest('#btn-ab-compare'));
         return;
       }
@@ -6526,6 +6699,7 @@
         const rs = remoteParsed.settings;
         if (typeof rs.autoPlay === 'boolean') prefs.autoPlay = rs.autoPlay;
         if (typeof rs.autoRecord === 'boolean') prefs.autoRecord = rs.autoRecord;
+        if (typeof rs.autoAdvance === 'boolean') prefs.autoAdvance = rs.autoAdvance;
         if (typeof rs.showThai === 'boolean') prefs.showThai = rs.showThai;
         if (typeof rs.pauseTimer === 'boolean') prefs.pauseTimer = rs.pauseTimer;
         if (typeof rs.startSlow === 'boolean') prefs.slowNew = rs.startSlow;
