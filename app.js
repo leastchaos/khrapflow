@@ -14,6 +14,7 @@
   const PREFS_KEY = 'khrapflow_prefs_v1';
   const PROGRESS_KEY = 'khrapflow_progress_v1';
   const CUSTOM_MISSIONS_KEY = 'khrapflow_custom_missions_v1';
+  const TONE_GYM_KEY = 'khrapflow_tone_gym_v1';
   const GEMINI_KEY_STORAGE = 'khrapflow_gemini_key';
   const GIST_TOKEN_STORAGE = 'khrapflow_gist_token';
   const GIST_ID_STORAGE = 'khrapflow_gist_id';
@@ -123,6 +124,87 @@
     falling: { label: 'falling', mark: '⌃', path: 'M 3 10 Q 13 2 20 10 L 29 18' },
     high:    { label: 'high',    mark: '╱', path: 'M 3 14 Q 16 10 29 4' },
     rising:  { label: 'rising',  mark: '⌄', path: 'M 3 12 Q 13 19 20 12 L 29 4' },
+  };
+
+  const TONE_GYM_SETS = [
+    {
+      id: 'khaa_ladder',
+      label: '5-Tone Ladder (khaa)',
+      desc: 'All 5 Thai tones on the exact same base syllable — play all 5 in order to feel the pitch staircase.',
+    },
+    {
+      id: 'mai_set',
+      label: 'mai (ไม่ / ไหม)',
+      desc: 'The #1 cause of Bangkok confusion: low new vs falling no/not vs high question-particle tone vs rising.',
+    },
+    {
+      id: 'pairs',
+      label: 'Meaning Pairs',
+      desc: 'High-value words where one tone shift flips the meaning: come / horse / dog & far / near.',
+    },
+    {
+      id: 'anchors',
+      label: 'Daily Anchors',
+      desc: 'The 4 male polite & survival words that show up in 80% of your Bangkok sentences.',
+    },
+  ];
+
+  const TONE_GYM_ITEMS = [
+    // Set 1: 5-Tone Ladder (khaa)
+    { id: 'tg_01', setId: 'khaa_ladder', thai: 'คา',   rom: 'khaa',  tone: 'mid',     en: 'stuck / thatch', cue: 'Hold completely flat in the middle of your voice.', audio: './audio/tones/tg_01.mp3' },
+    { id: 'tg_02', setId: 'khaa_ladder', thai: 'ข่า',  rom: 'khàa',  tone: 'low',     en: 'galangal',       cue: 'Start low and drop gently — stay calm & low.',      audio: './audio/tones/tg_02.mp3' },
+    { id: 'tg_03', setId: 'khaa_ladder', thai: 'ค่า',  rom: 'khâa',  tone: 'falling', en: 'price / fee',    cue: 'Start HIGH, then drop sharply like a firm "No!".',   audio: './audio/tones/tg_03.mp3' },
+    { id: 'tg_04', setId: 'khaa_ladder', thai: 'ค้า',  rom: 'kháa',  tone: 'high',    en: 'trade / sell',   cue: 'Start mid-high and push sharply UP.',                audio: './audio/tones/tg_04.mp3' },
+    { id: 'tg_05', setId: 'khaa_ladder', thai: 'ขา',   rom: 'khǎa',  tone: 'rising',  en: 'leg',            cue: 'Dip LOW first, then swoop UP like asking "huh?".',  audio: './audio/tones/tg_05.mp3' },
+    // Set 2: mai Set
+    { id: 'tg_06', setId: 'mai_set',     thai: 'ใหม่', rom: 'mài',   tone: 'low',     en: 'new',            cue: 'Low, grounded, no rise at the end.',                 audio: './audio/tones/tg_06.mp3' },
+    { id: 'tg_07', setId: 'mai_set',     thai: 'ไม่',  rom: 'mâi',   tone: 'falling', en: 'no / not',       cue: 'Peak high then drop cleanly (mâi pen rai!).',        audio: './audio/tones/tg_07.mp3' },
+    { id: 'tg_08', setId: 'mai_set',     thai: 'ไม้',  rom: 'mái',   tone: 'high',    en: 'wood / ? tone',  cue: 'Crisp high push — exact tone of spoken ไหม mái!',    audio: './audio/tones/tg_08.mp3' },
+    { id: 'tg_09', setId: 'mai_set',     thai: 'ไหม',  rom: 'mǎi',   tone: 'rising',  en: 'silk (rising)',  cue: 'Dip low before swooping up to the top.',             audio: './audio/tones/tg_09.mp3' },
+    // Set 3: Meaning Pairs
+    { id: 'tg_10', setId: 'pairs',       thai: 'มา',   rom: 'maa',   tone: 'mid',     en: 'come',           cue: 'Smooth level mid tone — no bend.',                   audio: './audio/tones/tg_10.mp3' },
+    { id: 'tg_11', setId: 'pairs',       thai: 'ม้า',  rom: 'máa',   tone: 'high',    en: 'horse',          cue: 'Bright high pitch climbing upward.',                 audio: './audio/tones/tg_11.mp3' },
+    { id: 'tg_12', setId: 'pairs',       thai: 'หมา',  rom: 'mǎa',   tone: 'rising',  en: 'dog',            cue: 'Dip down first, then lift high at the end.',         audio: './audio/tones/tg_12.mp3' },
+    { id: 'tg_13', setId: 'pairs',       thai: 'ไกล',  rom: 'klai',  tone: 'mid',     en: 'far',            cue: 'Steady flat mid tone — essential for Grab!',         audio: './audio/tones/tg_13.mp3' },
+    { id: 'tg_14', setId: 'pairs',       thai: 'ใกล้', rom: 'klâi',  tone: 'falling', en: 'near / close',   cue: 'Start high then drop sharply — opposite of klai!',   audio: './audio/tones/tg_14.mp3' },
+    // Set 4: Daily Anchors
+    { id: 'tg_15', setId: 'anchors',     thai: 'ครับ', rom: 'khráp', tone: 'high',    en: 'male polite',    cue: 'Short crisp high tone ending on closed lips (-p).',  audio: './audio/tones/tg_15.mp3' },
+    { id: 'tg_16', setId: 'anchors',     thai: 'ใช่',  rom: 'châi',  tone: 'falling', en: 'yes / right',    cue: 'High start → decisive fall down.',                   audio: './audio/tones/tg_16.mp3' },
+    { id: 'tg_17', setId: 'anchors',     thai: 'ได้',  rom: 'dâi',   tone: 'falling', en: 'can / sure',     cue: 'High start → crisp fall (dâi khráp!).',              audio: './audio/tones/tg_17.mp3' },
+    { id: 'tg_18', setId: 'anchors',     thai: 'ขอ',   rom: 'khǎw',  tone: 'rising',  en: 'may I have…',    cue: 'Low dip → smooth upward scoop to open requests.',    audio: './audio/tones/tg_18.mp3' },
+  ];
+
+  const TONE_GYM_COACH_SCHEMA = {
+    type: 'object',
+    properties: {
+      speech_detected: { type: 'boolean' },
+      heard_tone: { type: 'string', enum: ['mid', 'low', 'falling', 'high', 'rising', 'unclear'] },
+      score_10: { type: 'integer' },
+      pitch_tip: { type: 'string' },
+    },
+    required: ['speech_detected', 'heard_tone', 'score_10', 'pitch_tip'],
+  };
+
+  const toneGym = {
+    open: false,
+    mode: 'ladder', // 'ladder' | 'quiz'
+    setId: 'khaa_ladder',
+    activeItemId: 'tg_01',
+    playingAll: false,
+    playAllToken: 0,
+    recordingItemId: null,
+    loadingItemId: null,
+    recStream: null,
+    recRecorder: null,
+    recTimer: null,
+    feedbackById: {},
+    quizItem: null,
+    quizAnswered: false,
+    quizChosen: null,
+    quizCorrect: 0,
+    quizTotal: 0,
+    quizStreak: 0,
+    quizTimer: null,
   };
 
   // ---- Application State ----
@@ -250,7 +332,12 @@
     btnStartDaily: $('#btn-start-daily'),
     btnStartWeak: $('#btn-start-weak'),
     btnStartDialogue: $('#btn-start-dialogue'),
+    btnOpenToneGym: $('#btn-open-tone-gym'),
     btnOpenLiveCall: $('#btn-open-live-call'),
+    toneGymOverlay: $('#tone-gym-overlay'),
+    btnCloseToneGym: $('#btn-close-tone-gym'),
+    toneGymMasteredPill: $('#tone-gym-mastered-pill'),
+    toneGymStage: $('#tone-gym-stage'),
     pillWeakCount: $('#pill-weak-count'),
     kpiCovered: $('#kpi-covered'),
     kpiTotal: $('#kpi-total'),
@@ -2251,7 +2338,9 @@
   function isPassingGradeForAutoAdvance(cs, ratingInfo) {
     if (!cs || !ratingInfo || cs.overridden || cs.forgotClicked) return false;
     if (cs.aiToneScore !== null && cs.aiToneScore !== undefined) {
-      return Number(cs.aiToneScore) >= 7;
+      // Stage 1 (brand-new phrase): let 6+/10 flow smoothly with the 2.2s glance + Tone Watchlist; Stage 2/3 stay strict at 7+/10
+      const passThreshold = cs.stage === 1 ? 6 : 7;
+      return Number(cs.aiToneScore) >= passThreshold;
     }
     if (cs.speechVerdict) {
       return cs.speechVerdict === 'pass';
@@ -2277,8 +2366,8 @@
     const fixSyllables = (cs.aiCoachResult && Array.isArray(cs.aiCoachResult.syllables))
       ? cs.aiCoachResult.syllables.filter((s) => s && s.status === 'fix')
       : [];
-    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> snappy 2.2s glance + 5.4s lingering subtitle toast!
-    const hasMinorToneTip = Boolean(hasAiScore && aiScoreNum < 9 && fixSyllables.length > 0);
+    // Clean pass (9-10/10 or zero syllable fixes on 7-8) -> instant zip; 6-8/10 with a tone tip -> snappy 2.2s glance + 5.4s lingering subtitle toast!
+    const hasMinorToneTip = Boolean(hasAiScore && (aiScoreNum < 7 || (aiScoreNum < 9 && fixSyllables.length > 0)));
     const effectiveDelayMs = hasMinorToneTip ? 2200 : delayMs;
 
     const scoreBadge = hasAiScore
@@ -2287,16 +2376,17 @@
     const firstFix = fixSyllables[0];
     const quickFixText = firstFix
       ? `${firstFix.text}${firstFix.note ? ` (${firstFix.note})` : ''}`
-      : '';
+      : ((cs.aiCoachResult && cs.aiCoachResult.overall_tip) ? String(cs.aiCoachResult.overall_tip).slice(0, 64) : '');
 
     cs.autoAdvancing = true;
     cs.autoAdvanceHasTip = hasMinorToneTip;
     cs.autoRecState = 'passed';
     if (hasMinorToneTip && quickFixText) {
+      const verdictWord = (hasAiScore && aiScoreNum < 7) ? 'Close' : 'Pass';
       cs.autoRecLabel = isLast
-        ? `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Finishing…`
-        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 2s`;
-      showToast(`✓ ${scoreBadge} Pass · Watch: ${quickFixText}`, 'success', 5400);
+        ? `✅ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText} · Finishing…`
+        : `✅ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText} · Next in 2s`;
+      showToast(`✓ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText}`, 'success', 5400);
     } else {
       cs.autoRecLabel = isLast
         ? `✅ ${scoreBadge} Clean! · Finishing sprint…`
@@ -6270,6 +6360,487 @@
   }
 
   // ========================================================================
+  // 5-Tone Gym (Minimal-Pair Pitch Ladder + Gemini 4 Coach + Ear Quiz)
+  // ========================================================================
+
+  function loadToneGymMastery() {
+    return loadJsonStorage(TONE_GYM_KEY, {});
+  }
+
+  function saveToneGymMastery(map) {
+    saveJsonStorage(TONE_GYM_KEY, map || {});
+  }
+
+  function updateToneGymMasteredBadge() {
+    if (!dom.toneGymMasteredPill) return;
+    const m = loadToneGymMastery();
+    const count = TONE_GYM_ITEMS.filter((it) => Number(m[it.id] && m[it.id].bestScore) >= 7).length;
+    dom.toneGymMasteredPill.textContent = `${count} / ${TONE_GYM_ITEMS.length} Mastered`;
+    dom.toneGymMasteredPill.classList.toggle('configured', count > 0);
+  }
+
+  function stopToneGymPlaybackAndRec() {
+    toneGym.playAllToken += 1;
+    toneGym.playingAll = false;
+    if (toneGym.quizTimer) {
+      clearTimeout(toneGym.quizTimer);
+      toneGym.quizTimer = null;
+    }
+    if (toneGym.recTimer) {
+      clearInterval(toneGym.recTimer);
+      toneGym.recTimer = null;
+    }
+    if (toneGym.recRecorder && toneGym.recRecorder.state !== 'inactive') {
+      try {
+        toneGym.recRecorder.onstop = null;
+        toneGym.recRecorder.stop();
+      } catch {}
+    }
+    toneGym.recRecorder = null;
+    if (toneGym.recStream) {
+      toneGym.recStream.getTracks().forEach((t) => t.stop());
+      toneGym.recStream = null;
+    }
+    stopMicAnalyzer();
+    toneGym.recordingItemId = null;
+    stopAudio();
+  }
+
+  function openToneGym() {
+    stopAudio();
+    warmMicAudioContext();
+    toneGym.open = true;
+    toneGym.mode = 'ladder';
+    if (dom.toneGymOverlay) {
+      dom.toneGymOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    $$('[data-tg-mode]').forEach((b) => {
+      const on = b.dataset.tgMode === toneGym.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    updateToneGymMasteredBadge();
+    renderToneGym();
+  }
+
+  function closeToneGym() {
+    stopToneGymPlaybackAndRec();
+    toneGym.open = false;
+    if (dom.toneGymOverlay) dom.toneGymOverlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function setToneGymMode(mode) {
+    if (toneGym.mode === mode) return;
+    stopToneGymPlaybackAndRec();
+    toneGym.mode = mode;
+    $$('[data-tg-mode]').forEach((b) => {
+      const on = b.dataset.tgMode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (mode === 'quiz') {
+      startNextToneQuizRound();
+    } else {
+      renderToneGym();
+    }
+  }
+
+  function renderToneContourSvg(toneKey, sizeW = 36, sizeH = 22) {
+    const meta = TONE_META[toneKey] || TONE_META.mid;
+    return `<svg viewBox="0 0 32 22" width="${sizeW}" height="${sizeH}" fill="none" aria-hidden="true">
+      <path d="${meta.path}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  function playToneGymClip(item, triggerEl = null, onEnded = null) {
+    if (!item) return;
+    playUrl(item.audio, triggerEl, onEnded, item.thai, 0.90);
+  }
+
+  function playAllToneGymSet() {
+    const items = TONE_GYM_ITEMS.filter((it) => it.setId === toneGym.setId);
+    if (items.length === 0) return;
+    if (toneGym.playingAll) {
+      stopToneGymPlaybackAndRec();
+      renderToneGym();
+      return;
+    }
+    stopToneGymPlaybackAndRec();
+    toneGym.playingAll = true;
+    const myToken = ++toneGym.playAllToken;
+    let idx = 0;
+
+    const step = () => {
+      if (!toneGym.open || myToken !== toneGym.playAllToken) return;
+      if (idx >= items.length) {
+        toneGym.playingAll = false;
+        renderToneGym();
+        return;
+      }
+      const it = items[idx];
+      toneGym.activeItemId = it.id;
+      renderToneGym();
+      const btn = $(`[data-tg-play="${it.id}"]`, dom.toneGymStage);
+      playToneGymClip(it, btn, () => {
+        if (!toneGym.open || myToken !== toneGym.playAllToken) return;
+        idx += 1;
+        setTimeout(step, 520);
+      });
+    };
+    step();
+  }
+
+  async function startToneGymSpeakTest(itemId) {
+    const item = TONE_GYM_ITEMS.find((it) => it.id === itemId);
+    if (!item) return;
+    warmMicAudioContext();
+
+    // Tapping Test Me again while recording stops & evaluates immediately
+    if (toneGym.recordingItemId === itemId && toneGym.recRecorder && toneGym.recRecorder.state !== 'inactive') {
+      sampleMicVoiceActivity();
+      try { toneGym.recRecorder.stop(); } catch {}
+      return;
+    }
+
+    stopToneGymPlaybackAndRec();
+    toneGym.activeItemId = itemId;
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      showToast('Mic unavailable in this browser.', 'error');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!toneGym.open) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      toneGym.recStream = stream;
+      startMicAnalyzer(stream);
+      const mimeType = pickSupportedRecorderMime();
+      const chunks = [];
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      toneGym.recRecorder = recorder;
+      toneGym.recordingItemId = itemId;
+      toneGym.feedbackById[itemId] = { state: 'recording', text: `🎙️ Say “${item.rom}” (${item.tone} tone) now…` };
+      renderToneGym();
+
+      const startTs = Date.now();
+      const maxSec = 3.5;
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      recorder.onstop = async () => {
+        const analyzerRan = recAnalyzerActive;
+        const detectedVoice = recHadSpeech;
+        stopMicAnalyzer();
+        if (toneGym.recTimer) {
+          clearInterval(toneGym.recTimer);
+          toneGym.recTimer = null;
+        }
+        if (toneGym.recStream) {
+          toneGym.recStream.getTracks().forEach((t) => t.stop());
+          toneGym.recStream = null;
+        }
+        toneGym.recRecorder = null;
+        toneGym.recordingItemId = null;
+
+        const blob = chunks.length > 0 ? new Blob(chunks, { type: recorder.mimeType || mimeType || 'audio/webm' }) : null;
+        const passedGate = Boolean(blob && blob.size > 400 && (detectedVoice || (!analyzerRan && Boolean(getGeminiKey()))));
+        if (!passedGate) {
+          toneGym.feedbackById[itemId] = {
+            state: 'fix',
+            score: null,
+            heardTone: 'unclear',
+            text: '🔇 No voice heard — tap 🎙️ Test Me and say the syllable clearly.',
+          };
+          renderToneGym();
+          return;
+        }
+
+        // Zero-key offline fallback: play Native -> User comparison immediately!
+        if (!getGeminiKey()) {
+          const userUrl = URL.createObjectURL(blob);
+          toneGym.feedbackById[itemId] = {
+            state: 'pass',
+            score: null,
+            heardTone: item.tone,
+            text: '🔊 Playing Native → Your Voice (add Gemini key in Settings for AI pitch scoring).',
+          };
+          renderToneGym();
+          playToneGymClip(item, null, () => {
+            setTimeout(() => {
+              userVoiceAudio.src = userUrl;
+              userVoiceAudio.onended = () => { try { URL.revokeObjectURL(userUrl); } catch {} };
+              userVoiceAudio.play().catch(() => {});
+            }, 300);
+          });
+          return;
+        }
+
+        toneGym.loadingItemId = itemId;
+        toneGym.feedbackById[itemId] = { state: 'loading', text: '✨ Gemini 4 Hydrogen analyzing your pitch contour…' };
+        renderToneGym();
+
+        try {
+          const b64 = await blobToBase64(blob);
+          const cleanMime = cleanAudioMime(blob.type);
+          const prompt = [
+            'You are a strict Bangkok Thai 5-tone pitch coach evaluating a single isolated syllable.',
+            `Target word: Thai="${item.thai}", Romanization="${item.rom}", Target Tone="${item.tone}", Meaning="${item.en}".`,
+            'Rules:',
+            '1. If only silence/noise is heard, set speech_detected=false, heard_tone="unclear", score_10=0, and ask them to speak clearly.',
+            '2. Identify the actual Thai pitch contour the learner produced ("mid"|"low"|"falling"|"high"|"rising"|"unclear").',
+            '3. Score 1-10 strictly on whether their pitch contour matches the target Bangkok Thai tone (8-10 = clean target tone, 7 = passable, 5-6 = drifted toward another tone, 1-4 = wrong tone contour).',
+            '4. In pitch_tip, give ONE short physical voice instruction (max 18 words) on how to move their pitch (e.g., "Start higher then drop sharply" or "Hold completely flat without dipping").',
+          ].join('\n');
+
+          const res = await callGeminiInteractionJson({
+            models: GEMINI_TONE_MODELS,
+            input: [
+              { type: 'audio', mime_type: cleanMime, data: b64 },
+              { type: 'text', text: prompt },
+            ],
+            schema: TONE_GYM_COACH_SCHEMA,
+            thinkingLevel: 'low',
+            temperature: 0.2,
+          });
+
+          toneGym.loadingItemId = null;
+          const sc = Math.max(0, Math.min(10, Math.round(Number(res && res.score_10) || 0)));
+          if (!res || res.speech_detected === false || sc === 0) {
+            toneGym.feedbackById[itemId] = {
+              state: 'fix',
+              score: 0,
+              heardTone: 'unclear',
+              text: (res && res.pitch_tip) || 'No clear Thai syllable heard — try again.',
+            };
+          } else {
+            const passed = sc >= 7;
+            toneGym.feedbackById[itemId] = {
+              state: passed ? 'pass' : 'fix',
+              score: sc,
+              heardTone: res.heard_tone || 'unclear',
+              text: res.pitch_tip || (passed ? 'Clean Bangkok tone contour!' : 'Compare with native audio and try once more.'),
+            };
+            const mastery = loadToneGymMastery();
+            const prevBest = Number(mastery[itemId] && mastery[itemId].bestScore) || 0;
+            if (sc > prevBest) {
+              mastery[itemId] = { bestScore: sc, updatedAt: new Date().toISOString() };
+              saveToneGymMastery(mastery);
+              updateToneGymMasteredBadge();
+            }
+            if (passed) {
+              showToast(`✓ ${item.rom} (${item.tone}) · ${sc}/10!`, 'success', 2600);
+            }
+          }
+        } catch (err) {
+          toneGym.loadingItemId = null;
+          toneGym.feedbackById[itemId] = {
+            state: 'fix',
+            score: null,
+            heardTone: 'unclear',
+            text: `AI pitch check error (${err.message}).`,
+          };
+        }
+        renderToneGym();
+      };
+
+      recorder.start();
+      toneGym.recTimer = setInterval(() => {
+        const nowTs = Date.now();
+        const elapsed = (nowTs - startTs) / 1000;
+        sampleMicVoiceActivity();
+        // Single syllable: crisp 0.85s trailing-silence stop after >=0.65s elapsed
+        if (recHadSpeech && elapsed >= 0.65 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 850) {
+          try { recorder.stop(); } catch {}
+          return;
+        }
+        if (elapsed >= maxSec) {
+          try { recorder.stop(); } catch {}
+        }
+      }, 50);
+    } catch {
+      stopToneGymPlaybackAndRec();
+      showToast('Mic permission denied — tap 🔊 to train by ear.', 'info');
+      renderToneGym();
+    }
+  }
+
+  function startNextToneQuizRound() {
+    if (toneGym.quizTimer) {
+      clearTimeout(toneGym.quizTimer);
+      toneGym.quizTimer = null;
+    }
+    const prevId = toneGym.quizItem ? toneGym.quizItem.id : null;
+    const pool = TONE_GYM_ITEMS.filter((it) => it.id !== prevId);
+    const next = pool[Math.floor(Math.random() * pool.length)] || TONE_GYM_ITEMS[0];
+    toneGym.quizItem = next;
+    toneGym.quizAnswered = false;
+    toneGym.quizChosen = null;
+    renderToneGym();
+    setTimeout(() => {
+      if (toneGym.open && toneGym.mode === 'quiz' && toneGym.quizItem === next) {
+        const orb = $('#btn-tg-quiz-play', dom.toneGymStage);
+        playToneGymClip(next, orb);
+      }
+    }, 120);
+  }
+
+  function handleToneQuizChoice(chosenTone) {
+    if (!toneGym.quizItem || toneGym.quizAnswered) return;
+    const item = toneGym.quizItem;
+    const isRight = chosenTone === item.tone;
+    toneGym.quizAnswered = true;
+    toneGym.quizChosen = chosenTone;
+    toneGym.quizTotal += 1;
+    if (isRight) {
+      toneGym.quizCorrect += 1;
+      toneGym.quizStreak += 1;
+    } else {
+      toneGym.quizStreak = 0;
+    }
+    renderToneGym();
+
+    if (isRight) {
+      toneGym.quizTimer = setTimeout(() => {
+        if (toneGym.open && toneGym.mode === 'quiz') startNextToneQuizRound();
+      }, 1050);
+    } else {
+      // Replay the native sound so your ear immediately hears the real tone!
+      setTimeout(() => {
+        if (toneGym.open && toneGym.mode === 'quiz' && toneGym.quizItem === item) {
+          playToneGymClip(item, $('#btn-tg-quiz-play', dom.toneGymStage));
+        }
+      }, 250);
+    }
+  }
+
+  function renderToneGym() {
+    if (!dom.toneGymStage || !toneGym.open) return;
+
+    if (toneGym.mode === 'quiz') {
+      const item = toneGym.quizItem || TONE_GYM_ITEMS[0];
+      const acc = toneGym.quizTotal > 0 ? Math.round((toneGym.quizCorrect / toneGym.quizTotal) * 100) : 0;
+      const tonesOrder = ['mid', 'low', 'falling', 'high', 'rising'];
+      const choicesHtml = tonesOrder.map((tk) => {
+        const meta = TONE_META[tk];
+        let cls = `tg-tone-choice tone-${tk}`;
+        if (toneGym.quizAnswered) {
+          if (tk === item.tone) cls += ' correct';
+          else if (tk === toneGym.quizChosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        return `<button type="button" class="${cls}" data-tg-quiz-tone="${tk}" ${toneGym.quizAnswered ? 'disabled' : ''}>
+          ${renderToneContourSvg(tk, 34, 22)}
+          <span>${meta.label.charAt(0).toUpperCase() + meta.label.slice(1)}</span>
+        </button>`;
+      }).join('');
+
+      const revealHtml = toneGym.quizAnswered ? `
+        <div class="tg-quiz-reveal">
+          <div class="tg-word-top" style="justify-content:center;">
+            <span class="tg-rom">${esc(item.rom)}</span>
+            <span class="tg-thai" lang="th">${esc(item.thai)}</span>
+            <span class="tg-en">“${esc(item.en)}”</span>
+          </div>
+          <div class="tg-cue">${esc(item.cue)}</div>
+        </div>
+        ${toneGym.quizChosen !== item.tone
+          ? `<button type="button" id="btn-tg-quiz-next" class="btn-primary btn-full">Next Sound →</button>`
+          : ''}
+      ` : '';
+
+      dom.toneGymStage.innerHTML = `
+        <div class="tg-quiz-card">
+          <div class="tg-quiz-stats">
+            <span>Score: <strong>${toneGym.quizCorrect} / ${toneGym.quizTotal}</strong>${toneGym.quizTotal > 0 ? ` (${acc}%)` : ''}</span>
+            <span class="tg-quiz-streak">🔥 Streak: ${toneGym.quizStreak}</span>
+          </div>
+          <button type="button" id="btn-tg-quiz-play" class="audio-orb" aria-label="Play tone sound">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+          <p class="audio-prompt-caption">${toneGym.quizAnswered ? (toneGym.quizChosen === item.tone ? '✅ Spot on! Loading next…' : `That was ${item.tone.toUpperCase()} — listen once more!`) : 'Listen & tap which of the 5 Bangkok tones you heard'}</p>
+          <div class="tg-quiz-grid">${choicesHtml}</div>
+          ${revealHtml}
+        </div>
+      `;
+      return;
+    }
+
+    // Mode: Pitch Ladder & Speak
+    const mastery = loadToneGymMastery();
+    const curSet = TONE_GYM_SETS.find((s) => s.id === toneGym.setId) || TONE_GYM_SETS[0];
+    const items = TONE_GYM_ITEMS.filter((it) => it.setId === curSet.id);
+
+    const setChipsHtml = TONE_GYM_SETS.map((s) => `
+      <button type="button" class="tg-set-chip ${s.id === curSet.id ? 'active' : ''}" data-tg-set="${esc(s.id)}">${esc(s.label)}</button>
+    `).join('');
+
+    const cardsHtml = items.map((it) => {
+      const best = Number(mastery[it.id] && mastery[it.id].bestScore) || 0;
+      const mastered = best >= 7;
+      const isRec = toneGym.recordingItemId === it.id;
+      const isLoad = toneGym.loadingItemId === it.id;
+      const fb = toneGym.feedbackById[it.id];
+      const fbHtml = fb ? `
+        <div class="tg-feedback-box ${fb.state === 'pass' ? 'pass' : (fb.state === 'fix' ? 'fix' : '')}">
+          ${fb.score !== undefined && fb.score !== null ? `
+            <div class="tg-feedback-head">
+              <span>${fb.score >= 7 ? '✅' : '🎯'} ${fb.score}/10 · Heard: <strong>${esc(fb.heardTone || '?')}</strong></span>
+              <span>Target: ${esc(it.tone)}</span>
+            </div>
+          ` : ''}
+          <div>${esc(fb.text)}</div>
+        </div>
+      ` : '';
+
+      return `<div class="tg-card ${toneGym.activeItemId === it.id ? 'active' : ''} ${mastered ? 'mastered' : ''}">
+        <div class="tg-card-main">
+          <div class="tg-card-left" data-tg-play="${esc(it.id)}">
+            <div class="tg-contour-box tone-${esc(it.tone)}">
+              ${renderToneContourSvg(it.tone, 34, 20)}
+              <span class="tg-contour-lbl">${esc(it.tone)}</span>
+            </div>
+            <div class="tg-word-info">
+              <div class="tg-word-top">
+                <span class="tg-rom">${esc(it.rom)}</span>
+                <span class="tg-thai" lang="th">${esc(it.thai)}</span>
+                <span class="tg-en">${esc(it.en)}</span>
+                ${mastered ? `<span class="tg-mastered-tag">✓ ${best}/10</span>` : ''}
+              </div>
+              <div class="tg-cue">${esc(it.cue)}</div>
+            </div>
+          </div>
+          <div class="tg-card-actions">
+            <button type="button" class="tg-play-btn" data-tg-play="${esc(it.id)}" aria-label="Play ${esc(it.rom)}">🔊</button>
+            <button type="button" class="tg-test-btn ${isRec ? 'recording' : ''}" data-tg-test="${esc(it.id)}" ${isLoad ? 'disabled' : ''}>
+              ${isRec ? '⏹ Stop' : (isLoad ? '✨ …' : '🎙️ Test Me')}
+            </button>
+          </div>
+        </div>
+        ${fbHtml}
+      </div>`;
+    }).join('');
+
+    dom.toneGymStage.innerHTML = `
+      <div class="tg-set-chips">${setChipsHtml}</div>
+      <div class="tg-ladder-toolbar">
+        <p class="tg-set-desc">${esc(curSet.desc)}</p>
+        <button type="button" id="btn-tg-play-all" class="speed-btn">${toneGym.playingAll ? '⏹ Stop Ladder' : '▶ Play All in Order'}</button>
+      </div>
+      <div class="tg-cards-list">${cardsHtml}</div>
+    `;
+  }
+
+  // ========================================================================
   // Event Binding
   // ========================================================================
 
@@ -6292,6 +6863,56 @@
     dom.btnStartDaily.addEventListener('click', () => startSession('daily'));
     dom.btnStartWeak.addEventListener('click', () => startSession('weak'));
     dom.btnStartDialogue.addEventListener('click', () => startSession('dialogue'));
+    if (dom.btnOpenToneGym) dom.btnOpenToneGym.addEventListener('click', openToneGym);
+    if (dom.btnCloseToneGym) dom.btnCloseToneGym.addEventListener('click', closeToneGym);
+    $$('[data-tg-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setToneGymMode(btn.dataset.tgMode));
+    });
+    if (dom.toneGymStage) {
+      dom.toneGymStage.addEventListener('click', (e) => {
+        const setBtn = e.target.closest('[data-tg-set]');
+        if (setBtn) {
+          stopToneGymPlaybackAndRec();
+          toneGym.setId = setBtn.dataset.tgSet;
+          const first = TONE_GYM_ITEMS.find((it) => it.setId === toneGym.setId);
+          if (first) toneGym.activeItemId = first.id;
+          renderToneGym();
+          return;
+        }
+        if (e.target.closest('#btn-tg-play-all')) {
+          playAllToneGymSet();
+          return;
+        }
+        const testBtn = e.target.closest('[data-tg-test]');
+        if (testBtn) {
+          startToneGymSpeakTest(testBtn.dataset.tgTest);
+          return;
+        }
+        const playBtn = e.target.closest('[data-tg-play]');
+        if (playBtn) {
+          const it = TONE_GYM_ITEMS.find((x) => x.id === playBtn.dataset.tgPlay);
+          if (it) {
+            toneGym.activeItemId = it.id;
+            renderToneGym();
+            playToneGymClip(it, $(`button[data-tg-play="${it.id}"]`, dom.toneGymStage));
+          }
+          return;
+        }
+        if (e.target.closest('#btn-tg-quiz-play')) {
+          if (toneGym.quizItem) playToneGymClip(toneGym.quizItem, e.target.closest('#btn-tg-quiz-play'));
+          return;
+        }
+        if (e.target.closest('#btn-tg-quiz-next')) {
+          startNextToneQuizRound();
+          return;
+        }
+        const qChoice = e.target.closest('[data-tg-quiz-tone]');
+        if (qChoice && !qChoice.disabled) {
+          handleToneQuizChoice(qChoice.dataset.tgQuizTone);
+        }
+      });
+    }
+
     dom.btnOpenLiveCall.addEventListener('click', openLiveCallSheet);
     dom.btnMissionsLiveCall.addEventListener('click', openLiveCallSheet);
     dom.kpiSleepCard.addEventListener('click', () => setTab('sleep'));
@@ -6786,6 +7407,10 @@
         if (e.key === 'Escape') closeCustomPackModal();
         return;
       }
+      if (toneGym.open) {
+        if (e.key === 'Escape') closeToneGym();
+        return;
+      }
       if (liveCall.open) {
         if (e.key === 'Escape') closeLiveCallSheet();
         return;
@@ -6889,7 +7514,7 @@
       let swReloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController || swReloading) return;
-        if (session || sleepCtx.active || liveCall.active) return;
+        if (session || sleepCtx.active || liveCall.active || toneGym.open) return;
         swReloading = true;
         window.location.reload();
       });

@@ -3400,21 +3400,36 @@ kbd {
    Milestone 4: Live Bangkok Roleplay (Gemini Live Full-Duplex Voice)
    ========================================================================== */
 
-.quick-pills-3 {
+.quick-pills-4 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
   margin-top: 12px;
 }
 
-.quick-pills-3 .pill-btn-live {
-  grid-column: 1 / -1;
+.quick-pills-4 .pill-btn-tone {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.14), rgba(167, 139, 250, 0.12));
+  border-color: rgba(242, 184, 75, 0.36);
+  color: #FEF3C7;
+}
+
+.quick-pills-4 .pill-btn-tone:hover {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.22), rgba(167, 139, 250, 0.18));
+  border-color: rgba(242, 184, 75, 0.54);
+}
+
+.pill-tag-tone {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.quick-pills-4 .pill-btn-live {
   background: linear-gradient(135deg, rgba(52, 211, 153, 0.13), rgba(242, 184, 75, 0.11));
   border-color: rgba(52, 211, 153, 0.34);
   color: #ECFDF5;
 }
 
-.quick-pills-3 .pill-btn-live:hover {
+.quick-pills-4 .pill-btn-live:hover {
   background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(242, 184, 75, 0.16));
   border-color: rgba(52, 211, 153, 0.52);
 }
@@ -3424,13 +3439,366 @@ kbd {
   color: var(--success);
 }
 
-@media (min-width: 560px) {
-  .quick-pills-3 {
-    grid-template-columns: 1fr 1fr 1fr;
+@media (min-width: 640px) {
+  .quick-pills-4 {
+    grid-template-columns: repeat(4, 1fr);
   }
-  .quick-pills-3 .pill-btn-live {
+}
+
+/* ==========================================================================
+   5-Tone Gym Overlay (Minimal-Pair Pitch Ladder + Ear-to-Tone Reflex)
+   ========================================================================== */
+
+.tone-gym-inner {
+  gap: 12px;
+}
+
+.tone-gym-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.tone-mode-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tone-mode-btn.active {
+  background: var(--surface-elevated);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tone-gym-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 18px;
+}
+
+.tg-set-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tg-set-chip {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tg-set-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+.tg-ladder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tg-set-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.tg-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tg-card.active {
+  border-color: var(--border-accent);
+  background: linear-gradient(160deg, rgba(242, 184, 75, 0.07), rgba(15, 23, 42, 0.92));
+}
+
+.tg-card.mastered {
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+.tg-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tg-card-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.tg-contour-box {
+  width: 54px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.tg-contour-box.tone-mid     { background: rgba(148, 163, 184, 0.12); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.35); }
+.tg-contour-box.tone-low     { background: rgba(96, 165, 250, 0.14);  color: #93C5FD; border-color: rgba(96, 165, 250, 0.38); }
+.tg-contour-box.tone-falling { background: rgba(251, 146, 60, 0.15);  color: #FDBA74; border-color: rgba(251, 146, 60, 0.42); }
+.tg-contour-box.tone-high    { background: rgba(244, 114, 182, 0.15); color: #F9A8D4; border-color: rgba(244, 114, 182, 0.42); }
+.tg-contour-box.tone-rising  { background: rgba(52, 211, 153, 0.14);  color: #6EE7B7; border-color: rgba(52, 211, 153, 0.42); }
+
+.tg-contour-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tg-word-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.tg-word-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tg-rom {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tg-thai {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.tg-en {
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tg-cue {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.tg-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tg-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-play-btn.playing {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tg-test-btn {
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: rgba(242, 184, 75, 0.12);
+  color: #FDE68A;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tg-test-btn.recording {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #FECACA;
+}
+
+.tg-mastered-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.tg-feedback-box {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-strong);
+  font-size: 12.5px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tg-feedback-box.pass { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.1); }
+.tg-feedback-box.fix  { border-color: rgba(251, 146, 60, 0.45); background: rgba(251, 146, 60, 0.1); }
+
+.tg-feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 750;
+}
+
+.tg-quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.tg-quiz-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.tg-quiz-streak {
+  color: var(--accent);
+}
+
+.tg-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  width: 100%;
+}
+
+.tg-quiz-grid .tg-tone-choice:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .tg-quiz-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .tg-quiz-grid .tg-tone-choice:last-child {
     grid-column: auto;
   }
+}
+
+.tg-tone-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 13px 8px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 750;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tg-tone-choice:hover:not(:disabled) {
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.tg-tone-choice.correct {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #D1FAE5;
+}
+
+.tg-tone-choice.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #FECACA;
+}
+
+.tg-tone-choice.dimmed {
+  opacity: 0.45;
+}
+
+.tg-quiz-reveal {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  width: 100%;
 }
 
 .header-action-chips {

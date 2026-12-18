@@ -11,7 +11,7 @@
   <title>KhrapFlow — Conversational Thai</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./styles.css?v=19">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -76,7 +76,7 @@
             <span class="btn-hero-meta" id="daily-sprint-meta">12 cards · Ear, Dialogue &amp; Speak</span>
           </button>
 
-          <div class="quick-pills quick-pills-3">
+          <div class="quick-pills quick-pills-4">
             <button type="button" id="btn-start-weak" class="pill-btn">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -90,6 +90,11 @@
               </svg>
               <span>2-Turn Dialogues</span>
               <span class="pill-tag">Bangkok</span>
+            </button>
+            <button type="button" id="btn-open-tone-gym" class="pill-btn pill-btn-tone">
+              <span aria-hidden="true">🎯</span>
+              <span>5-Tone Gym</span>
+              <span class="pill-tag pill-tag-tone">Tones</span>
             </button>
             <button type="button" id="btn-open-live-call" class="pill-btn pill-btn-live">
               <span aria-hidden="true">📞</span>
@@ -616,6 +621,30 @@
       </div>
     </div>
 
+    <!-- Full-Screen 5-Tone Gym Overlay (Minimal-Pair Pitch Ladder + Ear Reflex) -->
+    <div id="tone-gym-overlay" class="live-call-overlay hidden" role="dialog" aria-modal="true" aria-label="5-Tone Gym">
+      <div class="live-call-inner tone-gym-inner">
+        <div class="live-call-topbar">
+          <div class="live-call-title-wrap">
+            <span class="live-call-title">🎯 5-Tone Gym</span>
+            <span id="tone-gym-mastered-pill" class="key-status-pill">0 / 18 Mastered</span>
+          </div>
+          <button type="button" id="btn-close-tone-gym" class="icon-btn" aria-label="Close 5-Tone Gym" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="tone-gym-mode-bar" role="tablist" aria-label="Tone Gym Mode">
+          <button type="button" class="tone-mode-btn active" data-tg-mode="ladder" role="tab" aria-selected="true">🎙️ Pitch Ladder &amp; Speak</button>
+          <button type="button" class="tone-mode-btn" data-tg-mode="quiz" role="tab" aria-selected="false">👂 Ear-to-Tone Quiz</button>
+        </div>
+
+        <div id="tone-gym-stage" class="tone-gym-stage"></div>
+      </div>
+    </div>
+
     <!-- Full-Screen Live Bangkok Roleplay Overlay (Gemini Live Full-Duplex Voice) -->
     <div id="live-call-overlay" class="live-call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live Bangkok Roleplay">
       <div class="live-call-inner">
@@ -742,7 +771,7 @@
     <div id="toast-region" class="toast-region" aria-live="polite"></div>
   </div>
 
-  <script src="./app.js?v=18" defer></script>
-  <script type="module" src="./firebase-sync.js?v=18"></script>
+  <script src="./app.js?v=19" defer></script>
+  <script type="module" src="./firebase-sync.js?v=19"></script>
 </body>
 </html>
