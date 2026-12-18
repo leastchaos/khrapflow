@@ -2313,11 +2313,22 @@
     return true;
   }
 
-  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = 5.5) {
+  function computeSmartRecMaxSec(cs = cardState) {
+    const sylCount = (cs && cs.card && cs.card.phrase && Array.isArray(cs.card.phrase.syllables))
+      ? cs.card.phrase.syllables.length
+      : 6;
+    // Generous beginner headroom: 8.5s for short phrases up to 13.0s for long 10+ syllable phrases
+    return Math.min(13.0, Math.max(8.5, Math.round((5.5 + sylCount * 0.65) * 2) / 2));
+  }
+
+  function scheduleAutoRecordAfterMs(delayMs, promptLabel, maxSec = null) {
     cancelAutoRecord();
     if (!prefs.autoRecord || autoRecordBlockedSession || !session || !cardState) return;
     const myToken = autoRecToken;
     const targetCard = cardState;
+    const resolvedMaxSec = Number.isFinite(Number(maxSec)) && Number(maxSec) > 0
+      ? Number(maxSec)
+      : computeSmartRecMaxSec(targetCard);
     targetCard.autoRecLabel = promptLabel;
 
     autoRecTimer = setTimeout(() => {
@@ -2325,7 +2336,7 @@
       if (myToken !== autoRecToken || !session || cardState !== targetCard) return;
       if (!prefs.autoRecord || autoRecordBlockedSession || isRecording || isStartingRecording) return;
       if (targetCard.stage !== 1 && targetCard.revealed) return;
-      startVoiceRecording({ auto: true, maxSec, promptLabel });
+      startVoiceRecording({ auto: true, maxSec: resolvedMaxSec, promptLabel });
     }, delayMs);
   }
 
@@ -2348,12 +2359,15 @@
       return;
     }
     if (isStartingRecording) return;
-    await startVoiceRecording({ auto: true, maxSec: 6.0, promptLabel: '🎙️ Speak aloud now…' });
+    await startVoiceRecording({ auto: true, maxSec: computeSmartRecMaxSec(cardState), promptLabel: '🎙️ Speak aloud now…' });
   }
 
-  async function startVoiceRecording({ auto = false, maxSec = 6.0, promptLabel = 'Recording...' } = {}) {
+  async function startVoiceRecording({ auto = false, maxSec = null, promptLabel = 'Recording...' } = {}) {
     if (!cardState) return;
     if (isRecording || isStartingRecording) return;
+    const initialMaxSec = Number.isFinite(Number(maxSec)) && Number(maxSec) > 0
+      ? Number(maxSec)
+      : computeSmartRecMaxSec(cardState);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       if (auto) {
@@ -2377,7 +2391,7 @@
     cardState.aiCoachError = null;
     cardState.autoRecState = 'listening';
     recAutoMode = Boolean(auto);
-    recMaxSec = maxSec;
+    recMaxSec = initialMaxSec;
     const targetCard = cardState;
     const myStartToken = ++recStartToken;
     isStartingRecording = true;
@@ -2503,16 +2517,24 @@
 
       isRecording = true;
       recStartTs = Date.now();
-      cardState.autoRecLabel = `${promptLabel} ${maxSec.toFixed(1)}s`;
-      cardState.speechStatus = { text: `${promptLabel} 0.0s / ${maxSec.toFixed(1)}s (tap Stop)`, verdict: null };
+      let currentMaxSec = initialMaxSec;
+      const hardMaxSec = initialMaxSec + 4.0;
+      cardState.autoRecLabel = `${promptLabel} ${currentMaxSec.toFixed(1)}s`;
+      cardState.speechStatus = { text: `${promptLabel} 0.0s / ${currentMaxSec.toFixed(1)}s (tap Stop)`, verdict: null };
       mediaRecorder.start();
       renderCurrentCard();
 
       recTimerInterval = setInterval(() => {
         const nowTs = Date.now();
         const elapsed = (nowTs - recStartTs) / 1000;
-        const rem = Math.max(0, maxSec - elapsed);
         sampleMicVoiceActivity();
+
+        // Never cut off a learner mid-sentence: if speech was just heard near the cap, extend up to +4s automatically
+        if (recHadSpeech && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) < 1200 && elapsed >= currentMaxSec - 0.6 && currentMaxSec < hardMaxSec) {
+          currentMaxSec = Math.min(hardMaxSec, currentMaxSec + 2.0);
+          recMaxSec = currentMaxSec;
+        }
+        const rem = Math.max(0, currentMaxSec - elapsed);
 
         const livePrefix = recHadSpeech ? '🟢 Hearing you…' : promptLabel;
         if (cardState) {
@@ -2522,19 +2544,19 @@
         const statusEl = $('#speech-status-line');
         const bannerEl = $('#autorec-banner');
         if (statusEl) {
-          statusEl.textContent = `${livePrefix} ${Math.min(maxSec, elapsed).toFixed(1)}s / ${maxSec.toFixed(1)}s (tap Stop when done)`;
+          statusEl.textContent = `${livePrefix} ${Math.min(currentMaxSec, elapsed).toFixed(1)}s / ${currentMaxSec.toFixed(1)}s (tap Stop when done)`;
         }
         if (bannerEl) {
           bannerEl.textContent = `${livePrefix} ${rem.toFixed(1)}s left`;
           bannerEl.classList.toggle('hearing', recHadSpeech);
         }
 
-        // Smart early speech-end auto-stop: once speech was heard and >=1.0s elapsed, stop after 0.8s of trailing quiet
-        if (recAutoMode && recHadSpeech && elapsed >= 1.0 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 800) {
+        // Beginner-friendly speech-end auto-stop: allow ~1s mid-phrase thinking pauses, stop after 1.45s of trailing quiet
+        if (recAutoMode && recHadSpeech && elapsed >= 1.5 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 1450) {
           stopRecording(false);
           return;
         }
-        if (elapsed >= maxSec) {
+        if (elapsed >= currentMaxSec) {
           stopRecording(false);
         }
       }, 50);
@@ -4675,11 +4697,11 @@
       const natUrl = audio.natural_url;
       const triggerEchoAutoRec = () => {
         if (cardState !== targetCard || !session) return;
-        scheduleAutoRecordAfterMs(120, '🎙️ Echo aloud now…', 5.5);
+        scheduleAutoRecordAfterMs(120, '🎙️ Echo aloud now…');
       };
 
       if (!prefs.autoPlay || (!slowUrl && !natUrl)) {
-        scheduleAutoRecordAfterMs(400, '🎙️ Echo aloud now…', 5.5);
+        scheduleAutoRecordAfterMs(400, '🎙️ Echo aloud now…');
         return;
       }
 
@@ -4716,15 +4738,15 @@
       if (prefs.autoPlay && url) {
         playUrl(url, btn, () => {
           if (cardState === targetCard && !targetCard.revealed) {
-            scheduleAutoRecordAfterMs(120, recPrompt, 5.5);
+            scheduleAutoRecordAfterMs(120, recPrompt);
           }
         }, dpThai, 0.94, handleAutoplayBlocked);
       } else {
-        scheduleAutoRecordAfterMs(450, recPrompt, 5.5);
+        scheduleAutoRecordAfterMs(450, recPrompt);
       }
     } else {
       // speak_recall: give learner a brief moment to read the situation/silhouette, then auto-record
-      scheduleAutoRecordAfterMs(stage === 2 ? 600 : 450, recPrompt, 5.5);
+      scheduleAutoRecordAfterMs(stage === 2 ? 600 : 450, recPrompt);
     }
   }
 
