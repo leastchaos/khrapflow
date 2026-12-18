@@ -514,12 +514,17 @@
       .replace(/'/g, '&#39;');
   }
 
-  function showToast(message, type = 'info') {
+  function showToast(message, type = 'info', durationMs = 3000) {
     const el = document.createElement('div');
     el.className = `toast ${type}`;
     el.textContent = message;
     dom.toastRegion.appendChild(el);
-    setTimeout(() => el.remove(), 3000);
+    const ms = Math.max(1200, Number(durationMs) || 3000);
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.35s ease';
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 360);
+    }, Math.max(800, ms - 360));
   }
 
   function showGlobalAlert(msg) {
@@ -2272,9 +2277,9 @@
     const fixSyllables = (cs.aiCoachResult && Array.isArray(cs.aiCoachResult.syllables))
       ? cs.aiCoachResult.syllables.filter((s) => s && s.status === 'fix')
       : [];
-    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> brief 2.2s glance window!
+    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> comfortable 3.8s glance window!
     const hasMinorToneTip = Boolean(hasAiScore && aiScoreNum < 9 && fixSyllables.length > 0);
-    const effectiveDelayMs = hasMinorToneTip ? 2200 : delayMs;
+    const effectiveDelayMs = hasMinorToneTip ? 3800 : delayMs;
 
     const scoreBadge = hasAiScore
       ? `${aiScoreNum}/10`
@@ -2290,15 +2295,16 @@
     if (hasMinorToneTip && quickFixText) {
       cs.autoRecLabel = isLast
         ? `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Finishing…`
-        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 2s`;
-      showToast(`✓ ${scoreBadge} Pass · Watch: ${quickFixText}`, 'success');
+        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 4s`;
+      showToast(`✓ ${scoreBadge} Pass · Watch: ${quickFixText}`, 'success', 5400);
     } else {
       cs.autoRecLabel = isLast
         ? `✅ ${scoreBadge} Clean! · Finishing sprint…`
         : `✅ ${scoreBadge} Clean! · Next card…`;
       showToast(
         isLast ? `✓ ${scoreBadge} Clean! · Sprint complete!` : `✓ ${scoreBadge} Clean! · Next →`,
-        'success'
+        'success',
+        2400
       );
     }
 
@@ -4870,7 +4876,7 @@
         ${cardState.autoAdvancing && cardState.autoAdvanceHasTip
           ? `<div class="speak-action-row">
               <button type="button" id="btn-pause-autoadvance" class="btn-forgot">⏸ Stay &amp; Read Tip</button>
-              <button type="button" id="btn-next-card" class="btn-primary">${isLastCard ? '✓ Pass · Finish →' : '✓ Next in 2s →'}</button>
+              <button type="button" id="btn-next-card" class="btn-primary">${isLastCard ? '✓ Pass · Finish →' : '✓ Next in 4s →'}</button>
             </div>`
           : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">
               ${cardState.autoAdvancing
@@ -4949,7 +4955,7 @@
 
       const nextLabel = cardState.autoAdvancing
         ? (cardState.autoAdvanceHasTip
-          ? (isLastCard ? '✓ Pass · Finishing (tap to jump) →' : '✓ Pass · Next in 2s (tap to skip) →')
+          ? (isLastCard ? '✓ Pass · Finishing (tap to jump) →' : '✓ Pass · Next in 4s (tap to skip) →')
           : (isLastCard ? '✓ Clean · Finishing sprint…' : '✓ Clean · Next card…'))
         : (isLastCard ? 'Finish Sprint →' : 'Next Card →');
       const canRetryForPass = !cardState.autoAdvancing && cardState.aiToneScore !== null && cardState.aiToneScore < 7;
