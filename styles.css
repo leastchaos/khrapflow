@@ -2283,6 +2283,112 @@ kbd {
   margin-bottom: 18px;
 }
 
+.summary-watchlist {
+  text-align: left;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+}
+
+.summary-watchlist-clean {
+  text-align: center;
+  background: var(--success-soft);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: #A7F3D0;
+  font-size: 13px;
+}
+
+.summary-watchlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.summary-watchlist-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.summary-watchlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.summary-watch-item {
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.summary-watch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary-watch-phrase {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.summary-watch-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: var(--radius-pill);
+  margin-top: 2px;
+}
+
+.watch-pill-pass  { background: var(--success-soft); color: var(--success); }
+.watch-pill-close { background: var(--accent-soft); color: var(--accent); }
+.watch-pill-retry { background: var(--danger-soft); color: var(--danger); }
+
+.summary-watch-rom {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.summary-watch-en {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.summary-play-btn {
+  padding: 5px 9px;
+  min-height: 30px;
+  flex-shrink: 0;
+}
+
+.summary-watch-tip {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.35;
+}
+
 .summary-actions {
   display: flex;
   flex-direction: column;

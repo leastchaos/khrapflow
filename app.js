@@ -2239,6 +2239,7 @@
     }
     if (cardState) {
       cardState.autoAdvancing = false;
+      cardState.autoAdvanceHasTip = false;
     }
   }
 
@@ -2266,27 +2267,48 @@
 
     const myToken = autoAdvanceToken;
     const isLast = session.index >= session.cards.length - 1;
-    const scoreBadge = (cs.aiToneScore !== null && cs.aiToneScore !== undefined)
-      ? `${cs.aiToneScore}/10`
+    const hasAiScore = cs.aiToneScore !== null && cs.aiToneScore !== undefined;
+    const aiScoreNum = hasAiScore ? Number(cs.aiToneScore) : null;
+    const fixSyllables = (cs.aiCoachResult && Array.isArray(cs.aiCoachResult.syllables))
+      ? cs.aiCoachResult.syllables.filter((s) => s && s.status === 'fix')
+      : [];
+    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> brief 2.2s glance window!
+    const hasMinorToneTip = Boolean(hasAiScore && aiScoreNum < 9 && fixSyllables.length > 0);
+    const effectiveDelayMs = hasMinorToneTip ? 2200 : delayMs;
+
+    const scoreBadge = hasAiScore
+      ? `${aiScoreNum}/10`
       : (ratingInfo.rating === 'easy' ? 'Easy' : 'Pass');
+    const firstFix = fixSyllables[0];
+    const quickFixText = firstFix
+      ? `${firstFix.text}${firstFix.note ? ` (${firstFix.note})` : ''}`
+      : '';
 
     cs.autoAdvancing = true;
+    cs.autoAdvanceHasTip = hasMinorToneTip;
     cs.autoRecState = 'passed';
-    cs.autoRecLabel = isLast
-      ? `✅ ${scoreBadge} Pass · Finishing sprint…`
-      : `✅ ${scoreBadge} Pass · Next card…`;
-
-    showToast(
-      isLast ? `✓ ${scoreBadge} Pass · Sprint complete!` : `✓ ${scoreBadge} Pass · Next →`,
-      'success'
-    );
+    if (hasMinorToneTip && quickFixText) {
+      cs.autoRecLabel = isLast
+        ? `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Finishing…`
+        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 2s`;
+      showToast(`✓ ${scoreBadge} Pass · Watch: ${quickFixText}`, 'success');
+    } else {
+      cs.autoRecLabel = isLast
+        ? `✅ ${scoreBadge} Clean! · Finishing sprint…`
+        : `✅ ${scoreBadge} Clean! · Next card…`;
+      showToast(
+        isLast ? `✓ ${scoreBadge} Clean! · Sprint complete!` : `✓ ${scoreBadge} Clean! · Next →`,
+        'success'
+      );
+    }
 
     autoAdvanceTimer = setTimeout(() => {
       autoAdvanceTimer = null;
       if (myToken !== autoAdvanceToken || !session || cardState !== cs) return;
       cs.autoAdvancing = false;
+      cs.autoAdvanceHasTip = false;
       advanceToNextCard();
-    }, delayMs);
+    }, effectiveDelayMs);
 
     return true;
   }
@@ -4823,11 +4845,16 @@
           <span class="auto-rate-reason">${esc(ar.reason)}</span>
         </div>
 
-        <button type="button" id="btn-next-card" class="btn-primary btn-next-card">
-          ${cardState.autoAdvancing
-            ? (isLastCard ? '✓ Pass · Finishing sprint…' : '✓ Pass · Next card…')
-            : (isLastCard ? 'Finish Sprint →' : 'Next Card →')}
-        </button>
+        ${cardState.autoAdvancing && cardState.autoAdvanceHasTip
+          ? `<div class="speak-action-row">
+              <button type="button" id="btn-pause-autoadvance" class="btn-forgot">⏸ Stay &amp; Read Tip</button>
+              <button type="button" id="btn-next-card" class="btn-primary">${isLastCard ? '✓ Pass · Finish →' : '✓ Next in 2s →'}</button>
+            </div>`
+          : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">
+              ${cardState.autoAdvancing
+                ? (isLastCard ? '✓ Clean · Finishing sprint…' : '✓ Clean · Next card…')
+                : (isLastCard ? 'Finish Sprint →' : 'Next Card →')}
+            </button>`}
 
         <div class="honest-check-row" aria-label="Optional honest-check override">
           <button type="button" class="honest-pill ${cardState.overridden === 'again' ? 'active-miss' : ''}" data-honest-override="again">Actually missed</button>
@@ -4899,7 +4926,9 @@
       }
 
       const nextLabel = cardState.autoAdvancing
-        ? (isLastCard ? '✓ Pass · Finishing sprint…' : '✓ Pass · Next card…')
+        ? (cardState.autoAdvanceHasTip
+          ? (isLastCard ? '✓ Pass · Finishing (tap to jump) →' : '✓ Pass · Next in 2s (tap to skip) →')
+          : (isLastCard ? '✓ Clean · Finishing sprint…' : '✓ Clean · Next card…'))
         : (isLastCard ? 'Finish Sprint →' : 'Next Card →');
       const canRetryForPass = !cardState.autoAdvancing && cardState.aiToneScore !== null && cardState.aiToneScore < 7;
       const bottomActionHtml = cardState.loggedReview && ar
@@ -4908,12 +4937,17 @@
               <span class="auto-rate-main">${ar.autoRated ? '⚡ Auto-rated:' : '✓ Self-checked:'} <strong>${esc(ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1))}</strong></span>
               <span class="auto-rate-reason">${esc(ar.reason)}</span>
             </div>
-            ${canRetryForPass
+            ${cardState.autoAdvancing && cardState.autoAdvanceHasTip
               ? `<div class="speak-action-row">
-                  <button type="button" id="btn-record-voice-cta" class="btn-forgot">🎙️ Retry for Pass</button>
+                  <button type="button" id="btn-pause-autoadvance" class="btn-forgot">⏸ Stay &amp; Read Tip</button>
                   <button type="button" id="btn-next-card" class="btn-primary">${nextLabel}</button>
                 </div>`
-              : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">${nextLabel}</button>`}
+              : (canRetryForPass
+                ? `<div class="speak-action-row">
+                    <button type="button" id="btn-record-voice-cta" class="btn-forgot">🎙️ Retry for Pass</button>
+                    <button type="button" id="btn-next-card" class="btn-primary">${nextLabel}</button>
+                  </div>`
+                : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">${nextLabel}</button>`)}
             <div class="honest-check-row" aria-label="Optional honest-check override">
               <button type="button" class="honest-pill ${cardState.overridden === 'again' ? 'active-miss' : ''}" data-honest-override="again">Actually missed</button>
               <button type="button" class="honest-pill ${cardState.overridden === 'hard' ? 'active-hard' : ''}" data-honest-override="hard">Felt hard</button>
@@ -5249,14 +5283,27 @@
     const phraseId = card.phrase.id;
     const isCustom = Boolean(card.phrase.is_custom);
 
-    // Record session summary entry synchronously so immediate auto-advance on the last card always has exact counts
+    // Record session summary entry synchronously so immediate auto-advance on the last card always has exact counts & tone tips
     cs.loggedReview = true;
+    const aiRes = cs.aiCoachResult || null;
+    const fixSyllables = (aiRes && Array.isArray(aiRes.syllables))
+      ? aiRes.syllables
+          .filter((s) => s && s.status === 'fix')
+          .map((s) => ({ text: String(s.text || '').trim(), note: String(s.note || '').trim() }))
+      : [];
     const entry = {
       session_card_idx: cardIdx,
       phrase_id: phraseId,
+      romanization: card.phrase.romanization || '',
+      english: card.phrase.english || '',
+      thai: card.phrase.thai || '',
+      natural_url: (card.audio && (card.audio.natural_url || card.audio.slow_url)) || '',
       rating: ratingInfo.rating,
       spoke_aloud: Boolean(spokeAloud),
       response_ms: cs.responseMs,
+      ai_score: cs.aiToneScore,
+      fix_syllables: fixSyllables,
+      overall_tip: (aiRes && aiRes.overall_tip) ? String(aiRes.overall_tip).trim() : '',
     };
     const existingIdx = targetSession.results.findIndex((r) => r.session_card_idx === cardIdx);
     if (existingIdx >= 0) targetSession.results[existingIdx] = entry;
@@ -5350,6 +5397,57 @@
     const ratePct = total > 0 ? Math.round((solid / total) * 100) : 100;
     const sleepPlan = getEffectiveSleepPlan();
 
+    const aiGradedCount = session.results.filter((r) => r.ai_score !== null && r.ai_score !== undefined).length;
+    const watchItems = session.results
+      .filter((r) => (r.fix_syllables && r.fix_syllables.length > 0) || (r.ai_score !== null && r.ai_score !== undefined && r.ai_score < 8) || r.rating === 'again' || r.rating === 'hard')
+      .sort((a, b) => {
+        const sa = (a.ai_score !== null && a.ai_score !== undefined) ? a.ai_score : (a.rating === 'again' ? 2 : 6);
+        const sb = (b.ai_score !== null && b.ai_score !== undefined) ? b.ai_score : (b.rating === 'again' ? 2 : 6);
+        return sa - sb;
+      });
+
+    let toneWatchlistHtml = '';
+    if (watchItems.length > 0) {
+      const rowsHtml = watchItems.map((item) => {
+        const hasScore = item.ai_score !== null && item.ai_score !== undefined;
+        const badgeCls = hasScore
+          ? (item.ai_score >= 7 ? 'watch-pill-pass' : (item.ai_score >= 5 ? 'watch-pill-close' : 'watch-pill-retry'))
+          : (item.rating === 'again' ? 'watch-pill-retry' : 'watch-pill-close');
+        const badgeText = hasScore ? `${item.ai_score}/10` : (item.rating === 'again' ? 'Missed' : 'Hard');
+        const chipsHtml = (item.fix_syllables && item.fix_syllables.length > 0)
+          ? `<div class="ai-coach-syllables">${item.fix_syllables
+              .map((s) => `<span class="ai-syl-chip fix"><strong>${esc(s.text)}</strong> ${esc(s.note || '')}</span>`)
+              .join('')}</div>`
+          : '';
+        return `<div class="summary-watch-item">
+          <div class="summary-watch-head">
+            <div class="summary-watch-phrase">
+              <span class="summary-watch-badge ${badgeCls}">${esc(badgeText)}</span>
+              <div>
+                <div class="summary-watch-rom">${esc(item.romanization)}</div>
+                <div class="summary-watch-en">${esc(item.english)}</div>
+              </div>
+            </div>
+            ${item.natural_url ? `<button type="button" class="speed-btn summary-play-btn" data-audio-url="${esc(item.natural_url)}" data-audio-thai="${esc(item.thai || '')}" aria-label="Play native Thai">🔊</button>` : ''}
+          </div>
+          ${chipsHtml}
+          ${item.overall_tip ? `<p class="summary-watch-tip">${esc(item.overall_tip)}</p>` : ''}
+        </div>`;
+      }).join('');
+
+      toneWatchlistHtml = `<div class="summary-watchlist" id="summary-tone-watchlist">
+        <div class="summary-watchlist-head">
+          <span>🎯 Tone Watchlist from This Sprint</span>
+          <span class="summary-watchlist-count">${watchItems.length} to polish</span>
+        </div>
+        <div class="summary-watchlist-list">${rowsHtml}</div>
+      </div>`;
+    } else if (aiGradedCount > 0) {
+      toneWatchlistHtml = `<div class="summary-watchlist summary-watchlist-clean" id="summary-tone-watchlist">
+        ✨ <strong>Flawless Bangkok tones this sprint</strong> — zero syllable fixes needed!
+      </div>`;
+    }
+
     dom.sessionStage.innerHTML = `
       <div class="summary-card">
         <div class="summary-check" aria-hidden="true">
@@ -5374,6 +5472,8 @@
             <span class="summary-stat-lbl">Spoken Aloud</span>
           </div>
         </div>
+
+        ${toneWatchlistHtml}
 
         <div class="summary-sleep-note">
           🌙 <strong>Tonight's Live Sleep Session</strong> now queues <strong>${sleepPlan.totalCount} phrase${sleepPlan.totalCount === 1 ? '' : 's'}</strong> (${sleepPlan.coveredCount} covered${sleepPlan.previewCount > 0 ? ` + ${sleepPlan.previewCount} next chapter` : ''}).
@@ -6502,6 +6602,15 @@
 
       if (target.closest('#btn-next-card')) {
         advanceToNextCard();
+        return;
+      }
+
+      if (target.closest('#btn-pause-autoadvance')) {
+        cancelAutoAdvance();
+        if (cardState) {
+          cardState.autoRecLabel = 'Paused — read tone tips or tap Next Card →';
+          renderCurrentCard();
+        }
         return;
       }
 
