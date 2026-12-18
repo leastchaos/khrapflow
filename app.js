@@ -2277,9 +2277,9 @@
     const fixSyllables = (cs.aiCoachResult && Array.isArray(cs.aiCoachResult.syllables))
       ? cs.aiCoachResult.syllables.filter((s) => s && s.status === 'fix')
       : [];
-    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> comfortable 3.8s glance window!
+    // Clean pass (9-10/10 or zero syllable fixes) -> instant zip; 7-8/10 with a minor tone tip -> snappy 2.2s glance + 5.4s lingering subtitle toast!
     const hasMinorToneTip = Boolean(hasAiScore && aiScoreNum < 9 && fixSyllables.length > 0);
-    const effectiveDelayMs = hasMinorToneTip ? 3800 : delayMs;
+    const effectiveDelayMs = hasMinorToneTip ? 2200 : delayMs;
 
     const scoreBadge = hasAiScore
       ? `${aiScoreNum}/10`
@@ -2295,7 +2295,7 @@
     if (hasMinorToneTip && quickFixText) {
       cs.autoRecLabel = isLast
         ? `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Finishing…`
-        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 4s`;
+        : `✅ ${scoreBadge} Pass · Watch: ${quickFixText} · Next in 2s`;
       showToast(`✓ ${scoreBadge} Pass · Watch: ${quickFixText}`, 'success', 5400);
     } else {
       cs.autoRecLabel = isLast
@@ -2557,8 +2557,8 @@
           bannerEl.classList.toggle('hearing', recHadSpeech);
         }
 
-        // Beginner-friendly speech-end auto-stop: allow ~1s mid-phrase thinking pauses, stop after 1.45s of trailing quiet
-        if (recAutoMode && recHadSpeech && elapsed >= 1.5 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 1450) {
+        // Crisp speech-end auto-stop: generous 8.5-13s ceiling, stops crisply after 1.05s of trailing quiet
+        if (recAutoMode && recHadSpeech && elapsed >= 1.2 && recLastSpeechTs > 0 && (nowTs - recLastSpeechTs) >= 1050) {
           stopRecording(false);
           return;
         }
@@ -4876,7 +4876,7 @@
         ${cardState.autoAdvancing && cardState.autoAdvanceHasTip
           ? `<div class="speak-action-row">
               <button type="button" id="btn-pause-autoadvance" class="btn-forgot">⏸ Stay &amp; Read Tip</button>
-              <button type="button" id="btn-next-card" class="btn-primary">${isLastCard ? '✓ Pass · Finish →' : '✓ Next in 4s →'}</button>
+              <button type="button" id="btn-next-card" class="btn-primary">${isLastCard ? '✓ Pass · Finish →' : '✓ Next in 2s →'}</button>
             </div>`
           : `<button type="button" id="btn-next-card" class="btn-primary btn-next-card">
               ${cardState.autoAdvancing
@@ -4955,7 +4955,7 @@
 
       const nextLabel = cardState.autoAdvancing
         ? (cardState.autoAdvanceHasTip
-          ? (isLastCard ? '✓ Pass · Finishing (tap to jump) →' : '✓ Pass · Next in 4s (tap to skip) →')
+          ? (isLastCard ? '✓ Pass · Finishing (tap to jump) →' : '✓ Pass · Next in 2s (tap to skip) →')
           : (isLastCard ? '✓ Clean · Finishing sprint…' : '✓ Clean · Next card…'))
         : (isLastCard ? 'Finish Sprint →' : 'Next Card →');
       const canRetryForPass = !cardState.autoAdvancing && cardState.aiToneScore !== null && cardState.aiToneScore < 7;
