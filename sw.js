@@ -1,15 +1,15 @@
 /* KhrapFlow Service Worker — subpath-safe relative caching for GitHub Pages & local LAN.
    Caches static shell, curriculum JSON, and audio clips; bypasses /api/* and /nightly/*. */
 
-const SHELL_CACHE = 'khrapflow-shell-v14';
+const SHELL_CACHE = 'khrapflow-shell-v15';
 const AUDIO_CACHE = 'khrapflow-audio-v10';
 
 const RELATIVE_SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './firebase-sync.js',
+  './styles.css?v=15',
+  './app.js?v=15',
+  './firebase-sync.js?v=15',
   './manifest.json',
   './icon.svg',
   './data/curriculum.json',
@@ -83,9 +83,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first with cache fallback for app shell & curriculum JSON
+  // Network-first (bypassing stale HTTP disk cache) with cache fallback for app shell & curriculum JSON
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.ok && response.status === 200) {
           const copy = response.clone();
