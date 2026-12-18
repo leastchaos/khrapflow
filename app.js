@@ -4880,19 +4880,6 @@
 
     // ---- STAGE 1: LEARN & ECHO (Brand-New Phrase — Never Test Cold!) ----
     if (stage === 1) {
-      const dp = p.dialogue_prompt;
-      const localContextHtml = dp ? `
-        <div class="local-bubble">
-          <div class="local-bubble-top">
-            <span class="local-speaker-label">${esc(dp.role || 'Bangkok Local')} · ${dp.speaker_gender === 'male' ? 'Male local' : 'Female local'}</span>
-            <button type="button" id="btn-play-prompt" class="speed-btn" data-audio-url="${esc(audio.prompt_url || '')}" data-audio-thai="${esc(dp.thai || '')}">🔊 Hear Local</button>
-          </div>
-          ${dp.romanization ? `<p class="local-rom">${esc(dp.romanization)}</p>` : ''}
-          ${showThai && dp.thai ? `<p class="local-thai" lang="th">${esc(dp.thai)}</p>` : ''}
-          ${dp.english ? `<p class="local-en-hint">“${esc(dp.english)}”</p>` : ''}
-        </div>
-      ` : '';
-
       const ar = cardState.autoRating;
       let unloggedStage1Cta = '';
       if (isRecording) {
@@ -4935,7 +4922,6 @@
         : unloggedStage1Cta;
 
       bodyHtml = `
-        ${localContextHtml}
         <div class="speed-row">
           <button type="button" class="speed-btn" id="btn-play-slow" data-audio-url="${esc(audio.slow_url || '')}" data-audio-rate="0.78">🐢 Slow</button>
           <button type="button" class="speed-btn" id="btn-play-natural" data-audio-url="${esc(audio.natural_url || '')}" data-audio-rate="0.94">⚡ Natural</button>
@@ -5040,7 +5026,7 @@
       bodyHtml = `
         <div class="local-bubble">
           <div class="local-bubble-top">
-            <span class="local-speaker-label">${esc(dp.role || 'Local')} · ${genderLabel}</span>
+            <span class="local-speaker-label">💬 Local says · ${esc(dp.role || 'Local')} (${genderLabel})</span>
             <button type="button" id="btn-play-prompt" class="speed-btn" data-audio-url="${esc(audio.prompt_url || '')}" data-audio-thai="${esc(dp.thai || '')}">
               🔊 Replay Local
             </button>
