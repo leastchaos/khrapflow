@@ -37,7 +37,7 @@
   const AUDIO_FEMALE_PROMPT_VARIANTS = 3;  // 100% built: v1 27yo Bright, v2 34yo Polished, v3 Mature Host
   const AUDIO_MALE_PROMPT_VARIANTS = 1;    // Top up to 3 after daily TTS quota resets via --include-variants
   const AUDIO_SPEAKER_VARIANTS = AUDIO_REPLY_VARIANTS;
-  const AUDIO_ASSET_VERSION = 'g38v3';
+  const AUDIO_ASSET_VERSION = 'g38v4';
   let lastReplyVariant = 0;
   const lastQuickVariantByUrl = new Map();
   // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)

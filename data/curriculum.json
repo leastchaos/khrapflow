@@ -940,7 +940,7 @@
       "module_id": "m02",
       "track": "leisure",
       "difficulty": 1,
-      "english": "I'd like to check in, please.",
+      "english": "May I check in, please?",
       "thai": "ขอเช็กอินหน่อยครับ",
       "romanization": "khǎw chék-in nòi khráp",
       "syllables": [
@@ -1240,7 +1240,7 @@
       "module_id": "m02",
       "track": "leisure",
       "difficulty": 2,
-      "english": "Could I get an extra key card?",
+      "english": "May I have an extra key card?",
       "thai": "ขอคีย์การ์ดเพิ่มอีกใบได้ไหมครับ",
       "romanization": "khǎw khii-kàat phôem ìik bai dâi mái khráp",
       "syllables": [
@@ -1295,7 +1295,7 @@
       "module_id": "m02",
       "track": "leisure",
       "difficulty": 3,
-      "english": "Could I have a late check-out?",
+      "english": "May I have a late check-out?",
       "thai": "ขอเช็กเอาต์ช้าหน่อยได้ไหมครับ",
       "romanization": "khǎw chék-áo cháa nòi dâi mái khráp",
       "syllables": [
@@ -1407,7 +1407,7 @@
       "module_id": "m02",
       "track": "leisure",
       "difficulty": 2,
-      "english": "I'd like to check out now.",
+      "english": "May I check out now?",
       "thai": "ขอเช็กเอาต์ตอนนี้ครับ",
       "romanization": "khǎw chék-áo tawn níi khráp",
       "syllables": [
@@ -2276,7 +2276,7 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 1,
-      "english": "A little spicy, please.",
+      "english": "May I have it a little spicy, please?",
       "thai": "ขอเผ็ดน้อยครับ",
       "romanization": "khǎw phèt nói khráp",
       "syllables": [
@@ -2354,7 +2354,7 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 1,
-      "english": "One bottle of plain water, please.",
+      "english": "May I have one bottle of plain water?",
       "thai": "ขอน้ำเปล่าขวดหนึ่งครับ",
       "romanization": "khǎw náam-plào khùat nùeng khráp",
       "syllables": [
@@ -2403,7 +2403,7 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 1,
-      "english": "Ice as well, please.",
+      "english": "May I have ice as well?",
       "thai": "ขอน้ำแข็งด้วยครับ",
       "romanization": "khǎw náam-khǎeng dûai khráp",
       "syllables": [
@@ -2442,7 +2442,7 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 1,
-      "english": "One iced Americano, please.",
+      "english": "May I have one iced Americano?",
       "thai": "ขออเมริกาโน่เย็นแก้วหนึ่งครับ",
       "romanization": "khǎw à-mee-rí-kaa-nôo yen kâew nùeng khráp",
       "syllables": [
@@ -2587,7 +2587,7 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 2,
-      "english": "One plate of stir-fried basil pork, please.",
+      "english": "May I have one plate of stir-fried basil pork?",
       "thai": "ขอกะเพราหมูสับจานหนึ่งครับ",
       "romanization": "khǎw kà-phrao mǔu-sàp jaan nùeng khráp",
       "syllables": [
@@ -3005,7 +3005,7 @@
       "module_id": "m05",
       "track": "leisure",
       "difficulty": 2,
-      "english": "Let me think about it first.",
+      "english": "May I think about it first?",
       "thai": "ขอคิดดูก่อนนะครับ",
       "romanization": "khǎw khít duu kàwn ná khráp",
       "syllables": [
@@ -3054,7 +3054,7 @@
       "module_id": "m05",
       "track": "leisure",
       "difficulty": 1,
-      "english": "Can I take a look at that one?",
+      "english": "May I take a look at that one?",
       "thai": "ขอดูอันนั้นหน่อยครับ",
       "romanization": "khǎw duu an nán nòi khráp",
       "syllables": [
@@ -3189,7 +3189,7 @@
       "module_id": "m05",
       "track": "leisure",
       "difficulty": 2,
-      "english": "Can I try this on?",
+      "english": "May I try this on?",
       "thai": "ขอลองใส่ดูได้ไหมครับ",
       "romanization": "khǎw lawng sài duu dâi mái khráp",
       "syllables": [
@@ -3726,7 +3726,7 @@
       "module_id": "m06",
       "track": "business",
       "difficulty": 2,
-      "english": "Can we add each other on LINE?",
+      "english": "May I add you on LINE?",
       "thai": "ขอแอดไลน์ไว้ได้ไหมครับ",
       "romanization": "khǎw àet laai wái dâi mái khráp",
       "syllables": [
@@ -4050,7 +4050,7 @@
       "module_id": "m06",
       "track": "business",
       "difficulty": 3,
-      "english": "Could we schedule a follow-up call?",
+      "english": "May I schedule a follow-up call?",
       "thai": "ขอนัดคุยกันอีกรอบได้ไหมครับ",
       "romanization": "khǎw nát khui-kan ìik râwp dâi mái khráp",
       "syllables": [
@@ -4615,7 +4615,7 @@
       "module_id": "m07",
       "track": "business",
       "difficulty": 2,
-      "english": "Can we get a separate bill?",
+      "english": "May I get a separate bill?",
       "thai": "ขอแยกบิลได้ไหมครับ",
       "romanization": "khǎw yâek bin dâi mái khráp",
       "syllables": [
@@ -4658,7 +4658,7 @@
       "module_id": "m07",
       "track": "business",
       "difficulty": 3,
-      "english": "Could I get a tax receipt for the company?",
+      "english": "May I have a tax receipt for the company?",
       "thai": "ขอใบกำกับภาษีด้วยครับ",
       "romanization": "khǎw bai-kam-kàp phaa-sǐi dûai khráp",
       "syllables": [
