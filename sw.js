@@ -1,23 +1,23 @@
 /* KhrapFlow Service Worker — subpath-safe relative caching for GitHub Pages & local LAN.
    Caches static shell, curriculum JSON, and audio clips; bypasses /api/* and /nightly/*. */
 
-const SHELL_CACHE = 'khrapflow-shell-v22';
+const SHELL_CACHE = 'khrapflow-shell-v23';
 const AUDIO_CACHE = 'khrapflow-audio-v12';
 
 const RELATIVE_SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=22',
-  './pedagogy.css?v=22',
-  './gamify.css?v=22',
-  './ai-call-studio.css?v=22',
-  './firebase-sync.js?v=22',
-  './sfx.js?v=22',
-  './pedagogy-data.js?v=22',
-  './pedagogy.js?v=22',
-  './gamify.js?v=22',
-  './app.js?v=22',
-  './ai-call-studio.js?v=22',
+  './styles.css?v=23',
+  './pedagogy.css?v=23',
+  './gamify.css?v=23',
+  './ai-call-studio.css?v=23',
+  './firebase-sync.js?v=23',
+  './sfx.js?v=23',
+  './pedagogy-data.js?v=23',
+  './pedagogy.js?v=23',
+  './gamify.js?v=23',
+  './app.js?v=23',
+  './ai-call-studio.js?v=23',
   './manifest.json',
   './icon.svg',
   './data/curriculum.json',

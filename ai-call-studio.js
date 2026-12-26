@@ -2,7 +2,7 @@
    KhrapFlow — AI Bangkok Call Studio (window.KhrapFlowCallStudio)
    - Full-Duplex Gemini 4 Live (models/gemini-4-live, languageCode: "th-TH",
      prebuilt th-TH voices only)
-   - Async Gemini 4 Hydrogen sidecar (v1/interactions, thinking_level: "low",
+   - Async Gemini Fast AI sidecar (v1/interactions, thinking_level: "low",
      store: false) for real-time romanization/EN subtitles, contextual male
      Whisper Rescue Chips, mission verification & Post-Call Report Card
    - 100% Offline / No-Key Guided Voice Call Mode across all 8 Bangkok Personas
@@ -17,7 +17,7 @@
   const GEMINI_LIVE_WS_BASE =
     'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
   const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
-  const GEMINI_HYDROGEN_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+  const GEMINI_SIDECAR_MODELS = ['gemini-helium', 'gemini-flash-latest', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
   const GEMINI_THAI_MALE_VOICE = 'th-th-storyteller-1';
   const GEMINI_THAI_FEMALE_VOICE = 'th-th-podcaster-1';
 
@@ -441,7 +441,7 @@
     },
   ];
 
-  // ---- JSON Schemas for Gemini 4 Hydrogen Sidecar & Report Card ----
+  // ---- JSON Schemas for Gemini Fast AI Sidecar & Report Card ----
   const SIDECAR_SCHEMA = {
     type: 'object',
     properties: {
@@ -622,11 +622,64 @@
     return phrases.filter((p) => Boolean(cards[p.id] && cards[p.id].covered));
   }
 
-  async function callHydrogenJson(input, schema) {
+  function sanitizeRomanization(str) {
+    const b = getBridge();
+    if (typeof b.sanitizeRomanization === 'function') return b.sanitizeRomanization(str);
+    if (!str) return '';
+    let s = String(str).normalize('NFD');
+    s = s.replace(/\u02D0/g, '');
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)([iy])/gi, (_, ch, t1, t2, end) => {
+      const base = ch === '\u0186' ? 'O' : 'o';
+      return `${base}${t1 || t2 || ''}${end}`;
+    });
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0186' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}w`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)o/gi, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}ew`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}e`;
+    });
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)a/gi, (_, t1, t2) => `e${t1 || t2 || ''}ua`);
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `u${t1 || t2 || ''}e`);
+    s = s.replace(/[\u0259\u0264]([\u0300\u0301\u0302\u030C]?)[\u0259\u0264]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `o${t1 || t2 || ''}e`);
+    s = s
+      .replace(/\u014A/g, 'Ng')
+      .replace(/\u014B/g, 'ng')
+      .replace(/\u0294/g, '')
+      .replace(/\u019D/g, 'Y')
+      .replace(/\u0272/g, 'y')
+      .replace(/t\u0361?\u0255/g, 'ch')
+      .replace(/\u0255/g, 'ch')
+      .replace(/\u02B0/g, 'h');
+    return s.normalize('NFC');
+  }
+
+  function normalizeThaiMatch(str) {
+    return String(str || '').replace(/[\s\u200B-\u200D\uFEFF?!.,'"“”‘’()…\-]+/g, '').trim();
+  }
+
+  function findCurriculumPhraseIdByThai(thai) {
+    const target = normalizeThaiMatch(thai);
+    if (!target) return null;
+    const phrases = getCurriculumPhrases();
+    for (let i = 0; i < phrases.length; i += 1) {
+      const p = phrases[i];
+      if (!p || !p.id || p.is_custom) continue;
+      if (normalizeThaiMatch(p.thai) === target) return p.id;
+    }
+    return null;
+  }
+
+  async function callSidecarJson(input, schema) {
     const b = getBridge();
     if (typeof b.callGeminiInteractionJson === 'function') {
       return b.callGeminiInteractionJson({
-        models: GEMINI_HYDROGEN_MODELS,
+        models: GEMINI_SIDECAR_MODELS,
         input,
         schema,
         thinkingLevel: 'low',
@@ -637,8 +690,8 @@
     if (!apiKey) throw new Error('NO_KEY');
     const url = `${GEMINI_INTERACTIONS_URL}?key=${encodeURIComponent(apiKey)}`;
     let lastErr = null;
-    for (let i = 0; i < GEMINI_HYDROGEN_MODELS.length; i += 1) {
-      const model = GEMINI_HYDROGEN_MODELS[i];
+    for (let i = 0; i < GEMINI_SIDECAR_MODELS.length; i += 1) {
+      const model = GEMINI_SIDECAR_MODELS[i];
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -674,7 +727,7 @@
       lastErr = new Error(`HTTP ${res.status}`);
       if (![403, 404, 429, 500, 503].includes(res.status)) throw lastErr;
     }
-    throw lastErr || new Error('Gemini 4 Hydrogen failed');
+    throw lastErr || new Error('Gemini Fast AI failed');
   }
 
   // ---- Studio State ----
@@ -1247,7 +1300,7 @@
     renderMissionsOnly();
   }
 
-  // ---- Non-Blocking Gemini 4 Hydrogen Turn Sidecar ----
+  // ---- Non-Blocking Gemini Fast AI Turn Sidecar ----
   async function runTurnSidecar(localEntry) {
     if (!localEntry || !localEntry.thai || state.callMode !== 'live' || !getGeminiKey()) return;
     const myToken = ++state.sidecarToken;
@@ -1268,16 +1321,16 @@
       `RECENT TRANSCRIPT:\n${recentLog}`,
       `OBJECTIVES:\n${objDesc}`,
       'Return strict JSON:',
-      '1. local_rom: accurate 5-tone diacritic romanization (e.g. sà-wàt-dii khâ) of LATEST LOCAL LINE.',
+      '1. local_rom: accurate 5-tone diacritic romanization (e.g. sà-wàt-dii khâ) of LATEST LOCAL LINE. NEVER use IPA/Paiboon phonetic symbols (no open-o, epsilon, schwa, engma, glottal stop, or barred vowels) — plain English letters a-z with tone accents (à á â ǎ) ONLY, e.g. nói, nòi, khǎw, láew, ngoen, choen.',
       '2. local_en: crisp natural English translation of LATEST LOCAL LINE.',
       '3. completed_objective_ids: list any TODO objective IDs the LEARNER clearly accomplished in RECENT TRANSCRIPT.',
-      '4. rescue_chips: 3 short, natural MALE Bangkok Thai reply options the learner can say next. STRICT: EVERY chip thai MUST use male ผม/ครับ with ZERO female particles (ค่ะ, คะ, นะคะ, ดิฉัน, หนู) and ZERO ASCII letters or digits inside Thai script.',
+      '4. rescue_chips: 3 short, natural MALE Bangkok Thai reply options the learner can say next. STRICT: EVERY chip thai MUST use male ผม/ครับ with ZERO female particles (ค่ะ, คะ, นะคะ, ดิฉัน, หนู) and ZERO ASCII letters or digits inside Thai script. Every chip rom MUST use plain English letters + tone accents ONLY (zero IPA symbols).',
     ].join('\n');
 
     try {
-      const res = await callHydrogenJson([{ type: 'text', text: prompt }], SIDECAR_SCHEMA);
+      const res = await callSidecarJson([{ type: 'text', text: prompt }], SIDECAR_SCHEMA);
       if (myToken !== state.sidecarToken || state.stage !== 'active') return;
-      if (res.local_rom) localEntry.rom = String(res.local_rom).trim();
+      if (res.local_rom) localEntry.rom = sanitizeRomanization(String(res.local_rom).trim());
       if (res.local_en) localEntry.en = String(res.local_en).trim();
       renderTranscriptOnly();
 
@@ -1287,25 +1340,47 @@
         }
       }
 
-      if (Array.isArray(res.rescue_chips) && res.rescue_chips.length > 0) {
-        const clean = [];
+      const clean = [];
+      const seenThai = new Set();
+      if (Array.isArray(res.rescue_chips)) {
         for (const c of res.rescue_chips) {
           const safeThai = sanitizeMaleThai(c && c.thai);
-          if (safeThai && c.rom && c.en) {
+          const safeRom = sanitizeRomanization(String((c && c.rom) || '').trim());
+          const safeEn = String((c && c.en) || '').trim();
+          const normKey = normalizeThaiMatch(safeThai);
+          if (safeThai && safeRom && safeEn && !seenThai.has(normKey)) {
+            seenThai.add(normKey);
             clean.push({
               thai: safeThai,
-              rom: String(c.rom).trim(),
-              en: String(c.en).trim(),
+              rom: safeRom,
+              en: safeEn,
+              phraseId: findCurriculumPhraseIdByThai(safeThai) || undefined,
             });
           }
         }
-        if (clean.length > 0) {
-          state.rescueChips = clean.slice(0, 3);
-          renderWhisperOnly();
+      }
+      // Always guarantee 3 clean Whisper chips by topping up from persona.rescuePool if needed
+      for (const fallbackChip of (persona.rescuePool || [])) {
+        if (clean.length >= 3) break;
+        const normKey = normalizeThaiMatch(fallbackChip.thai);
+        if (!seenThai.has(normKey)) {
+          seenThai.add(normKey);
+          clean.push({
+            ...fallbackChip,
+            rom: sanitizeRomanization(fallbackChip.rom),
+          });
         }
       }
+      if (clean.length > 0) {
+        state.rescueChips = clean.slice(0, 3);
+        renderWhisperOnly();
+      }
     } catch {
-      // Sidecar failure never disrupts live voice call
+      // Sidecar failure never disrupts live voice call; ensure Whisper Coach always has fallback chips
+      if (!Array.isArray(state.rescueChips) || state.rescueChips.length === 0) {
+        state.rescueChips = (persona.rescuePool || []).slice(0, 3);
+        renderWhisperOnly();
+      }
     }
   }
 
@@ -1666,28 +1741,51 @@
     if (!chip) return;
     state.whisperUsedCount += 1;
 
+    const chipEl = (triggerEl && triggerEl.closest ? triggerEl.closest('.cs-rescue-chip') : null)
+      || document.querySelector(`.cs-rescue-chip[data-cs-whisper="${chipIdx}"]`)
+      || triggerEl;
+    const badgeEl = chipEl && chipEl.querySelector ? chipEl.querySelector('.cs-whisper-play') : null;
+
+    const setChipState = (mode) => {
+      if (!chipEl) return;
+      chipEl.classList.toggle('loading', mode === 'loading');
+      chipEl.classList.toggle('playing', mode === 'playing');
+      if (badgeEl) {
+        badgeEl.classList.toggle('loading', mode === 'loading');
+        badgeEl.classList.toggle('playing', mode === 'playing');
+        badgeEl.textContent = mode === 'loading' ? '⏳ Loading…' : (mode === 'playing' ? '🔊 Playing' : '👂 Hear');
+      }
+    };
+
     // Soft-mute live mic during whisper so Gemini Live doesn't hear the coach
     state.whisperSoftMuted = true;
-    const restoreMic = () => {
-      state.whisperSoftMuted = false;
-      if (triggerEl) triggerEl.classList.remove('playing');
-    };
-    const safetyTimer = setTimeout(restoreMic, 4500);
-    const done = () => {
+    let finished = false;
+    const restoreMic = (res) => {
+      if (finished) return;
+      finished = true;
       clearTimeout(safetyTimer);
-      restoreMic();
+      state.whisperSoftMuted = false;
+      setChipState('idle');
+      if (res && res.ok === false && !res.cancelled) {
+        showToast(res.reason || 'Could not play Whisper audio — check your Gemini key or tap again.', 'info');
+      }
     };
-
-    if (triggerEl) triggerEl.classList.add('playing');
+    const safetyTimer = setTimeout(() => restoreMic({ ok: true }), 10000);
+    const done = (res) => restoreMic(res);
 
     const b = getBridge();
-    if (chip.phraseId) {
-      const url = `./audio/${chip.phraseId}_slow.mp3`;
+    const matchedPhraseId = chip.phraseId || findCurriculumPhraseIdByThai(chip.thai);
+    if (matchedPhraseId) {
+      setChipState('playing');
+      const url = `./audio/${matchedPhraseId}_slow.mp3`;
       playLocalClip(url, chip.thai, 0.92, done);
       return;
     }
     if (typeof b.speakNativeThai === 'function') {
-      b.speakNativeThai(chip.thai, 0.84, triggerEl, done);
+      setChipState('loading');
+      b.speakNativeThai(chip.thai, 0.84, chipEl, done, () => {
+        if (!finished) setChipState('playing');
+      });
       return;
     }
     // Never use non-Thai OS speechSynthesis for Thai; require a native th-TH voice only
@@ -1695,17 +1793,18 @@
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
       const thVoice = voices.find((v) => /^th(-|_|$)/i.test(v.lang || ''));
       if (thVoice) {
+        setChipState('playing');
         const u = new SpeechSynthesisUtterance(chip.thai);
         u.lang = 'th-TH';
         u.voice = thVoice;
         u.rate = 0.84;
-        u.onend = done;
-        u.onerror = done;
+        u.onend = () => done({ ok: true });
+        u.onerror = () => done({ ok: false, reason: 'Thai speech synthesis failed.' });
         window.speechSynthesis.speak(u);
         return;
       }
     } catch {}
-    done();
+    done({ ok: false, reason: 'No Thai voice available — add your Gemini API key in Settings.' });
   }
 
   // ---- Call Lifecycle ----
@@ -2082,9 +2181,10 @@
           `TRANSCRIPT:\n${logText}`,
           'Return strict JSON grading overall_score (1-100), fluency_score (1-100), politeness_score (1-100 for male ผม/ครับ usage), grade (S/A/B/C), 1 encouraging summary_praise, 2-3 concrete Bangkok tone/politeness tips, and 2-4 useful male Thai phrases_learned from this call.',
           'STRICT MALE GUARDRAIL: Every phrases_learned item MUST have natural male Bangkok Thai (ผม/ครับ) with ZERO female particles (ค่ะ, คะ, นะคะ, ดิฉัน, หนู) and ZERO ASCII Latin letters or digits in the thai field.',
+          'ROMANIZATION FORMAT: NEVER use IPA/Paiboon phonetic symbols (no open-o, epsilon, schwa, engma, glottal stop, or barred vowels). Use ONLY plain English letters a-z with standard tone accents (à á â ǎ), e.g. nói, nòi, khǎw, láew, ngoen, choen.',
         ].join('\n');
 
-        const aiReport = await callHydrogenJson([{ type: 'text', text: prompt }], REPORT_SCHEMA);
+        const aiReport = await callSidecarJson([{ type: 'text', text: prompt }], REPORT_SCHEMA);
         if (state.stage !== 'report') return;
 
         // Sanitize & validate phrases_learned strictly
@@ -2094,12 +2194,12 @@
           if (safeThai && p.romanization && p.english) {
             validPhrases.push({
               thai: safeThai,
-              romanization: String(p.romanization).trim(),
+              romanization: sanitizeRomanization(String(p.romanization).trim()),
               english: String(p.english).trim(),
-              literal_gloss: String(p.literal_gloss || '').trim(),
-              usage_tip: String(p.usage_tip || `From call with ${persona.name}`).trim(),
+              literal_gloss: sanitizeRomanization(String(p.literal_gloss || '').trim()),
+              usage_tip: sanitizeRomanization(String(p.usage_tip || `From call with ${persona.name}`).trim()),
               syllables: Array.isArray(p.syllables)
-                ? p.syllables.map((s) => ({ text: String(s.text || '').trim(), tone: normalizeTone(s.tone) }))
+                ? p.syllables.map((s) => ({ text: sanitizeRomanization(String(s.text || '').trim()), tone: normalizeTone(s.tone) }))
                 : [],
             });
           }
@@ -2110,8 +2210,8 @@
           fluency_score: Math.max(1, Math.min(100, Math.round(Number(aiReport.fluency_score) || fallback.fluency_score))),
           politeness_score: Math.max(1, Math.min(100, Math.round(Number(aiReport.politeness_score) || fallback.politeness_score))),
           grade: ['S', 'A', 'B', 'C'].includes(aiReport.grade) ? aiReport.grade : fallback.grade,
-          summary_praise: String(aiReport.summary_praise || fallback.summary_praise).trim(),
-          tips: Array.isArray(aiReport.tips) && aiReport.tips.length ? aiReport.tips.slice(0, 3) : fallback.tips,
+          summary_praise: sanitizeRomanization(String(aiReport.summary_praise || fallback.summary_praise).trim()),
+          tips: Array.isArray(aiReport.tips) && aiReport.tips.length ? aiReport.tips.slice(0, 3).map((t) => sanitizeRomanization(String(t))) : fallback.tips,
           phrases_learned: validPhrases.length ? validPhrases.slice(0, 4) : fallback.phrases_learned,
         };
       } catch {
@@ -2477,14 +2577,14 @@
   function renderWhisperBoxHtml() {
     if (!state.whisperOpen) return '';
     const chipsHtml = state.rescueChips.slice(0, 3).map((c, idx) => `
-      <div class="cs-rescue-chip">
+      <div class="cs-rescue-chip" data-cs-whisper="${idx}" role="button" tabindex="0" title="Tap anywhere to hear Whisper pronunciation">
         <div class="cs-rescue-text">
-          <span class="cs-rescue-rom">${esc(c.rom)}</span>
+          <span class="cs-rescue-rom">${esc(sanitizeRomanization(c.rom))}</span>
           <span class="cs-rescue-thai">${esc(c.thai)}</span>
           <span class="cs-rescue-en">${esc(c.en)}</span>
         </div>
         <div class="cs-rescue-btns">
-          <button type="button" class="cs-whisper-play" data-cs-whisper="${idx}" title="Whisper pronunciation">👂 Hear</button>
+          <span class="cs-whisper-play" aria-hidden="true">👂 Hear</span>
         </div>
       </div>
     `).join('');
@@ -2624,7 +2724,7 @@
           <div class="cs-report-head-meta">
             <h3 class="cs-report-title">Call Report · ${esc(persona.name)}</h3>
             <p class="cs-report-praise">
-              ${state.reportLoading ? '✨ Gemini 4 Hydrogen analyzing your fluency & 5-tone politeness…' : esc(r.summary_praise)}
+              ${state.reportLoading ? '✨ Gemini Fast AI analyzing your fluency & 5-tone politeness…' : esc(r.summary_praise)}
             </p>
             <div class="cs-xp-pills">
               <span class="cs-xp-pill">+${state.reportXpAwarded} XP Earned</span>
@@ -2875,6 +2975,16 @@
       } else if (act === 'toggle-whisper') {
         state.whisperOpen = !state.whisperOpen;
         renderWhisperOnly();
+        const dockBtn = document.querySelector('.cs-dock-btn[data-cs-action="toggle-whisper"]');
+        if (dockBtn) dockBtn.classList.toggle('is-active', state.whisperOpen);
+        if (state.whisperOpen) {
+          requestAnimationFrame(() => {
+            const slot = document.getElementById('cs-whisper-slot');
+            if (slot && typeof slot.scrollIntoView === 'function') {
+              slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
       } else if (act === 'toggle-echoguard') {
         state.echoGuard = !state.echoGuard;
         persistCallPrefs();
@@ -2919,6 +3029,15 @@
         state.stage = 'setup';
         state.unlockDrawerOpen = true;
         renderAll();
+      }
+    });
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const whisperChip = e.target && e.target.closest ? e.target.closest('[data-cs-whisper]') : null;
+      if (whisperChip) {
+        e.preventDefault();
+        playWhisperChip(Number(whisperChip.dataset.csWhisper), whisperChip);
       }
     });
   }

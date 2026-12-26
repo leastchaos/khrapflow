@@ -3,8 +3,8 @@
    - Strictly relative paths (./) for GitHub Pages subpath & local LAN hosting
    - Auto-fallback Standalone localStorage FSRS engine (zero server required)
    - Live Web Audio API Covered-Only OLED Sleep Player (gapless rain + ducking)
-   - 3-Tier Speech Judge (Mic VAD + Free th-TH + Auto Gemini 4 Hydrogen Tone Judge)
-   - Custom Trip Pack generator (Gemini 4 Neon / Hydrogen -> localStorage) + JSON backup
+   - 3-Tier Speech Judge (Mic VAD + Free th-TH + Auto Gemini AI Tone Coach)
+   - Custom Trip Pack generator (Gemini 4 Neon / Gemini Fast AI -> localStorage) + JSON backup
    Zero external CDN dependencies. Zero hardcoded API keys.
    ========================================================================== */
 
@@ -22,13 +22,14 @@
   const GIST_FILENAME = 'khrapflow_progress.json';
   const GITHUB_GISTS_API = 'https://api.github.com/gists';
 
-  // Verified live Gemini 4 Interactions API models (stable v1/interactions)
+  // Verified live Gemini Interactions API models (stable v1/interactions)
   const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
-  const GEMINI_TONE_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
-  const GEMINI_PACK_MODELS = ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
+  const GEMINI_TONE_MODELS = ['gemini-helium', 'gemini-flash-latest', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+  const GEMINI_PACK_MODELS = ['gemini-4-neon', 'gemini-helium', 'gemini-flash-latest', 'gemini-4-hydrogen'];
   // Flagship native Bangkok Thai TTS (Gemini 3.8 Flash TTS) & 6-speaker Bangkok ensemble
   const GEMINI_TTS_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
   const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
+  const GEMINI_TTS_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
   const GEMINI_THAI_MALE_VOICE = 'th-th-storyteller-1';
   const GEMINI_THAI_FEMALE_VOICE = 'th-th-podcaster-1';
   const GEMINI_THAI_MALE_VARIANTS = ['th-th-storyteller-1', 'voice_z12vtofk5tle', 'voice_uu377vrjs4t0'];
@@ -992,12 +993,12 @@
     if (stageNum === 1) {
       if (aiToneScore !== null) {
         if (aiToneScore >= 7) {
-          return { rating: 'good', reason: `Gemini 4 tone ${aiToneScore}/10 · clean echo`, autoRated: true };
+          return { rating: 'good', reason: `Gemini AI tone ${aiToneScore}/10 · clean echo`, autoRated: true };
         }
         if (aiToneScore >= 5) {
-          return { rating: 'hard', reason: `Gemini 4 tone ${aiToneScore}/10 · watch tones`, autoRated: true };
+          return { rating: 'hard', reason: `Gemini AI tone ${aiToneScore}/10 · watch tones`, autoRated: true };
         }
-        return { rating: 'again', reason: `Gemini 4 tone ${aiToneScore}/10 — retry echo`, autoRated: true };
+        return { rating: 'again', reason: `Gemini AI tone ${aiToneScore}/10 — retry echo`, autoRated: true };
       }
       if (speechVerdict) {
         if (speechVerdict === 'pass') return { rating: 'good', reason: 'th-TH echo matched', autoRated: true };
@@ -1017,15 +1018,15 @@
 
     if (aiToneScore !== null) {
       if (aiToneScore >= 9 && !hintUsed && replays === 0) {
-        return { rating: 'easy', reason: `Gemini 4 tone ${aiToneScore}/10 (${sec}s)`, autoRated: true };
+        return { rating: 'easy', reason: `Gemini AI tone ${aiToneScore}/10 (${sec}s)`, autoRated: true };
       }
       if (aiToneScore >= 7 && !hintUsed) {
-        return { rating: 'good', reason: `Gemini 4 tone ${aiToneScore}/10`, autoRated: true };
+        return { rating: 'good', reason: `Gemini AI tone ${aiToneScore}/10`, autoRated: true };
       }
       if (aiToneScore >= 5 || (aiToneScore >= 4 && hintUsed)) {
-        return { rating: 'hard', reason: `Gemini 4 tone ${aiToneScore}/10${hintUsed ? ', used hint' : ''}`, autoRated: true };
+        return { rating: 'hard', reason: `Gemini AI tone ${aiToneScore}/10${hintUsed ? ', used hint' : ''}`, autoRated: true };
       }
-      return { rating: 'again', reason: `Gemini 4 tone ${aiToneScore}/10 — retry`, autoRated: true };
+      return { rating: 'again', reason: `Gemini AI tone ${aiToneScore}/10 — retry`, autoRated: true };
     }
 
     if (speechVerdict) {
@@ -1954,141 +1955,214 @@
   const customTtsBlobCache = new Map();
   let customTtsReqToken = 0;
 
-  function playRawBlobUrl(blobUrl, triggerEl = null, onEnded = null) {
+  function sanitizeRomanization(str) {
+    if (!str) return '';
+    let s = String(str).normalize('NFD');
+    s = s.replace(/\u02D0/g, '');
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)([iy])/gi, (_, ch, t1, t2, end) => {
+      const base = ch === '\u0186' ? 'O' : 'o';
+      return `${base}${t1 || t2 || ''}${end}`;
+    });
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0186' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}w`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)o/gi, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}ew`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}e`;
+    });
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)a/gi, (_, t1, t2) => `e${t1 || t2 || ''}ua`);
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `u${t1 || t2 || ''}e`);
+    s = s.replace(/[\u0259\u0264]([\u0300\u0301\u0302\u030C]?)[\u0259\u0264]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `o${t1 || t2 || ''}e`);
+    s = s
+      .replace(/\u014A/g, 'Ng')
+      .replace(/\u014B/g, 'ng')
+      .replace(/\u0294/g, '')
+      .replace(/\u019D/g, 'Y')
+      .replace(/\u0272/g, 'y')
+      .replace(/t\u0361?\u0255/g, 'ch')
+      .replace(/\u0255/g, 'ch')
+      .replace(/\u02B0/g, 'h');
+    return s.normalize('NFC');
+  }
+
+  function playRawBlobUrl(blobUrl, triggerEl = null, onEnded = null, onStarted = null) {
     if (triggerEl) {
       activeAudioBtn = triggerEl;
+      triggerEl.classList.remove('loading');
       triggerEl.classList.add('playing');
     }
     audioEl.src = blobUrl;
+    audioEl.playbackRate = 1.0;
     audioEl.onended = () => {
       clearPlayingIndicator();
-      if (typeof onEnded === 'function') onEnded();
+      if (typeof onEnded === 'function') onEnded({ ok: true });
     };
     audioEl.onerror = () => {
       clearPlayingIndicator();
-      if (typeof onEnded === 'function') onEnded();
+      if (typeof onEnded === 'function') onEnded({ ok: false, reason: 'Audio playback error — tap again.' });
     };
+    if (typeof onStarted === 'function') onStarted();
     const p = audioEl.play();
     if (p && typeof p.catch === 'function') {
       p.catch(() => {
         clearPlayingIndicator();
-        if (typeof onEnded === 'function') onEnded();
+        if (typeof onEnded === 'function') onEnded({ ok: false, reason: 'Browser blocked audio playback — tap again.' });
       });
     }
   }
 
-  async function speakNativeGeminiOrBrowserThai(text, rate = 0.92, triggerEl = null, onEnded = null) {
+  async function speakNativeGeminiOrBrowserThai(text, rate = 0.92, triggerEl = null, onEnded = null, onStarted = null) {
     stopAudio();
     if (!text) {
-      if (typeof onEnded === 'function') onEnded();
-      return;
+      const res = { ok: false, reason: 'No Thai text to speak.' };
+      if (typeof onEnded === 'function') onEnded(res);
+      return res;
     }
 
     const apiKey = getGeminiKey();
+    let lastTtsErr = '';
     if (apiKey) {
       const myToken = ++customTtsReqToken;
       const isFemale = /(?:ค่ะ|คะ|นะคะ|ดิฉัน|หนู)/.test(text);
-      const activeVar = Math.max(1, Math.min(AUDIO_SPEAKER_VARIANTS, Number(cardState && cardState.voiceVariant) || pickRandomVariant(0)));
-      const voicePool = isFemale ? GEMINI_THAI_FEMALE_VARIANTS : GEMINI_THAI_MALE_VARIANTS;
-      const voice = voicePool[(activeVar - 1) % voicePool.length] || (isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE);
+      // Always use universal prebuilt th-TH voices so live TTS works reliably on ANY user Gemini API key
+      const voice = isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE;
       const isSlow = rate <= 0.85;
       const cacheKey = `${voice}|${isSlow ? 'slow' : 'nat'}|${text}`;
 
       if (customTtsBlobCache.has(cacheKey)) {
-        playRawBlobUrl(customTtsBlobCache.get(cacheKey), triggerEl, onEnded);
-        return;
+        playRawBlobUrl(customTtsBlobCache.get(cacheKey), triggerEl, onEnded, onStarted);
+        return { ok: true };
       }
 
       if (triggerEl) {
         activeAudioBtn = triggerEl;
-        triggerEl.classList.add('playing');
+        triggerEl.classList.add('loading');
       }
 
-      try {
-        const style = isSlow
-          ? 'Clear, unhurried, slightly slower everyday Bangkok Thai for a language learner, articulating each syllable and tone cleanly at a calm steady pace'
-          : 'Natural, warm, friendly everyday Bangkok Thai conversation';
-        const res = await fetch(`${GEMINI_TTS_INTERACTIONS_URL}?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: GEMINI_TTS_MODEL,
-            input: [{
-              type: 'user_input',
-              content: [{
-                type: 'text',
-                text,
-                annotations: [{ type: 'speech_metadata', style }],
+      const style = isSlow
+        ? 'Clear, unhurried, slightly slower everyday Bangkok Thai for a language learner, articulating each syllable and tone cleanly at a calm steady pace'
+        : 'Natural, warm, friendly everyday Bangkok Thai conversation';
+
+      for (let mIdx = 0; mIdx < GEMINI_TTS_MODELS.length; mIdx += 1) {
+        const ttsModel = GEMINI_TTS_MODELS[mIdx];
+        try {
+          const res = await fetch(`${GEMINI_TTS_INTERACTIONS_URL}?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: ttsModel,
+              input: [{
+                type: 'user_input',
+                content: [{
+                  type: 'text',
+                  text,
+                  annotations: [{ type: 'speech_metadata', style }],
+                }],
               }],
-            }],
-            response_format: { type: 'audio' },
-            generation_config: { speech_config: [{ voice }] },
-            store: false,
-          }),
-        });
-        if (myToken !== customTtsReqToken) return;
-        if (res.ok) {
-          const data = await res.json();
-          if (myToken !== customTtsReqToken) return;
-          let b64 = '';
-          if (data && Array.isArray(data.steps)) {
-            for (const step of data.steps) {
-              if (step && step.type === 'model_output' && Array.isArray(step.content)) {
-                for (const item of step.content) {
-                  if (item && item.type === 'audio' && item.data) b64 = item.data;
+              response_format: { type: 'audio' },
+              generation_config: { speech_config: [{ voice }] },
+              store: false,
+            }),
+          });
+          if (myToken !== customTtsReqToken) {
+            return { ok: false, cancelled: true };
+          }
+          if (res.ok) {
+            const data = await res.json();
+            if (myToken !== customTtsReqToken) {
+              return { ok: false, cancelled: true };
+            }
+            let b64 = '';
+            let audioMime = 'audio/wav';
+            if (data && Array.isArray(data.steps)) {
+              for (const step of data.steps) {
+                if (step && step.type === 'model_output' && Array.isArray(step.content)) {
+                  for (const item of step.content) {
+                    if (item && item.type === 'audio' && item.data) {
+                      b64 = item.data;
+                      if (item.mime_type) audioMime = item.mime_type;
+                    }
+                  }
                 }
               }
             }
+            if (!b64 && data && Array.isArray(data.outputs)) {
+              for (const out of data.outputs) {
+                if (out && out.type === 'audio' && out.data) {
+                  b64 = out.data;
+                  if (out.mime_type) audioMime = out.mime_type;
+                }
+              }
+            }
+            if (b64) {
+              const bin = atob(b64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+              const blobUrl = URL.createObjectURL(new Blob([bytes], { type: audioMime }));
+              customTtsBlobCache.set(cacheKey, blobUrl);
+              playRawBlobUrl(blobUrl, triggerEl, onEnded, onStarted);
+              return { ok: true };
+            }
+            lastTtsErr = `${ttsModel} returned empty audio`;
+          } else {
+            lastTtsErr = `TTS HTTP ${res.status}`;
+            if (![403, 404, 429, 500, 503].includes(res.status)) break;
           }
-          if (b64) {
-            const bin = atob(b64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
-            const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
-            customTtsBlobCache.set(cacheKey, blobUrl);
-            playRawBlobUrl(blobUrl, triggerEl, onEnded);
-            return;
+        } catch (err) {
+          if (myToken !== customTtsReqToken) {
+            return { ok: false, cancelled: true };
           }
+          lastTtsErr = (err && err.message) || 'network error';
         }
-      } catch {
-        if (myToken !== customTtsReqToken) return;
       }
+      if (triggerEl) triggerEl.classList.remove('loading');
       clearPlayingIndicator();
     }
 
     // Offline / no-key fallback: only speak if a genuine th-TH OS voice is installed (never read Thai with an English voice!)
-    if (!('speechSynthesis' in window)) {
-      if (typeof onEnded === 'function') onEnded();
-      return;
-    }
-    try {
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const thaiVoice = voices.find((v) => /^th(-|_|$)/i.test(v.lang || ''));
-      if (voices.length > 0 && !thaiVoice) {
-        if (typeof onEnded === 'function') onEnded();
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'th-TH';
-      if (thaiVoice) utter.voice = thaiVoice;
-      utter.rate = rate;
-      if (triggerEl) {
-        activeAudioBtn = triggerEl;
-        triggerEl.classList.add('playing');
-      }
-      utter.onend = () => {
+    if ('speechSynthesis' in window) {
+      try {
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const thaiVoice = voices.find((v) => /^th(-|_|$)/i.test(v.lang || ''));
+        if (thaiVoice) {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'th-TH';
+          utter.voice = thaiVoice;
+          utter.rate = rate;
+          if (triggerEl) {
+            activeAudioBtn = triggerEl;
+            triggerEl.classList.remove('loading');
+            triggerEl.classList.add('playing');
+          }
+          if (typeof onStarted === 'function') onStarted();
+          utter.onend = () => {
+            clearPlayingIndicator();
+            if (typeof onEnded === 'function') onEnded({ ok: true });
+          };
+          utter.onerror = () => {
+            clearPlayingIndicator();
+            if (typeof onEnded === 'function') onEnded({ ok: false, reason: 'Thai speech synthesis error.' });
+          };
+          window.speechSynthesis.speak(utter);
+          return { ok: true };
+        }
+      } catch {
         clearPlayingIndicator();
-        if (typeof onEnded === 'function') onEnded();
-      };
-      utter.onerror = () => {
-        clearPlayingIndicator();
-        if (typeof onEnded === 'function') onEnded();
-      };
-      window.speechSynthesis.speak(utter);
-    } catch {
-      clearPlayingIndicator();
-      if (typeof onEnded === 'function') onEnded();
+      }
     }
+
+    clearPlayingIndicator();
+    const reason = !apiKey
+      ? 'Add your Gemini key in Settings for live Thai Whisper audio.'
+      : `Could not play Thai audio (${lastTtsErr || 'check Gemini key or connection'}).`;
+    const failRes = { ok: false, reason };
+    if (typeof onEnded === 'function') onEnded(failRes);
+    return failRes;
   }
 
   function stopAudio(opts = {}) {
@@ -2174,6 +2248,7 @@
       p.catch(() => {
         clearPlayingIndicator();
         if (typeof onBlocked === 'function') onBlocked();
+        else if (typeof onEnded === 'function') onEnded({ ok: false, reason: 'Audio playback blocked — tap again.' });
       });
     }
   }
@@ -2684,10 +2759,10 @@
           cardState.responseMs = Math.max(100, Date.now() - cardState.startedAt);
         }
 
-        // Primary path: automatically evaluate pronunciation & 5 tones with Gemini 4 Hydrogen whenever key is configured
+        // Primary path: automatically evaluate pronunciation & 5 tones with Gemini AI Tone Coach whenever key is configured
         if (getGeminiKey()) {
-          cardState.autoRecLabel = '✨ Gemini 4 Hydrogen checking your tones…';
-          cardState.speechStatus = { text: `Heard ${durSec}s — analyzing Bangkok tones with Gemini 4…`, verdict: null };
+          cardState.autoRecLabel = '✨ Gemini AI Tone Coach checking your tones…';
+          cardState.speechStatus = { text: `Heard ${durSec}s — analyzing Bangkok tones with Gemini AI…`, verdict: null };
           renderCurrentCard();
           runAiToneCoach({ autoTriggered: true });
           return;
@@ -2962,7 +3037,7 @@
     }
   }
 
-  // ---- Tier 3: Automatic Gemini 4 Hydrogen AI Tone Coach (v1/interactions) ----
+  // ---- Tier 3: Automatic Gemini AI Tone Coach (v1/interactions) ----
   const TONE_COACH_SCHEMA = {
     type: 'object',
     properties: {
@@ -3176,6 +3251,7 @@
         '1. If the audio contains ONLY silence, room noise, clicks, coughs, sighs, or unintelligible mumbles, set speech_detected=false, target_attempted=false, heard_thai="", score_10=0, verdict="No Speech Heard", syllables=[], and ask them to speak clearly into the mic in overall_tip. NEVER hallucinate target words in silent or noisy clips.',
         '2. If the learner spoke unrelated non-Thai words or a completely different phrase, set speech_detected=true, target_attempted=false, score_10=1 or 2, verdict="Wrong Phrase", and note what was heard.',
         '3. Otherwise set speech_detected=true, target_attempted=true, and strictly grade every target syllable for Bangkok Thai tone contour, vowel length, and male politeness (khráp) on a 1-10 scale (9-10 = natural Bangkok tones, 7-8 = understandable with minor drift, 5-6 = noticeable tone error, 1-4 = major tone/word errors).',
+        '4. ROMANIZATION FORMAT: NEVER use IPA/Paiboon phonetic symbols (no open-o, epsilon, schwa, engma, glottal stop, or barred vowels). Use ONLY plain English letters a-z with standard tone accents (à á â ǎ), e.g. nói, nòi, khǎw, láew, ngoen, choen.',
       ].join('\n');
 
       const result = await callGeminiInteractionJson({
@@ -3190,6 +3266,16 @@
       });
 
       if (!cardState || cardState !== targetCard) return;
+      if (result) {
+        if (result.overall_tip) result.overall_tip = sanitizeRomanization(result.overall_tip);
+        if (Array.isArray(result.syllables)) {
+          result.syllables = result.syllables.map((s) => ({
+            ...s,
+            text: sanitizeRomanization(s && s.text),
+            note: sanitizeRomanization(s && s.note),
+          }));
+        }
+      }
       targetCard.aiCoachLoading = false;
       targetCard.aiCoachResult = result;
 
@@ -3226,7 +3312,7 @@
       const pillLabel = effectiveScore >= 7 ? 'Pass' : (effectiveScore >= 5 ? 'Close' : 'Retry');
       const heardNote = (isThaiVisibleOnCard() && result.heard_thai) ? ` (“${result.heard_thai}”)` : '';
       targetCard.speechStatus = {
-        text: `Gemini 4 score ${effectiveScore}/10${heardNote}`,
+        text: `Gemini AI score ${effectiveScore}/10${heardNote}`,
         verdict: { cls: pillCls, label: pillLabel },
       };
 
@@ -3236,12 +3322,12 @@
           renderCurrentCard();
           return;
         }
-        targetCard.autoRecLabel = `✨ Gemini 4 Tone Score: ${effectiveScore}/10`;
+        targetCard.autoRecLabel = `✨ Gemini AI Tone Score: ${effectiveScore}/10`;
         completeStage1Echo();
         return;
       }
 
-      targetCard.autoRecLabel = `✨ Gemini 4 Tone Score: ${effectiveScore}/10`;
+      targetCard.autoRecLabel = `✨ Gemini AI Tone Score: ${effectiveScore}/10`;
       if (!targetCard.revealed) {
         handleRevealAndAutoRate(false);
         return;
@@ -3252,7 +3338,7 @@
       targetCard.aiCoachLoading = false;
       targetCard.aiCoachError = err.message === 'NO_KEY'
         ? 'Add your personal Gemini key in Settings first.'
-        : `Gemini 4 Tone Coach unavailable (${err.message})`;
+        : `Gemini AI Tone Coach unavailable (${err.message})`;
 
       if (autoTriggered && targetCard.voiceDetected) {
         targetCard.autoRecLabel = '🎙️ Voice recorded (AI Tone Coach temporarily unavailable)';
@@ -3297,7 +3383,7 @@
 
     dom.btnGenerateCustomPack.disabled = true;
     dom.customPackStatus.classList.remove('hidden', 'error');
-    dom.customPackStatus.textContent = 'Generating 8 male spoken Bangkok Thai phrases with Gemini 4...';
+    dom.customPackStatus.textContent = 'Generating 8 male spoken Bangkok Thai phrases with Gemini AI...';
 
     const prompt = [
       'Create a custom spoken Bangkok Thai phrase pack for a MALE learner traveling for leisure/business in Thailand.',
@@ -3308,7 +3394,8 @@
       '2. Every user reply phrase.thai MUST be male speech ending naturally in ครับ — ZERO female particles (ค่ะ, คะ, ดิฉัน, หนู).',
       '3. ZERO ASCII Latin letters or Arabic digits inside any Thai script field (transliterate loanwords into Thai script).',
       '4. Every syllables array MUST match romanization syllable-for-syllable with accurate spoken Bangkok tones ("mid"|"low"|"falling"|"high"|"rising").',
-      '5. Include realistic dialogue_prompt (local female/male speaker) on at least 4 of the 8 phrases.',
+      '5. ROMANIZATION FORMAT: NEVER use IPA/Paiboon phonetic symbols (no open-o, epsilon, schwa, engma, glottal stop, or barred vowels). Use ONLY plain English letters a-z with standard tone accents (à á â ǎ), e.g. nói, nòi, khǎw, láew, ngoen, choen.',
+      '6. Include realistic dialogue_prompt (local female/male speaker) on at least 4 of the 8 phrases.',
       'Return strict JSON ONLY:',
       '{"title": "<short 3-5 word mission title>", "subtitle": "<short 1-line subtitle>", "icon": "<single relevant emoji>", "phrases": [{"english": "...", "thai": "...", "romanization": "...", "syllables": [{"text": "...", "tone": "mid"|"low"|"falling"|"high"|"rising"}], "literal_gloss": "word · word · [polite-m]", "usage_tip": "...", "distractors_en": ["...", "...", "..."], "dialogue_prompt": null | {"speaker_gender": "female"|"male", "role": "...", "thai": "...", "romanization": "...", "english": "..."}}]}',
     ].join('\n');
@@ -3340,19 +3427,19 @@
           difficulty: 2,
           english: String(p.english).trim(),
           thai: String(p.thai).trim(),
-          romanization: String(p.romanization).trim(),
+          romanization: sanitizeRomanization(String(p.romanization).trim()),
           syllables: Array.isArray(p.syllables) ? p.syllables.map((s) => ({
-            text: String(s.text || '').trim(),
+            text: sanitizeRomanization(String(s.text || '').trim()),
             tone: normalizeTone(s.tone),
           })) : [],
-          literal_gloss: String(p.literal_gloss || '').trim(),
-          usage_tip: String(p.usage_tip || '').trim(),
+          literal_gloss: sanitizeRomanization(String(p.literal_gloss || '').trim()),
+          usage_tip: sanitizeRomanization(String(p.usage_tip || '').trim()),
           distractors_en: Array.isArray(p.distractors_en) ? p.distractors_en.slice(0, 3).map(String) : [],
           dialogue_prompt: p.dialogue_prompt && p.dialogue_prompt.thai ? {
             speaker_gender: p.dialogue_prompt.speaker_gender === 'male' ? 'male' : 'female',
             role: String(p.dialogue_prompt.role || 'Bangkok Local'),
             thai: String(p.dialogue_prompt.thai).trim(),
-            romanization: String(p.dialogue_prompt.romanization || '').trim(),
+            romanization: sanitizeRomanization(String(p.dialogue_prompt.romanization || '').trim()),
             english: String(p.dialogue_prompt.english || '').trim(),
           } : null,
           is_custom: true,
@@ -4864,7 +4951,7 @@
         : '',
       speechStatus: {
         text: getGeminiKey()
-          ? '✨ Gemini 4 Hydrogen auto tone judge ready · speak after prompt'
+          ? '✨ Gemini AI Tone Coach ready · speak after prompt'
           : '🎙️ Mic silence gate active · add Gemini key in Settings for AI 5-tone scoring',
         verdict: null,
       },
@@ -4990,7 +5077,7 @@
 
     let aiBlock = '';
     if (cardState.aiCoachLoading) {
-      aiBlock = `<div class="ai-coach-card"><div class="ai-coach-head"><span class="ai-coach-verdict">✨ Analyzing 5 tones with Gemini 4 Hydrogen...</span></div></div>`;
+      aiBlock = `<div class="ai-coach-card"><div class="ai-coach-head"><span class="ai-coach-verdict">✨ Analyzing 5 tones with Gemini AI Tone Coach...</span></div></div>`;
     } else if (cardState.aiCoachError) {
       aiBlock = `<div class="ai-coach-card"><p class="ai-coach-tip">${esc(cardState.aiCoachError)}</p></div>`;
     } else if (cardState.aiCoachResult) {
@@ -5219,7 +5306,7 @@
       if (isRecording) {
         unloggedStage1Cta = `<button type="button" id="btn-stage1-stop" class="btn-primary btn-full">⏹ Done Speaking — Check Tones →</button>`;
       } else if (cardState.aiCoachLoading) {
-        unloggedStage1Cta = `<button type="button" class="btn-primary btn-full" disabled>✨ Gemini 4 Hydrogen checking tones…</button>`;
+        unloggedStage1Cta = `<button type="button" class="btn-primary btn-full" disabled>✨ Gemini AI Tone Coach checking tones…</button>`;
       } else if (cardState.aiToneScore !== null && cardState.aiToneScore < 5) {
         unloggedStage1Cta = `<div class="speak-action-row">
           <button type="button" id="btn-record-voice-cta" class="btn-primary">🎙️ Retry Echo</button>
@@ -6822,7 +6909,7 @@
         }
 
         toneGym.loadingItemId = itemId;
-        toneGym.feedbackById[itemId] = { state: 'loading', text: '✨ Gemini 4 Hydrogen analyzing your pitch contour…' };
+        toneGym.feedbackById[itemId] = { state: 'loading', text: '✨ Gemini AI Tone Coach analyzing your pitch contour…' };
         renderToneGym();
 
         try {
@@ -7904,11 +7991,12 @@
       }
     },
     callGeminiInteractionJson: (opts) => callGeminiInteractionJson(opts),
+    sanitizeRomanization: (str) => sanitizeRomanization(str),
     playAudioUrl: (url, el = null, cb = null, fallbackThai = null, rate = 0.92) => playUrl(url, el, cb, fallbackThai, rate),
     playUrl: (url, el = null, cb = null, fallbackThai = null, rate = 0.92) => playUrl(url, el, cb, fallbackThai, rate),
     stopAudio: () => stopAudio(),
     applyVariantToAudioUrl: (url, v = 1) => applyVariantToAudioUrl(url, v),
-    speakNativeThai: (text, rate = 0.92, el = null, cb = null) => speakNativeGeminiOrBrowserThai(text, rate, el, cb),
+    speakNativeThai: (text, rate = 0.92, el = null, cb = null, onStarted = null) => speakNativeGeminiOrBrowserThai(text, rate, el, cb, onStarted),
     startSession: (mode, moduleId = null, limit = 12) => startSession(mode, moduleId, limit),
     applyStandaloneReview: (phraseId, rating, drillTypeOrMeta = 'speak_recall', spokeAloud = true, telemetry = {}) => {
       let dt = 'speak_recall';
@@ -7955,7 +8043,7 @@
       const valid = [];
       for (const p of phrases || []) {
         const thai = String((p && p.thai) || '').trim();
-        const rom = String((p && p.romanization) || '').trim();
+        const rom = sanitizeRomanization(String((p && p.romanization) || '').trim());
         const en = String((p && p.english) || '').trim();
         if (!thai || !rom || !en) continue;
         if (FEMALE_GUARD.test(thai) || ASCII_GUARD.test(thai)) continue;
@@ -7963,10 +8051,10 @@
           thai,
           romanization: rom,
           english: en,
-          literal_gloss: String(p.literal_gloss || '').trim(),
-          usage_tip: String(p.usage_tip || 'Saved from AI Bangkok Call Studio').trim(),
+          literal_gloss: sanitizeRomanization(String(p.literal_gloss || '').trim()),
+          usage_tip: sanitizeRomanization(String(p.usage_tip || 'Saved from AI Bangkok Call Studio').trim()),
           syllables: Array.isArray(p.syllables)
-            ? p.syllables.map((s) => ({ text: String(s.text || '').trim(), tone: normalizeTone(s.tone) }))
+            ? p.syllables.map((s) => ({ text: sanitizeRomanization(String(s.text || '').trim()), tone: normalizeTone(s.tone) }))
             : [],
         });
       }

@@ -2,7 +2,7 @@
    KhrapFlow — Pedagogy & Learning Experience Engine
    - 5-Tone Melody Ribbon (3-line pitch staff + audio playhead + Web Audio pitch glide)
    - Interactive Lego Blocks (literal breakdown, Bangkok tips, mnemonics, cross-links,
-     optional Gemini 4 Hydrogen Deep Memory Hook with full offline fallback)
+     optional Gemini Fast AI Deep Memory Hook with full offline fallback)
    - 3-Step Speed-Ramp Shadowing Loop (0.8x Slow -> 1.0x Natural -> Echo Challenge)
    - Progressive Blur / Peek Scaffolding + Stage 2/3 "Peek 1st Block"
    - Smart Troublemaker Engine + 5-Tone Mastery Strip (storage: khrapflow_pedagogy_v1)
@@ -15,9 +15,48 @@
 
 (() => {
   const PEDAGOGY_KEY = 'khrapflow_pedagogy_v1';
+  const GEMINI_SIDECAR_MODELS = ['gemini-helium', 'gemini-flash-latest', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
   const TONE_ORDER = ['mid', 'low', 'falling', 'high', 'rising'];
   const FEMALE_LEAK_RE = /(?:ค่ะ|คะ|นะคะ|ดิฉัน|หนู)/;
   const ASCII_IN_THAI_RE = /[A-Za-z0-9]/;
+
+  function sanitizeRomanization(str) {
+    if (window.__khrapflowBridge && typeof window.__khrapflowBridge.sanitizeRomanization === 'function') {
+      return window.__khrapflowBridge.sanitizeRomanization(str);
+    }
+    if (!str) return '';
+    let s = String(str).normalize('NFD');
+    s = s.replace(/\u02D0/g, '');
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)([iy])/gi, (_, ch, t1, t2, end) => {
+      const base = ch === '\u0186' ? 'O' : 'o';
+      return `${base}${t1 || t2 || ''}${end}`;
+    });
+    s = s.replace(/([\u0254\u0186])([\u0300\u0301\u0302\u030C]?)[\u0254\u0186]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0186' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}w`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)o/gi, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}ew`;
+    });
+    s = s.replace(/([\u025B\u0190])([\u0300\u0301\u0302\u030C]?)[\u025B\u0190]?([\u0300\u0301\u0302\u030C]?)/g, (_, ch, t1, t2) => {
+      const base = ch === '\u0190' ? 'A' : 'a';
+      return `${base}${t1 || t2 || ''}e`;
+    });
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)a/gi, (_, t1, t2) => `e${t1 || t2 || ''}ua`);
+    s = s.replace(/[\u026F\u0289\u0268]([\u0300\u0301\u0302\u030C]?)[\u026F\u0289\u0268]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `u${t1 || t2 || ''}e`);
+    s = s.replace(/[\u0259\u0264]([\u0300\u0301\u0302\u030C]?)[\u0259\u0264]?([\u0300\u0301\u0302\u030C]?)/gi, (_, t1, t2) => `o${t1 || t2 || ''}e`);
+    s = s
+      .replace(/\u014A/g, 'Ng')
+      .replace(/\u014B/g, 'ng')
+      .replace(/\u0294/g, '')
+      .replace(/\u019D/g, 'Y')
+      .replace(/\u0272/g, 'y')
+      .replace(/t\u0361?\u0255/g, 'ch')
+      .replace(/\u0255/g, 'ch')
+      .replace(/\u02B0/g, 'h');
+    return s.normalize('NFC');
+  }
 
   function getData() {
     return window.KhrapFlowPedagogyData || {
@@ -608,7 +647,7 @@
 
     const hookBoxHtml = cachedHook
       ? `<div class="ped-deep-hook-box">
-          <div class="ped-deep-hook-title">🧠 Sticky Memory Hook ${cachedHook.source === 'gemini' ? '<span class="ped-ai-tag">Gemini 4</span>' : '<span class="ped-ai-tag offline">Offline</span>'}</div>
+          <div class="ped-deep-hook-title">🧠 Sticky Memory Hook ${cachedHook.source === 'gemini' ? '<span class="ped-ai-tag">Gemini AI</span>' : '<span class="ped-ai-tag offline">Offline</span>'}</div>
           <p class="ped-deep-hook-text">${esc(cachedHook.memory_hook)}</p>
           ${cachedHook.word_order_why ? `<p class="ped-deep-hook-sub"><strong>Word order:</strong> ${esc(cachedHook.word_order_why)}</p>` : ''}
         </div>`
@@ -684,10 +723,11 @@
         '2. memory_hook: 1-2 punchy sentences (max 32 words) combining sound/imagery + tone shape so it sticks effortlessly.',
         '3. word_order_why: 1 short sentence (max 24 words) explaining why Thai orders these chunks this way.',
         '4. bangkok_nuance: 1 short practical Bangkok street tip (max 20 words).',
+        '5. ROMANIZATION FORMAT: NEVER use IPA/Paiboon phonetic symbols (no open-o, epsilon, schwa, engma, glottal stop, or barred vowels). Use ONLY plain English letters a-z with standard tone accents (à á â ǎ), e.g. nói, nòi, khǎw, láew, ngoen, choen.',
       ].join('\n');
 
       const res = await callFn({
-        models: ['gemini-4-hydrogen', 'gemini-3.8-flash'],
+        models: GEMINI_SIDECAR_MODELS,
         input: [{ type: 'text', text: prompt }],
         schema: DEEP_HOOK_SCHEMA,
         thinkingLevel: 'low',
@@ -696,9 +736,9 @@
 
       if (res && res.memory_hook && !FEMALE_LEAK_RE.test(res.memory_hook + (res.word_order_why || ''))) {
         const entry = {
-          memory_hook: String(res.memory_hook).trim(),
-          word_order_why: String(res.word_order_why || '').trim(),
-          bangkok_nuance: String(res.bangkok_nuance || '').trim(),
+          memory_hook: sanitizeRomanization(String(res.memory_hook).trim()),
+          word_order_why: sanitizeRomanization(String(res.word_order_why || '').trim()),
+          bangkok_nuance: sanitizeRomanization(String(res.bangkok_nuance || '').trim()),
           source: 'gemini',
           createdAt: new Date().toISOString(),
         };
@@ -1675,7 +1715,7 @@
       return true;
     }
 
-    // 5. Tap "✨ Memory Hook" -> fetch & cache Gemini 4 Hydrogen (or offline) hook
+    // 5. Tap "✨ Memory Hook" -> fetch & cache Gemini Fast AI (or offline) hook
     const hookBtn = target.closest('[data-ped-deep-hook]');
     if (hookBtn && ctx.phrase) {
       const cs = ctx.cardState;
