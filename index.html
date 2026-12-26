@@ -11,7 +11,10 @@
   <title>KhrapFlow — Conversational Thai</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=21">
+  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="stylesheet" href="./pedagogy.css?v=22">
+  <link rel="stylesheet" href="./gamify.css?v=22">
+  <link rel="stylesheet" href="./ai-call-studio.css?v=22">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -47,7 +50,7 @@
 
         <div class="header-meta">
           <button type="button" id="sync-status-chip" class="sync-chip sync-local" title="Cloud Sync settings">Local</button>
-          <span id="streak-badge" class="streak-pill" title="Active practice streak">Day 1</span>
+          <button type="button" id="streak-badge" class="streak-pill" title="Active practice streak — Open Bangkok Passport">Day 1</button>
         </div>
       </div>
     </header>
@@ -59,6 +62,8 @@
       <!-- TAB 1: PRACTICE (HOME) -->
       <section id="tab-practice" class="tab-panel active" aria-label="Practice home">
         <div class="hero-card">
+          <div id="gamify-hero-hud"></div>
+          <div id="gamify-day0-slot"></div>
           <div class="hero-eyebrow">
             <span class="live-dot" aria-hidden="true"></span>
             <span>Spoken Bangkok Thai · Speaking &amp; Ear Reflex</span>
@@ -101,8 +106,15 @@
               <span>Live Call</span>
               <span class="pill-tag pill-tag-live">Voice AI</span>
             </button>
+            <button type="button" id="btn-start-blitz" class="pill-btn pill-btn-blitz">
+              <span aria-hidden="true">⚡</span>
+              <span>60s Blitz</span>
+              <span class="pill-tag pill-tag-blitz">Arcade</span>
+            </button>
           </div>
         </div>
+
+        <div id="gamify-daily-mystery"></div>
 
         <!-- KPI Strip -->
         <div class="kpi-grid" aria-label="Progress summary">
@@ -169,6 +181,8 @@
             </button>
           </div>
         </div>
+
+        <div id="passport-strip-slot"></div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter missions by track">
           <button type="button" class="filter-chip active" data-track="all">All</button>
@@ -376,6 +390,36 @@
             <input type="checkbox" id="pref-slow-new" class="switch-input">
             <span class="switch-track" aria-hidden="true"></span>
           </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Sound effects (SFX)</span>
+              <span class="toggle-desc">Micro chimes on combos, pass streaks, and daily ring closes</span>
+            </div>
+            <input type="checkbox" id="pref-sfx" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Haptic feedback</span>
+              <span class="toggle-desc">Subtle tactile vibration on taps, combos, and milestones</span>
+            </div>
+            <input type="checkbox" id="pref-haptics" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <label class="toggle-label" for="pref-daily-goal">Daily ring goal</label>
+              <span class="toggle-desc">Cards per day to close your Bangkok practice ring</span>
+            </div>
+            <select id="pref-daily-goal" class="select-input">
+              <option value="5">5 cards · Chill</option>
+              <option value="10" selected>10 cards · Steady</option>
+              <option value="20">20 cards · Intense</option>
+            </select>
+          </div>
         </div>
 
         <!-- Google Sign-In + Firebase Firestore Auto-Sync (Zero Key Pasting) -->
@@ -544,7 +588,9 @@
           </div>
 
           <button type="button" id="btn-session-autorec" class="autorec-chip active" title="Toggle hands-free auto-record after audio">🎙️ Auto-Rec ON</button>
+          <span id="session-combo-pill" class="combo-pill hidden"></span>
           <span id="session-counter" class="session-counter">1 / 12</span>
+          <div id="xp-float-anchor"></div>
         </div>
 
         <div id="session-stage" class="session-stage"></div>
@@ -639,85 +685,16 @@
         <div class="tone-gym-mode-bar" role="tablist" aria-label="Tone Gym Mode">
           <button type="button" class="tone-mode-btn active" data-tg-mode="ladder" role="tab" aria-selected="true">🎙️ Pitch Ladder &amp; Speak</button>
           <button type="button" class="tone-mode-btn" data-tg-mode="quiz" role="tab" aria-selected="false">👂 Ear-to-Tone Quiz</button>
+          <button type="button" class="tone-mode-btn" data-tg-mode="duel" role="tab" aria-selected="false">⚡ Minimal-Pair Duel</button>
         </div>
 
         <div id="tone-gym-stage" class="tone-gym-stage"></div>
       </div>
     </div>
 
-    <!-- Full-Screen Live Bangkok Roleplay Overlay (Gemini Live Full-Duplex Voice) -->
-    <div id="live-call-overlay" class="live-call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live Bangkok Roleplay">
-      <div class="live-call-inner">
-        <div class="live-call-topbar">
-          <div class="live-call-title-wrap">
-            <span class="live-call-title" id="live-call-header-title">📞 Live Bangkok Roleplay</span>
-            <span id="live-call-status-pill" class="live-status-pill status-idle">Ready</span>
-          </div>
-          <div class="live-call-top-right">
-            <span id="live-call-timer" class="live-call-timer hidden">0:00</span>
-            <button type="button" id="btn-close-live-call" class="icon-btn" aria-label="Close Live Roleplay" title="Close (Esc)">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M18 6L6 18M6 6l12 12"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 1: Scenario Picker -->
-        <div id="live-setup-view" class="live-setup-view">
-          <p class="live-setup-intro">Practice real-time, hands-free spoken Bangkok Thai with sub-second replies and natural barge-in — tailored to your male <code>phǒm / khráp</code> level.</p>
-
-          <div id="live-nokey-banner" class="inline-notice hidden">
-            <span>Add your personal device-only Gemini API key in Settings to unlock Live Bangkok Voice Calls.</span>
-            <button type="button" id="btn-live-goto-settings" class="btn-ghost-sm">Open Settings</button>
-          </div>
-
-          <div id="live-level-note" class="live-level-note"></div>
-
-          <div id="live-scenarios-grid" class="live-scenarios-grid" role="radiogroup" aria-label="Bangkok roleplay scenarios"></div>
-
-          <div class="live-setup-lifelines-preview">
-            <span class="live-lifelines-label">Your Covered Lifelines (visible during call)</span>
-            <div id="live-setup-lifelines" class="live-lifelines-strip"></div>
-          </div>
-
-          <button type="button" id="btn-start-live-call" class="btn-primary btn-full btn-live-start">
-            <span>📞 Start Live Voice Call</span>
-          </button>
-          <p class="live-privacy-foot">Audio streams directly from your browser to Google Gemini Live using your local key — zero middleman server.</p>
-        </div>
-
-        <!-- Step 2: Active Full-Duplex Call -->
-        <div id="live-active-view" class="live-active-view hidden">
-          <div id="live-transcript" class="live-transcript" aria-live="polite"></div>
-
-          <div class="live-meter-wrap" aria-hidden="true">
-            <div class="live-meter-bars" id="live-meter-bars">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <span id="live-meter-caption" class="live-meter-caption">Speak naturally in Thai — interrupt anytime</span>
-          </div>
-
-          <div class="live-lifelines-box">
-            <span class="live-lifelines-label">Your Covered Lifelines · glance anytime</span>
-            <div id="live-active-lifelines" class="live-lifelines-strip"></div>
-          </div>
-
-          <div class="live-controls-bar">
-            <button type="button" id="btn-live-mute" class="live-ctrl-btn">
-              <span id="live-mute-icon">🎙️</span>
-              <span id="live-mute-label">Mute</span>
-            </button>
-            <button type="button" id="btn-live-slower" class="live-ctrl-btn">
-              <span>🐢</span>
-              <span>Slower / Hint</span>
-            </button>
-            <button type="button" id="btn-live-end" class="live-ctrl-btn live-ctrl-end">
-              <span>End Call</span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <!-- Full-Screen AI Bangkok Call Studio Overlay (Gemini Live + Offline Guided) -->
+    <div id="live-call-overlay" class="live-call-overlay hidden" role="dialog" aria-modal="true" aria-label="AI Bangkok Call Studio">
+      <div id="call-studio-root" class="live-call-inner cs-root"></div>
     </div>
 
     <!-- Custom Trip Pack (Gemini) Modal -->
@@ -767,11 +744,22 @@
       </div>
     </div>
 
+    <!-- 60-Second Bangkok Blitz Overlay -->
+    <div id="blitz-overlay" class="blitz-overlay hidden" role="dialog" aria-modal="true" aria-label="60-Second Bangkok Blitz"></div>
+
+    <!-- Bangkok Passport Modal -->
+    <div id="passport-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Bangkok Passport"></div>
+
     <!-- Toast Container -->
     <div id="toast-region" class="toast-region" aria-live="polite"></div>
   </div>
 
-  <script src="./app.js?v=21" defer></script>
-  <script type="module" src="./firebase-sync.js?v=21"></script>
+  <script type="module" src="./firebase-sync.js?v=22"></script>
+  <script src="./sfx.js?v=22" defer></script>
+  <script src="./pedagogy-data.js?v=22" defer></script>
+  <script src="./pedagogy.js?v=22" defer></script>
+  <script src="./gamify.js?v=22" defer></script>
+  <script src="./app.js?v=22" defer></script>
+  <script src="./ai-call-studio.js?v=22" defer></script>
 </body>
 </html>

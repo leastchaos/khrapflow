@@ -1,0 +1,944 @@
+/* ==========================================================================
+   KhrapFlow — Pedagogy Module Stylesheet
+   - Unifies 5-tone colors across Cards & 5-Tone Gym (fixes High/Rising swap)
+   - 5-Tone Melody Ribbon (3-line pitch staff + audio playhead)
+   - Interactive Lego Blocks + Insight Drawer + Cross-links + Memory Hook
+   - Speed-Ramp Stepper + Blur/Peek Scaffolding + Troublemaker Badges
+   - 5-Tone Mastery Strip + Minimal-Pair Duel + Lego Sentence Builder
+   Dark-theme native, mobile-first (390x844 zero overflow, 44px+ touch targets)
+   ========================================================================== */
+
+/* ---- Unified 5-Tone Color Fix for Tone Gym (matches :root card tokens) ---- */
+.tg-contour-box.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid);     border-color: rgba(203, 213, 225, 0.26); }
+.tg-contour-box.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low);     border-color: rgba(56, 189, 248, 0.34); }
+.tg-contour-box.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); border-color: rgba(251, 146, 60, 0.36); }
+.tg-contour-box.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high);    border-color: rgba(74, 222, 128, 0.36); }
+.tg-contour-box.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising);  border-color: rgba(192, 132, 252, 0.36); }
+
+/* ---- 5-Tone Melody Ribbon ---- */
+.ped-melody-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 15, 23, 0.56);
+  border: 1px solid var(--border);
+  margin: 8px 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ped-melody-ribbon.is-compact {
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  margin: 4px 0;
+}
+
+.ped-ribbon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ped-ribbon-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.ped-ribbon-sub {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.ped-hum-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ped-hum-btn:hover { background: var(--surface-3); }
+.ped-hum-btn:active { transform: scale(0.96); }
+
+.ped-ribbon-staff-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ped-staff-legend {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 2px 18px 0;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.7;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ped-ribbon-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ped-syl-cell {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 62px;
+  padding: 6px 8px 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.ped-syl-cell.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid);     border-color: rgba(203, 213, 225, 0.24); }
+.ped-syl-cell.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low);     border-color: rgba(56, 189, 248, 0.30); }
+.ped-syl-cell.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); border-color: rgba(251, 146, 60, 0.32); }
+.ped-syl-cell.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high);    border-color: rgba(74, 222, 128, 0.32); }
+.ped-syl-cell.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising);  border-color: rgba(192, 132, 252, 0.32); }
+
+.ped-syl-cell:hover { transform: translateY(-1px); }
+.ped-syl-cell:active,
+.ped-syl-cell.is-pulsing { transform: scale(0.95); }
+
+.ped-syl-cell.is-playing {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 0 2px currentColor, 0 6px 16px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.ped-syl-cell.ai-fix {
+  box-shadow: 0 0 0 1.5px var(--danger);
+}
+
+.ped-syl-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+  transition: filter 0.18s ease;
+}
+
+.ped-syl-meta {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+
+.ped-tone-svg { display: block; flex-shrink: 0; }
+.ped-staff-line { stroke: rgba(255, 255, 255, 0.12); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.ped-staff-mid { stroke: rgba(255, 255, 255, 0.22); stroke-dasharray: none; }
+
+.ped-ai-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ped-ai-dot.ok  { background: var(--success); color: #052014; }
+.ped-ai-dot.fix { background: var(--danger);  color: #2A0707; }
+
+/* ---- Progressive Blur / Peek ---- */
+.is-blurred {
+  filter: blur(6px);
+  user-select: none;
+}
+
+.ped-scaffold-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0 8px;
+}
+
+.ped-blur-group,
+.ped-scaffold-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ped-chip-btn {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ped-chip-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+.ped-chip-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--border-accent);
+}
+.ped-chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ped-peek-first-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed rgba(242, 184, 75, 0.45);
+  background: rgba(242, 184, 75, 0.08);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ped-peek-first-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-accent);
+  font-size: 13px;
+}
+
+.ped-peek-first-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.ped-peek-first-rom { font-weight: 800; font-size: 15px; }
+.ped-peek-first-rom.tone-mid     { color: var(--tone-mid); }
+.ped-peek-first-rom.tone-low     { color: var(--tone-low); }
+.ped-peek-first-rom.tone-falling { color: var(--tone-falling); }
+.ped-peek-first-rom.tone-high    { color: var(--tone-high); }
+.ped-peek-first-rom.tone-rising  { color: var(--tone-rising); }
+.ped-peek-first-gloss { color: var(--text-secondary); font-size: 12px; }
+
+/* ---- Speed-Ramp Shadowing Stepper ---- */
+.ped-ramp-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin: 6px 0;
+  border-radius: var(--radius-md);
+  background: rgba(242, 184, 75, 0.08);
+  border: 1px solid var(--border-accent);
+}
+
+.ped-ramp-step {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.ped-ramp-step.active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.ped-ramp-step.done {
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.ped-ramp-stop {
+  margin-left: auto;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---- Interactive Lego Blocks Breakdown ---- */
+.ped-lego-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.ped-lego-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ped-lego-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ped-hook-trigger {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  background: var(--sleep-soft);
+  color: #DDD6FE;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ped-hook-trigger:disabled { opacity: 0.55; cursor: wait; }
+
+.ped-lego-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ped-lego-block {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 62px;
+  min-height: 52px;
+  padding: 8px 11px 7px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.ped-lego-block.has-insight { border-color: rgba(242, 184, 75, 0.26); }
+.ped-lego-block:hover { background: var(--surface-3); transform: translateY(-1px); }
+.ped-lego-block.active {
+  background: var(--surface-3);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px rgba(242, 184, 75, 0.35);
+}
+
+.ped-lego-tonebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  display: flex;
+}
+
+.ped-tone-bar-seg { flex: 1; }
+.ped-tone-bar-seg.tone-mid     { background: var(--tone-mid); }
+.ped-tone-bar-seg.tone-low     { background: var(--tone-low); }
+.ped-tone-bar-seg.tone-falling { background: var(--tone-falling); }
+.ped-tone-bar-seg.tone-high    { background: var(--tone-high); }
+.ped-tone-bar-seg.tone-rising  { background: var(--tone-rising); }
+
+.ped-lego-rom {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.ped-lego-thai {
+  font-family: var(--font-thai);
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.ped-lego-gloss {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.15;
+}
+
+/* ---- Lego Inline Insight Drawer ---- */
+.ped-lego-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  animation: pedFadeIn 0.18s ease;
+}
+
+.ped-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ped-drawer-word-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ped-drawer-rom { font-size: 16px; font-weight: 800; color: var(--text); }
+.ped-drawer-thai { font-family: var(--font-thai); font-size: 16px; color: var(--accent); }
+.ped-drawer-gloss { font-size: 13px; color: var(--text-secondary); }
+
+.ped-drawer-tones { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.ped-mini-tone-pill {
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ped-mini-tone-pill.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid); }
+.ped-mini-tone-pill.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low); }
+.ped-mini-tone-pill.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); }
+.ped-mini-tone-pill.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high); }
+.ped-mini-tone-pill.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising); }
+
+.ped-drawer-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.ped-drawer-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--info-soft);
+  color: var(--info);
+}
+.ped-drawer-tag.tag-street { background: var(--accent-soft); color: var(--accent); }
+.ped-drawer-tag.tag-hook   { background: var(--sleep-soft);  color: var(--sleep); }
+
+.ped-drawer-pattern {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.ped-drawer-pattern code {
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.ped-crosslinks {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ped-crosslinks-head { font-size: 11px; color: var(--text-muted); }
+.ped-crosslinks-list { display: flex; flex-direction: column; gap: 5px; }
+
+.ped-crosslink-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.ped-crosslink-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+.ped-crosslink-dot.covered { background: var(--success); }
+
+.ped-crosslink-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ped-crosslink-rom { font-size: 13px; font-weight: 600; color: var(--text); }
+.ped-crosslink-en  { font-size: 11px; color: var(--text-secondary); }
+
+.ped-crosslink-play {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---- Deep Memory Hook & Street Tip ---- */
+.ped-deep-hook-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.09);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ped-deep-hook-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #DDD6FE;
+}
+
+.ped-ai-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(167, 139, 250, 0.22);
+  color: #EDE9FE;
+}
+.ped-ai-tag.offline { background: var(--surface-3); color: var(--text-secondary); }
+
+.ped-deep-hook-text { margin: 0; font-size: 13px; color: var(--text); line-height: 1.45; }
+.ped-deep-hook-sub  { margin: 0; font-size: 12px; color: var(--text-secondary); }
+
+.ped-street-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(242, 184, 75, 0.07);
+  border-left: 3px solid var(--accent);
+}
+.ped-street-tip-lbl { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.ped-street-tip-txt { font-size: 13px; color: var(--text); line-height: 1.45; }
+
+/* ---- Troublemaker Reason Badge ---- */
+.ped-trouble-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--danger-soft);
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  color: #FCA5A5;
+  font-size: 12px;
+}
+.ped-trouble-badge strong { color: var(--text); }
+
+/* ---- 5-Tone Mastery Strip ---- */
+.ped-tone-mastery {
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.ped-tm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.ped-tm-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+
+.ped-mastery-focus {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+.ped-mastery-focus.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid); }
+.ped-mastery-focus.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low); }
+.ped-mastery-focus.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); }
+.ped-mastery-focus.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high); }
+.ped-mastery-focus.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising); }
+
+.ped-tm-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ped-tm-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  min-height: 54px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.ped-tm-col.tone-mid     { color: var(--tone-mid); }
+.ped-tm-col.tone-low     { color: var(--tone-low); }
+.ped-tm-col.tone-falling { color: var(--tone-falling); }
+.ped-tm-col.tone-high    { color: var(--tone-high); }
+.ped-tm-col.tone-rising  { color: var(--tone-rising); }
+
+.ped-tm-top { display: flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; }
+.ped-tm-track { width: 100%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ped-tm-fill { height: 100%; background: currentColor; border-radius: 99px; transition: width 0.25s ease; }
+.ped-tm-pct { font-size: 11px; font-weight: 700; color: var(--text); }
+
+/* ---- Minimal-Pair Duel Mini-Game ---- */
+.ped-duel-card,
+.ped-duel-summary {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ped-duel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ped-duel-round {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+.ped-duel-title { font-size: 13px; font-weight: 700; color: var(--text); text-align: center; flex: 1; }
+.ped-duel-streak { font-size: 13px; font-weight: 800; color: var(--accent); }
+
+.ped-duel-audio-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ped-duel-orb { width: 68px; height: 68px; }
+.ped-duel-prompt { margin: 0; font-size: 13px; color: var(--text-secondary); text-align: center; }
+
+.ped-duel-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ped-duel-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.ped-duel-choice:hover:not(:disabled) { background: var(--surface-3); transform: translateY(-1px); }
+.ped-duel-choice.is-correct { background: var(--success-soft); border-color: var(--success); }
+.ped-duel-choice.is-wrong   { background: var(--danger-soft);  border-color: var(--danger); }
+.ped-duel-choice.is-dimmed  { opacity: 0.45; }
+
+.ped-duel-choice-svg { flex-shrink: 0; }
+.ped-duel-choice.tone-mid     .ped-duel-choice-svg { color: var(--tone-mid); }
+.ped-duel-choice.tone-low     .ped-duel-choice-svg { color: var(--tone-low); }
+.ped-duel-choice.tone-falling .ped-duel-choice-svg { color: var(--tone-falling); }
+.ped-duel-choice.tone-high    .ped-duel-choice-svg { color: var(--tone-high); }
+.ped-duel-choice.tone-rising  .ped-duel-choice-svg { color: var(--tone-rising); }
+
+.ped-duel-choice-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ped-duel-choice-rom  { font-size: 16px; font-weight: 800; color: var(--text); }
+.ped-duel-choice-thai { font-family: var(--font-thai); font-weight: 500; font-size: 14px; color: var(--text-secondary); margin-left: 4px; }
+.ped-duel-choice-en   { font-size: 12px; color: var(--text-secondary); }
+
+.ped-duel-tone-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+.ped-duel-tone-tag.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid); }
+.ped-duel-tone-tag.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low); }
+.ped-duel-tone-tag.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); }
+.ped-duel-tone-tag.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high); }
+.ped-duel-tone-tag.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising); }
+
+.ped-duel-feedback {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ped-duel-feedback.is-ok {
+  background: var(--success-soft);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--text);
+  font-size: 13px;
+}
+.ped-duel-tip { margin: 0; font-size: 13px; color: var(--text); line-height: 1.45; }
+.ped-duel-ab-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ped-duel-ab-row > * { flex: 1; min-width: 130px; min-height: 44px; }
+
+.ped-duel-summary { text-align: center; align-items: center; }
+.ped-duel-trophy { font-size: 42px; line-height: 1; }
+.ped-duel-summary h3 { margin: 0; font-size: 20px; }
+.ped-duel-sub { margin: 0; font-size: 13px; color: var(--text-secondary); }
+.ped-duel-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.ped-duel-metric {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ped-duel-metric strong { font-size: 16px; color: var(--accent); }
+.ped-duel-metric span   { font-size: 11px; color: var(--text-secondary); }
+.ped-duel-focus-note { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+/* ---- Lego Sentence Builder Micro-Drill ---- */
+.ped-builder-card {
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ped-builder-card.is-solved {
+  border-color: var(--success);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.ped-builder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ped-builder-eyebrow { color: var(--accent); }
+.ped-builder-count   { color: var(--text-muted); }
+.ped-builder-prompt  { margin: 0; font-size: 14px; color: var(--text); }
+.ped-builder-note    { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+.ped-builder-tray {
+  min-height: 62px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(11, 15, 23, 0.65);
+  border: 1.5px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.ped-b-placeholder { font-size: 12px; color: var(--text-muted); }
+
+.ped-builder-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ped-b-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.ped-b-chip.placed { background: var(--surface-3); border-color: var(--accent); }
+.ped-b-chip.is-used { opacity: 0.28; cursor: default; }
+.ped-b-chip.tone-mid     { border-bottom: 2.5px solid var(--tone-mid); }
+.ped-b-chip.tone-low     { border-bottom: 2.5px solid var(--tone-low); }
+.ped-b-chip.tone-falling { border-bottom: 2.5px solid var(--tone-falling); }
+.ped-b-chip.tone-high    { border-bottom: 2.5px solid var(--tone-high); }
+.ped-b-chip.tone-rising  { border-bottom: 2.5px solid var(--tone-rising); }
+
+.ped-b-rom   { font-size: 14px; font-weight: 700; line-height: 1.15; }
+.ped-b-gloss { font-size: 10px; color: var(--text-secondary); }
+
+.ped-builder-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ped-b-check { margin-left: auto; min-height: 40px; padding: 8px 16px; }
+
+.ped-builder-win {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ped-builder-win-rom { color: var(--text); font-size: 15px; }
+
+/* ---- Animations & Responsive Polish ---- */
+@keyframes pedFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pedShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+.ped-builder-tray.is-shake {
+  border-color: var(--danger);
+  animation: pedShake 0.34s ease;
+}
+
+@media (max-width: 420px) {
+  .ped-syl-cell { min-width: 50px; padding: 5px 6px; }
+  .ped-lego-block { min-width: 54px; padding: 7px 9px 6px; }
+  .ped-tm-grid { gap: 4px; }
+  .ped-tm-top { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ped-syl-cell,
+  .ped-lego-block,
+  .ped-lego-drawer,
+  .ped-duel-choice,
+  .ped-builder-tray.is-shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}

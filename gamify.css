@@ -1,0 +1,1152 @@
+/* ==========================================================================
+   KhrapFlow — Gamification, Habit Ring, 60s Blitz & Bangkok Passport Styles
+   - Matches nocturnal gold/emerald palette in styles.css :root
+   - Fixes missing :root aliases (--surface-elevated, --text-primary)
+   - Harmonizes Tone Gym 5-tone palette with main drill contours
+   - Mobile-first 390x844 & 1440x900 zero-overflow, 44px+ touch targets
+   ========================================================================== */
+
+:root {
+  --surface-elevated: var(--surface-2, #1A2337);
+  --text-primary: var(--text, #F1F5F9);
+}
+
+/* Harmonize Tone Gym contour boxes with unified :root 5-tone palette */
+.tg-contour-box.tone-mid     { background: var(--tone-mid-bg);     color: var(--tone-mid);     border-color: rgba(203, 213, 225, 0.30); }
+.tg-contour-box.tone-low     { background: var(--tone-low-bg);     color: var(--tone-low);     border-color: rgba(56, 189, 248, 0.35); }
+.tg-contour-box.tone-falling { background: var(--tone-falling-bg); color: var(--tone-falling); border-color: rgba(251, 146, 60, 0.38); }
+.tg-contour-box.tone-high    { background: var(--tone-high-bg);    color: var(--tone-high);    border-color: rgba(74, 222, 128, 0.36); }
+.tg-contour-box.tone-rising  { background: var(--tone-rising-bg);  color: var(--tone-rising);  border-color: rgba(192, 132, 252, 0.38); }
+
+/* ==========================================================================
+   Header Streak Flame Button
+   ========================================================================== */
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.streak-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-accent);
+}
+
+.streak-pill.streak-lit {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.2), rgba(251, 146, 60, 0.16));
+  border-color: rgba(251, 146, 60, 0.48);
+  color: #FDE68A;
+  box-shadow: 0 0 14px rgba(251, 146, 60, 0.18);
+}
+
+.streak-pill.streak-at-risk {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+}
+
+.streak-flame-icon {
+  display: inline-block;
+  line-height: 1;
+}
+
+.streak-lit .streak-flame-icon {
+  animation: kfFlamePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes kfFlamePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16) rotate(-4deg); }
+}
+
+/* ==========================================================================
+   Hero Habit HUD (Daily Goal Ring + Rank + Freeze Shield)
+   ========================================================================== */
+
+.habit-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+}
+
+.habit-ring-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.14s ease;
+}
+
+.habit-ring-btn:hover {
+  transform: scale(1.04);
+}
+
+.habit-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.habit-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 4.5;
+}
+
+.habit-ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.habit-ring-btn.ring-closed .habit-ring-fg {
+  stroke: var(--success);
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
+}
+
+.habit-ring-val {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.habit-ring-btn.ring-closed .habit-ring-val {
+  font-size: 16px;
+  color: var(--success);
+}
+
+.habit-rank-btn {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.habit-rank-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.habit-rank-badge {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-xp-text {
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.gamify-xp-bar {
+  height: 5px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gamify-xp-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), #FB923C, var(--success));
+  transition: width 0.4s ease;
+}
+
+.habit-rank-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-shield-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: rgba(96, 165, 250, 0.11);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #BAE6FD;
+  font-size: 12.5px;
+  font-weight: 750;
+  flex-shrink: 0;
+  transition: background 0.14s ease;
+}
+
+.habit-shield-chip:hover {
+  background: rgba(96, 165, 250, 0.2);
+}
+
+/* ==========================================================================
+   Day-0 3-Second Starter Card & Zero-KPI Collapse
+   ========================================================================== */
+
+.day0-card {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(242, 184, 75, 0.11), rgba(52, 211, 153, 0.07));
+  border: 1px solid rgba(242, 184, 75, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day0-eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.day0-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.day0-orb {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #F8CF78, #DF9A26);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px rgba(242, 184, 75, 0.15);
+  transition: transform 0.14s ease;
+}
+
+.day0-orb:hover { transform: scale(1.06); }
+.day0-orb.played { background: linear-gradient(135deg, #34D399, #10B981); color: #052E1E; box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.16); }
+
+.day0-copy { min-width: 0; flex: 1; }
+.day0-rom { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.day0-en { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+
+.day0-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day0-hint { font-size: 12px; color: #FDE68A; font-weight: 600; }
+
+.day0-toggle-stats {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  min-height: 30px;
+}
+
+.kpi-grid.kpi-collapsed-day0 {
+  display: none;
+}
+
+.pill-btn-muted {
+  opacity: 0.62;
+}
+
+/* 60s Blitz Quick Pill */
+.pill-btn-blitz {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.16), rgba(242, 184, 75, 0.12));
+  border-color: rgba(251, 146, 60, 0.42);
+  color: #FFEDD5;
+}
+
+.pill-btn-blitz:hover {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(242, 184, 75, 0.2));
+  border-color: rgba(251, 146, 60, 0.62);
+}
+
+.pill-tag-blitz {
+  background: rgba(251, 146, 60, 0.2);
+  color: #FDBA74;
+}
+
+/* ==========================================================================
+   Daily Mystery Phrase Card
+   ========================================================================== */
+
+.mystery-card {
+  background: linear-gradient(155deg, rgba(167, 139, 250, 0.10), rgba(20, 27, 43, 0.96));
+  border: 1px solid rgba(167, 139, 250, 0.30);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mystery-card.mystery-solved {
+  background: linear-gradient(155deg, rgba(52, 211, 153, 0.08), rgba(20, 27, 43, 0.96));
+  border-color: rgba(52, 211, 153, 0.30);
+}
+
+.mystery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mystery-eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #DDD6FE;
+}
+
+.mystery-solved .mystery-eyebrow {
+  color: var(--success);
+}
+
+.mystery-xp-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+  white-space: nowrap;
+}
+
+.mystery-xp-pill.solved {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.mystery-clue {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.mystery-clue strong {
+  color: var(--text);
+}
+
+.mystery-blur-bar {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.24);
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--accent);
+  text-align: center;
+  filter: blur(6px);
+  user-select: none;
+}
+
+.btn-mystery-reveal {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #F5F3FF;
+  font-size: 13.5px;
+  font-weight: 750;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+
+.btn-mystery-reveal:hover {
+  background: rgba(167, 139, 250, 0.28);
+}
+
+.mystery-reveal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mystery-rom {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.mystery-en {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mystery-gloss, .mystery-tip {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.mystery-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+}
+
+.mystery-solved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mystery-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  font-size: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Session Combo HUD, Floating +XP & Summary Celebration
+   ========================================================================== */
+
+.session-topbar {
+  position: relative;
+}
+
+.combo-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.combo-pill.combo-hot {
+  background: rgba(251, 146, 60, 0.2);
+  border-color: rgba(251, 146, 60, 0.55);
+  color: #FDBA74;
+}
+
+.combo-pill.combo-fire {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.28), rgba(242, 184, 75, 0.28));
+  border-color: #F59E0B;
+  color: #FEF3C7;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+
+.combo-pill.combo-pop {
+  animation: kfComboPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes kfComboPop {
+  0% { transform: scale(0.75); }
+  65% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+#xp-float-anchor {
+  position: absolute;
+  right: 12px;
+  top: 44px;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.gamify-xp-float {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #F5C35E, #34D399);
+  color: #06281E;
+  font-size: 12px;
+  font-weight: 850;
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.32);
+  animation: kfXpRise 1.1s ease-out forwards;
+}
+
+@keyframes kfXpRise {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.85); }
+  18%  { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.96); }
+}
+
+/* Summary Celebration Bonus Box */
+.summary-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gamify-summary-box {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gamify-sum-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gamify-sum-rank {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.gamify-sum-icon { font-size: 22px; line-height: 1; }
+.gamify-sum-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.gamify-sum-sub { font-size: 11.5px; color: var(--text-secondary); }
+
+.gamify-sum-ring-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.gamify-sum-ring-pill.closed {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.gamify-sum-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gamify-sum-chip {
+  font-size: 11.5px;
+  font-weight: 750;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.gamify-sum-chip.xp { background: var(--accent-soft); color: var(--accent); }
+.gamify-sum-chip.combo { background: rgba(251, 146, 60, 0.16); color: #FDBA74; }
+.gamify-sum-chip.ring { background: var(--success-soft); color: var(--success); }
+
+.gamify-sum-ring-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.gamify-mini-ring-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gamify-mini-ring-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.5s ease;
+}
+
+.gamify-mini-ring-fill.closed {
+  background: var(--success);
+}
+
+.gamify-sum-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gamify-stamp-toast {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.22), rgba(52, 211, 153, 0.18));
+  border: 1px solid var(--border-accent);
+  color: #FEF3C7;
+}
+
+/* Confetti Burst */
+.gamify-confetti-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gamify-confetti-piece {
+  position: absolute;
+  top: 12%;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: kfConfettiFall 1.35s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes kfConfettiFall {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), 260px) rotate(var(--rot, 360deg)); }
+}
+
+/* ==========================================================================
+   Bangkok Passport Strip & Full Passport Modal
+   ========================================================================== */
+
+.passport-strip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.passport-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.passport-strip-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.passport-strip-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.passport-mini-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.passport-mini-stamp {
+  flex-shrink: 0;
+  width: 68px;
+  min-height: 62px;
+  padding: 7px 5px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0.58;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.passport-mini-stamp:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+.passport-mini-stamp.tier-bronze {
+  opacity: 0.92;
+  border-style: solid;
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.09);
+}
+
+.passport-mini-stamp.tier-silver {
+  opacity: 0.98;
+  border-style: solid;
+  border-color: rgba(96, 165, 250, 0.48);
+  background: rgba(96, 165, 250, 0.10);
+}
+
+.passport-mini-stamp.tier-gold {
+  opacity: 1;
+  border-style: solid;
+  border-color: rgba(242, 184, 75, 0.65);
+  background: linear-gradient(145deg, rgba(242, 184, 75, 0.18), rgba(52, 211, 153, 0.10));
+}
+
+.pms-icon { font-size: 18px; line-height: 1; }
+.pms-name { font-size: 10px; font-weight: 700; color: var(--text); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pms-tier { font-size: 10px; font-weight: 800; color: var(--accent); }
+
+/* Full Passport Modal */
+.passport-modal-card {
+  max-width: 620px;
+  width: 100%;
+  max-height: 88dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.passport-modal-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.passport-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ph-stat {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.ph-val { display: block; font-size: 15px; font-weight: 800; color: var(--text); }
+.ph-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 650; }
+
+.passport-rank-box {
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.passport-rank-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.passport-rank-row span {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.passport-freeze-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.passport-goal-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.passport-goal-lbl {
+  font-size: 11.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.passport-goal-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.goal-chip {
+  min-height: 44px;
+  padding: 8px 6px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.goal-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+@media (min-width: 560px) {
+  .passport-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.passport-stamp-card {
+  padding: 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.passport-stamp-card.tier-bronze { border-style: solid; border-color: rgba(251, 146, 60, 0.42); background: rgba(251, 146, 60, 0.06); }
+.passport-stamp-card.tier-silver { border-style: solid; border-color: rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.07); }
+.passport-stamp-card.tier-gold   { border-style: solid; border-color: rgba(242, 184, 75, 0.58); background: linear-gradient(155deg, rgba(242, 184, 75, 0.14), rgba(52, 211, 153, 0.07)); }
+
+.psc-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.psc-code { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+
+.psc-tier-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.psc-tier-pill.tier-bronze { background: rgba(251, 146, 60, 0.2); color: #FDBA74; }
+.psc-tier-pill.tier-silver { background: var(--info-soft); color: var(--info); }
+.psc-tier-pill.tier-gold   { background: var(--accent-soft); color: var(--accent); }
+
+.psc-emblem { font-size: 24px; line-height: 1.1; margin-top: 2px; }
+.psc-district { font-size: 13px; font-weight: 800; color: var(--text); }
+.psc-tag { font-size: 11px; color: var(--text-secondary); }
+
+.psc-drill-btn {
+  margin-top: 4px;
+  min-height: 36px;
+  width: 100%;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.psc-drill-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   60-Second Bangkok Blitz Overlay
+   ========================================================================== */
+
+.blitz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: #090D16;
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% -10%, rgba(251, 146, 60, 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 40% at 85% 95%, rgba(242, 184, 75, 0.09), transparent 60%);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blitz-inner {
+  max-width: 640px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.blitz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blitz-brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FDBA74;
+}
+
+.blitz-timer-wrap { flex: 1; }
+.blitz-timer-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.blitz-timer-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #FB923C, #F2B84B);
+  transition: width 0.9s linear;
+}
+
+.blitz-timer-fill.urgent {
+  background: linear-gradient(90deg, #EF4444, #F97316);
+}
+
+.blitz-timer-num {
+  min-width: 44px;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.blitz-timer-num.urgent {
+  color: var(--danger);
+}
+
+.blitz-scorebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.blitz-score-pill, .blitz-combo-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.blitz-score-pill strong { color: var(--text); font-size: 15px; }
+.blitz-combo-pill.hot {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(251, 146, 60, 0.48);
+  color: #FDBA74;
+}
+
+.blitz-card {
+  background: linear-gradient(170deg, #161F33 0%, #101624 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blitz-ready-card, .blitz-done-card {
+  text-align: center;
+  align-items: center;
+  margin: auto 0;
+}
+
+.blitz-hero-bolt {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(242, 184, 75, 0.2));
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.blitz-ready-card h2 { margin: 0; font-size: 21px; line-height: 1.25; }
+.blitz-ready-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); max-width: 440px; }
+
+.blitz-pb-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.blitz-pb-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 6px;
+}
+
+.blitz-pb-val { display: block; font-size: 19px; font-weight: 850; color: var(--accent); }
+.blitz-pb-lbl { font-size: 10.5px; font-weight: 650; color: var(--text-muted); }
+
+.blitz-start-btn {
+  background: linear-gradient(135deg, #FB923C 0%, #F2B84B 100%);
+  color: #1A0E02;
+}
+
+.blitz-keys-hint { font-size: 11.5px; color: var(--text-muted); }
+.blitz-keys-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.blitz-audio-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.blitz-orb {
+  width: 68px;
+  height: 68px;
+}
+
+.blitz-prompt-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.blitz-reveal-rom {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.blitz-pb-banner {
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.25), rgba(52, 211, 153, 0.2));
+  border: 1px solid var(--border-accent);
+  color: #FEF3C7;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+}
+
+.blitz-final-score {
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.blitz-final-lbl {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: -8px;
+}
+
+.blitz-done-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Compact Mobile Polish (390x844) & Reduced Motion Safety
+   ========================================================================== */
+
+@media (max-width: 440px) {
+  .habit-hud { padding: 9px 10px; gap: 9px; }
+  .passport-hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .passport-goal-chips { grid-template-columns: 1fr; }
+  .mystery-actions { grid-template-columns: 1fr; }
+  .blitz-done-actions { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-lit .streak-flame-icon,
+  .combo-pill.combo-pop,
+  .gamify-xp-float,
+  .gamify-confetti-piece {
+    animation: none !important;
+  }
+  .habit-ring-fg,
+  .gamify-xp-fill,
+  .blitz-timer-fill {
+    transition: none !important;
+  }
+}

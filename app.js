@@ -116,6 +116,11 @@
     rainVol: 48,        // 0..100
     oledDim: 72,        // 20..100
     sleepAutoFill: true, // Top up to min 12 phrases from next chapter (covered always first!)
+    sfxEnabled: true,
+    hapticsEnabled: true,
+    dailyGoal: 10,
+    blurMode: 'off',
+    playbackSpeed: 1.0,
   };
 
   const TONE_META = {
@@ -334,6 +339,7 @@
     btnStartDialogue: $('#btn-start-dialogue'),
     btnOpenToneGym: $('#btn-open-tone-gym'),
     btnOpenLiveCall: $('#btn-open-live-call'),
+    btnStartBlitz: $('#btn-start-blitz'),
     toneGymOverlay: $('#tone-gym-overlay'),
     btnCloseToneGym: $('#btn-close-tone-gym'),
     toneGymMasteredPill: $('#tone-gym-mastered-pill'),
@@ -418,6 +424,9 @@
     prefShowThai: $('#pref-show-thai'),
     prefPauseTimer: $('#pref-pause-timer'),
     prefSlowNew: $('#pref-slow-new'),
+    prefSfx: $('#pref-sfx'),
+    prefHaptics: $('#pref-haptics'),
+    prefDailyGoal: $('#pref-daily-goal'),
     cloudSyncCard: $('#cloud-sync-card'),
     gistSyncStatus: $('#gist-sync-status'),
     inputGistToken: $('#input-gist-token'),
@@ -754,7 +763,13 @@
       .join('');
   }
 
-  function renderSyllableStrip(syllables) {
+  function renderSyllableStrip(phraseOrSyllables, opts = {}) {
+    if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderMelodyRibbon === 'function') {
+      return window.KhrapFlowPedagogy.renderMelodyRibbon(phraseOrSyllables, opts);
+    }
+    const syllables = Array.isArray(phraseOrSyllables)
+      ? phraseOrSyllables
+      : (phraseOrSyllables && Array.isArray(phraseOrSyllables.syllables) ? phraseOrSyllables.syllables : []);
     if (!Array.isArray(syllables) || syllables.length === 0) return '';
     return `<div class="tone-strip" aria-label="5-tone syllable contours">
       ${syllables
@@ -1051,9 +1066,14 @@
     const nowIso = now.toISOString();
     const todayKey = localDateKey(now);
 
-    // Update daily streak
+    // Update daily streak (with Streak Freeze protection via KhrapFlowGamify)
     if (prog.last_active_date !== todayKey) {
-      if (prog.last_active_date) {
+      const freezeRes = window.KhrapFlowGamify && typeof window.KhrapFlowGamify.tryConsumeStreakFreeze === 'function'
+        ? window.KhrapFlowGamify.tryConsumeStreakFreeze(prog, todayKey)
+        : null;
+      if (freezeRes && freezeRes.preserved) {
+        prog.streak_days = freezeRes.newStreak;
+      } else if (prog.last_active_date) {
         const prev = new Date(`${prog.last_active_date}T00:00:00`);
         const curr = new Date(`${todayKey}T00:00:00`);
         const diffDays = Math.round((curr - prev) / 86400000);
@@ -1067,6 +1087,12 @@
     if (!prog.daily_counts || typeof prog.daily_counts !== 'object') prog.daily_counts = {};
     if (!isOverride) {
       prog.daily_counts[todayKey] = (Number(prog.daily_counts[todayKey]) || 0) + 1;
+    }
+    if (!Array.isArray(prog.activity_dates)) {
+      prog.activity_dates = Object.keys(prog.daily_counts).filter((k) => (Number(prog.daily_counts[k]) || 0) > 0).sort();
+    }
+    if (!prog.activity_dates.includes(todayKey)) {
+      prog.activity_dates = [...prog.activity_dates, todayKey].sort();
     }
 
     const baseSource = isOverride && baseCardSnapshot !== undefined
@@ -1173,6 +1199,10 @@
     const computed = computeStandaloneStatsAndPreview(curriculum, prog);
     return {
       card_progress: updated,
+      daily_counts: { ...(prog.daily_counts || {}) },
+      streak_days: Number(prog.streak_days) || 0,
+      last_active_date: prog.last_active_date || todayKey,
+      activity_dates: Array.isArray(prog.activity_dates) ? [...prog.activity_dates] : [todayKey],
       stats: computed.stats,
       nightly_preview: computed.nightly_preview,
     };
@@ -1334,6 +1364,17 @@
         sleepAutoFill: Boolean(prefs.sleepAutoFill),
         sleepRainVol: Number(prefs.rainVol) || 48,
         sleepDim: Number(prefs.oledDim) || 72,
+        sfxEnabled: Boolean(prefs.sfxEnabled),
+        hapticsEnabled: Boolean(prefs.hapticsEnabled),
+        dailyGoal: Number(prefs.dailyGoal) || 10,
+        blurMode: prefs.blurMode || 'off',
+        playbackSpeed: Number(prefs.playbackSpeed) || 1.0,
+        ...(window.KhrapFlowGamify && typeof window.KhrapFlowGamify.exportState === 'function'
+          ? { gamify: window.KhrapFlowGamify.exportState() }
+          : {}),
+        ...(window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.exportState === 'function'
+          ? { pedagogy: window.KhrapFlowPedagogy.exportState() }
+          : {}),
       },
     };
   }
@@ -1586,6 +1627,17 @@
           if (typeof rs.sleepAutoFill === 'boolean') prefs.sleepAutoFill = rs.sleepAutoFill;
           if (Number.isFinite(Number(rs.sleepRainVol))) prefs.rainVol = Number(rs.sleepRainVol);
           if (Number.isFinite(Number(rs.sleepDim))) prefs.oledDim = Number(rs.sleepDim);
+          if (typeof rs.sfxEnabled === 'boolean') prefs.sfxEnabled = rs.sfxEnabled;
+          if (typeof rs.hapticsEnabled === 'boolean') prefs.hapticsEnabled = rs.hapticsEnabled;
+          if (Number.isFinite(Number(rs.dailyGoal))) prefs.dailyGoal = Number(rs.dailyGoal);
+          if (typeof rs.blurMode === 'string') prefs.blurMode = rs.blurMode;
+          if (Number.isFinite(Number(rs.playbackSpeed))) prefs.playbackSpeed = Number(rs.playbackSpeed);
+          if (rs.gamify && window.KhrapFlowGamify && typeof window.KhrapFlowGamify.mergeRemoteState === 'function') {
+            window.KhrapFlowGamify.mergeRemoteState(rs.gamify);
+          }
+          if (rs.pedagogy && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.mergeRemoteState === 'function') {
+            window.KhrapFlowPedagogy.mergeRemoteState(rs.pedagogy);
+          }
           savePrefs();
         }
 
@@ -1809,7 +1861,14 @@
       const rest = modPhrases.filter((p) => !weak.includes(p) && !uncovered.includes(p) && !due.includes(p));
       selected = [...weak, ...due, ...uncovered, ...rest].slice(0, limit);
     } else if (mode === 'weak') {
-      selected = phrases.filter((p) => isCardWeak(cardsMap[p.id])).slice(0, limit);
+      const weakPool = phrases.filter((p) => isCardWeak(cardsMap[p.id]));
+      if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.computeTroublemakerScore === 'function') {
+        weakPool.sort((a, b) =>
+          window.KhrapFlowPedagogy.computeTroublemakerScore(b, cardsMap[b.id]) -
+          window.KhrapFlowPedagogy.computeTroublemakerScore(a, cardsMap[a.id])
+        );
+      }
+      selected = weakPool.slice(0, limit);
     } else if (mode === 'dialogue') {
       const withDialogue = phrases.filter((p) => Boolean(p.dialogue_prompt));
       const weak = withDialogue.filter((p) => isCardWeak(cardsMap[p.id]));
@@ -1928,7 +1987,7 @@
     const apiKey = getGeminiKey();
     if (apiKey) {
       const myToken = ++customTtsReqToken;
-      const isFemale = /[ค่ะคะ]|ดิฉัน|หนู/.test(text);
+      const isFemale = /(?:ค่ะ|คะ|นะคะ|ดิฉัน|หนู)/.test(text);
       const activeVar = Math.max(1, Math.min(AUDIO_SPEAKER_VARIANTS, Number(cardState && cardState.voiceVariant) || pickRandomVariant(0)));
       const voicePool = isFemale ? GEMINI_THAI_FEMALE_VARIANTS : GEMINI_THAI_MALE_VARIANTS;
       const voice = voicePool[(activeVar - 1) % voicePool.length] || (isFemale ? GEMINI_THAI_FEMALE_VOICE : GEMINI_THAI_MALE_VOICE);
@@ -2032,12 +2091,21 @@
     }
   }
 
-  function stopAudio() {
+  function stopAudio(opts = {}) {
+    const stopRamp = opts.stopRamp !== false;
     customTtsReqToken += 1;
     shadowActive = false;
     if (shadowTimer) {
       clearTimeout(shadowTimer);
       shadowTimer = null;
+    }
+    if (stopRamp) {
+      if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.stopSpeedRampLoop === 'function') {
+        window.KhrapFlowPedagogy.stopSpeedRampLoop();
+      }
+      if (cardState && cardState.rampStep) {
+        cardState.rampStep = 0;
+      }
     }
     audioEl.onended = null;
     audioEl.onerror = null;
@@ -2057,7 +2125,7 @@
     clearPlayingIndicator();
   }
 
-  function playUrl(url, triggerEl = null, onEnded = null, fallbackThaiText = null, fallbackRate = 0.92, onBlocked = null) {
+  function playUrl(url, triggerEl = null, onEnded = null, fallbackThaiText = null, fallbackRate = 0.92, onBlocked = null, opts = {}) {
     if (!url) {
       if (fallbackThaiText) {
         speakNativeGeminiOrBrowserThai(fallbackThaiText, fallbackRate, triggerEl, onEnded);
@@ -2065,12 +2133,13 @@
       return;
     }
     const resolved = normalizeRelativeUrl(url);
-    stopAudio();
+    stopAudio({ stopRamp: !opts.keepRamp });
     if (triggerEl) {
       activeAudioBtn = triggerEl;
       triggerEl.classList.add('playing');
     }
     audioEl.src = resolved;
+    audioEl.playbackRate = Number(prefs.playbackSpeed) || 1.0;
     audioEl.onended = () => {
       clearPlayingIndicator();
       if (typeof onEnded === 'function') onEnded();
@@ -2080,6 +2149,7 @@
       if (baseFallbackUrl && audioEl.src && !audioEl.dataset.retriedBase) {
         audioEl.dataset.retriedBase = '1';
         audioEl.src = baseFallbackUrl;
+        audioEl.playbackRate = Number(prefs.playbackSpeed) || 1.0;
         const rp = audioEl.play();
         if (rp && typeof rp.catch === 'function') {
           rp.catch(() => {
@@ -2097,6 +2167,9 @@
     };
     delete audioEl.dataset.retriedBase;
     const p = audioEl.play();
+    if (dom.sessionStage && session && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.syncRibbonPlayhead === 'function') {
+      window.KhrapFlowPedagogy.syncRibbonPlayhead(dom.sessionStage, audioEl);
+    }
     if (p && typeof p.catch === 'function') {
       p.catch(() => {
         clearPlayingIndicator();
@@ -2106,6 +2179,39 @@
   }
 
   function startShadowLoop(slowUrl, naturalUrl, triggerEl, fallbackThai = null) {
+    if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.startSpeedRampLoop === 'function') {
+      stopAudio();
+      window.KhrapFlowPedagogy.startSpeedRampLoop({
+        slowUrl: slowUrl || '',
+        natUrl: naturalUrl || '',
+        thai: fallbackThai || '',
+        triggerEl,
+        playFn: (u, el, cb, th, r) => playUrl(u, el, cb, th, r, null, { keepRamp: true }),
+        onStep: (step) => {
+          if (cardState) {
+            cardState.rampStep = step;
+            renderCurrentCard();
+          }
+        },
+        onEchoReady: () => {
+          if (cardState) {
+            cardState.rampStep = 0;
+            renderCurrentCard();
+          }
+          if (prefs.autoRecord && !autoRecordBlockedSession) {
+            startVoiceRecording({ auto: true, promptLabel: '🎙️ Echo aloud now…' });
+          }
+        },
+        onComplete: () => {
+          if (cardState) {
+            cardState.rampStep = 0;
+            renderCurrentCard();
+          }
+        },
+      });
+      return;
+    }
+
     stopAudio();
     shadowActive = true;
     const first = slowUrl || naturalUrl;
@@ -3091,6 +3197,10 @@
       const speechDetected = Boolean(result && result.speech_detected !== false && Number.isFinite(rawScore) && rawScore > 0);
       const targetAttempted = Boolean(speechDetected && result.target_attempted !== false);
 
+      if (speechDetected && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.recordAiCoachSyllables === 'function') {
+        window.KhrapFlowPedagogy.recordAiCoachSyllables(p, result);
+      }
+
       if (!speechDetected) {
         targetCard.voiceDetected = false;
         targetCard.spokeAloud = false;
@@ -3221,7 +3331,7 @@
 
       const cleanPhrases = pack.phrases
         .filter((p) => p && p.english && p.thai && p.romanization)
-        .filter((p) => !/[ค่ะคะ]|ดิฉัน|หนู/.test(p.thai))
+        .filter((p) => !/(?:ค่ะ|คะ|นะคะ|ดิฉัน|หนู)/.test(p.thai))
         .slice(0, 10)
         .map((p, idx) => ({
           id: `${packId}_p${String(idx + 1).padStart(2, '0')}`,
@@ -4126,6 +4236,9 @@
     renderMissionsTab();
     renderSleepTab();
     syncSettingsInputs();
+    if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.renderAll === 'function') {
+      window.KhrapFlowGamify.renderAll(appState);
+    }
   }
 
   function renderHeader() {
@@ -4588,6 +4701,13 @@
     dom.prefShowThai.checked = Boolean(prefs.showThai);
     dom.prefPauseTimer.checked = Boolean(prefs.pauseTimer);
     dom.prefSlowNew.checked = Boolean(prefs.slowNew);
+    if (dom.prefSfx) dom.prefSfx.checked = prefs.sfxEnabled !== false;
+    if (dom.prefHaptics) dom.prefHaptics.checked = prefs.hapticsEnabled !== false;
+    if (dom.prefDailyGoal) dom.prefDailyGoal.value = String(Number(prefs.dailyGoal) || 10);
+    if (window.KhrapFlowSFX) {
+      if (typeof window.KhrapFlowSFX.setEnabled === 'function') window.KhrapFlowSFX.setEnabled(prefs.sfxEnabled !== false);
+      if (typeof window.KhrapFlowSFX.setHaptics === 'function') window.KhrapFlowSFX.setHaptics(prefs.hapticsEnabled !== false);
+    }
     syncSessionAutoRecChip();
 
     const isServer = backendMode === 'server';
@@ -4653,6 +4773,9 @@
       };
       dom.sessionOverlay.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.onSessionStart === 'function') {
+        window.KhrapFlowGamify.onSessionStart();
+      }
       loadCurrentCard();
     } catch (err) {
       showToast(err.message || 'Could not start session.', 'error');
@@ -4763,6 +4886,13 @@
       loggedReview: false,
       autoAdvancing: false,
       baseCardSnapshot: priorCard ? { ...priorCard } : null,
+      // Pedagogy Interactive Scaffolding State
+      revealedBlocks: new Set(),
+      activeLegoIdx: -1,
+      loadingDeepHook: false,
+      peekedFirstBlock: false,
+      showBuilder: false,
+      rampStep: 0,
     };
 
     const pct = Math.round((session.index / total) * 100);
@@ -4851,7 +4981,7 @@
     return Boolean(prefs.showThai);
   }
 
-  function renderSpeechJudgePanel() {
+  function renderSpeechJudgePanel({ hidePrimaryRecord = false } = {}) {
     const hasRec = Boolean(cardState.recordingUrl);
     const st = cardState.speechStatus || { text: '', verdict: null };
     const verdictHtml = st.verdict
@@ -4880,24 +5010,62 @@
       </div>`;
     }
 
-    return `<div class="speech-judge-panel" aria-label="3-tier speech coaching">
-      <div class="speech-tier-row">
-        <button type="button" id="btn-record-voice" class="rec-btn ${isRecording ? 'recording' : ''}">
+    const primaryRecordBtn = !hidePrimaryRecord
+      ? `<button type="button" id="btn-record-voice" class="rec-btn ${isRecording ? 'recording' : ''}">
           <span>${isRecording ? '⏹ Stop' : '🎙️ Record'}</span>
-        </button>
-        ${hasRec ? `
+        </button>`
+      : '';
+
+    const secondaryToolsButtons = `
+      <button type="button" id="btn-mic-check" class="rec-btn ${micListening ? 'recording' : ''}">
+        <span>🗣️ Free th-TH Check</span>
+      </button>
+      <button type="button" id="btn-ai-tone-coach" class="rec-btn ai-coach-btn" ${cardState.aiCoachLoading ? 'disabled' : ''}>
+        <span>✨ AI Tone Coach</span>
+      </button>
+    `;
+
+    const controlsHtml = hasRec
+      ? `<div class="speech-tier-row">
+          ${primaryRecordBtn}
           <button type="button" id="btn-play-my-voice" class="rec-btn">▶ My Voice</button>
           <button type="button" id="btn-ab-compare" class="rec-btn ab-btn">🔁 Native → Me</button>
-        ` : ''}
-        <button type="button" id="btn-mic-check" class="rec-btn ${micListening ? 'recording' : ''}">
-          <span>🗣️ Free th-TH Check</span>
-        </button>
-        <button type="button" id="btn-ai-tone-coach" class="rec-btn ai-coach-btn" ${cardState.aiCoachLoading ? 'disabled' : ''}>
-          <span>✨ AI Tone Coach</span>
-        </button>
-      </div>
+          ${secondaryToolsButtons}
+        </div>`
+      : `${primaryRecordBtn ? `<div class="speech-tier-row">${primaryRecordBtn}</div>` : ''}
+        <details class="speech-tools-details">
+          <summary class="speech-tools-summary">▸ More speech tools (th-TH Check · AI Tone Coach)</summary>
+          <div class="speech-tier-row">${secondaryToolsButtons}</div>
+        </details>`;
+
+    return `<div class="speech-judge-panel" aria-label="3-tier speech coaching">
+      ${controlsHtml}
       <div id="speech-status-line" class="speech-status-line">${verdictHtml}<span>${esc(st.text)}</span></div>
       ${aiBlock}
+    </div>`;
+  }
+
+  function renderPedagogyBlocksHtml(p, showThai) {
+    if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderLegoBlocks === 'function') {
+      return window.KhrapFlowPedagogy.renderLegoBlocks(p, {
+        phraseMap,
+        cardProgressMap: (appState && appState.progress && appState.progress.cards) || {},
+        blurred: prefs.blurMode === 'rom',
+        showThai,
+        revealedBlocks: cardState ? cardState.revealedBlocks : new Set(),
+        activeBlockIdx: (cardState && cardState.activeLegoIdx !== undefined) ? cardState.activeLegoIdx : -1,
+        loadingHook: Boolean(cardState && cardState.loadingDeepHook),
+      });
+    }
+    return `<div class="gloss-tip-grid">
+      ${p.literal_gloss ? `<div class="info-strip">
+        <span class="info-strip-label">Literal Chunks</span>
+        <span class="info-strip-text">${esc(p.literal_gloss)}</span>
+      </div>` : ''}
+      ${p.usage_tip ? `<div class="info-strip tip-strip">
+        <span class="info-strip-label">Bangkok Tip</span>
+        <span class="info-strip-text">${esc(p.usage_tip)}</span>
+      </div>` : ''}
     </div>`;
   }
 
@@ -4909,6 +5077,8 @@
     const ratingCap = ar.rating.charAt(0).toUpperCase() + ar.rating.slice(1);
     const badgePrefix = ar.autoRated ? '⚡ Auto-rated:' : '✓ Updated:';
     const isLastCard = session && session.index >= session.cards.length - 1;
+    const blurRomCls = prefs.blurMode === 'rom' ? ' is-blurred' : '';
+    const blurEnCls = prefs.blurMode === 'en' ? ' is-blurred' : '';
 
     const vNum = Number(cardState.voiceVariant) || 1;
     const audioRow = cardState.drillType !== 'listen_tap'
@@ -4920,6 +5090,10 @@
         </div>`
       : '';
 
+    const rampHtml = (cardState.rampStep > 0 && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderSpeedRampStepper === 'function')
+      ? window.KhrapFlowPedagogy.renderSpeedRampStepper(cardState.rampStep)
+      : '';
+
     const spokeToggle = cardState.drillType !== 'listen_tap'
       ? `<button type="button" id="btn-toggle-spoke" class="spoke-check-pill ${cardState.spokeAloud ? 'checked' : ''}">
           <span>${cardState.spokeAloud ? '✓' : '○'}</span>
@@ -4929,25 +5103,19 @@
 
     return `<div class="reveal-panel">
       ${audioRow}
+      ${rampHtml}
       <div class="reveal-phonetics">
-        <p class="reveal-romanization">${esc(p.romanization)}</p>
-        <p class="reveal-english">${esc(p.english)}</p>
+        <p class="reveal-romanization${blurRomCls}">${esc(p.romanization)}</p>
+        <p class="reveal-english${blurEnCls}">${esc(p.english)}</p>
       </div>
 
-      ${renderSyllableStrip(p.syllables)}
+      ${renderSyllableStrip(p, { aiSyllables: cardState.aiCoachResult && cardState.aiCoachResult.syllables, blurred: prefs.blurMode === 'rom', phraseId: p.id })}
 
       ${cardState.drillType !== 'listen_tap' ? renderSpeechJudgePanel() : ''}
 
-      <div class="gloss-tip-grid">
-        ${p.literal_gloss ? `<div class="info-strip">
-          <span class="info-strip-label">Literal Chunks</span>
-          <span class="info-strip-text">${esc(p.literal_gloss)}</span>
-        </div>` : ''}
-        ${p.usage_tip ? `<div class="info-strip tip-strip">
-          <span class="info-strip-label">Bangkok Tip</span>
-          <span class="info-strip-text">${esc(p.usage_tip)}</span>
-        </div>` : ''}
-      </div>
+      ${renderPedagogyBlocksHtml(p, showThai)}
+
+      ${cardState.showBuilder ? '<div id="ped-builder-slot"></div>' : ''}
 
       <div class="thai-script-footer">
         <button type="button" id="btn-card-thai-toggle" class="thai-script-toggle">
@@ -5022,6 +5190,27 @@
     }
 
     let bodyHtml = '';
+    const cardProg = getCardProgress(p.id);
+    const troublemakerHtml = ((session && session.mode === 'weak') || isCardWeak(cardProg))
+      && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderTroublemakerBadge === 'function'
+      ? window.KhrapFlowPedagogy.renderTroublemakerBadge(p, cardProg)
+      : '';
+    const scaffoldControlsHtml = (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderScaffoldControls === 'function')
+      ? window.KhrapFlowPedagogy.renderScaffoldControls({
+          blurMode: prefs.blurMode || 'off',
+          playbackSpeed: Number(prefs.playbackSpeed) || 1.0,
+          showBuilderBtn: stage >= 2 || revealed,
+          builderActive: Boolean(cardState.showBuilder),
+        })
+      : '';
+    const stage1RampHtml = (stage === 1 && cardState.rampStep > 0 && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderSpeedRampStepper === 'function')
+      ? window.KhrapFlowPedagogy.renderSpeedRampStepper(cardState.rampStep)
+      : '';
+    const stagePeekHintHtml = (!revealed && stage >= 2 && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderStagePeekHint === 'function')
+      ? window.KhrapFlowPedagogy.renderStagePeekHint(p, { peekedFirst: Boolean(cardState.peekedFirstBlock) })
+      : '';
+    const blurRomCls = prefs.blurMode === 'rom' ? ' is-blurred' : '';
+    const blurEnCls = prefs.blurMode === 'en' ? ' is-blurred' : '';
 
     // ---- STAGE 1: LEARN & ECHO (Brand-New Phrase — Never Test Cold!) ----
     if (stage === 1) {
@@ -5081,25 +5270,20 @@
           <button type="button" class="speed-btn" id="btn-cycle-voice" title="Switch Bangkok native speaker (V)">🎲 Voice ${Number(cardState.voiceVariant) || 1}/${AUDIO_SPEAKER_VARIANTS}</button>
         </div>
 
+        ${stage1RampHtml}
+
         <div class="reveal-phonetics">
-          <p class="reveal-romanization">${esc(p.romanization)}</p>
-          <p class="reveal-english">${esc(p.english)}</p>
+          <p class="reveal-romanization${blurRomCls}">${esc(p.romanization)}</p>
+          <p class="reveal-english${blurEnCls}">${esc(p.english)}</p>
         </div>
 
-        ${renderSyllableStrip(p.syllables)}
+        ${renderSyllableStrip(p, { aiSyllables: cardState.aiCoachResult && cardState.aiCoachResult.syllables, blurred: prefs.blurMode === 'rom', phraseId: p.id })}
         ${renderAutoRecIndicator()}
-        ${renderSpeechJudgePanel()}
+        ${renderSpeechJudgePanel({ hidePrimaryRecord: !cardState.loggedReview })}
 
-        <div class="gloss-tip-grid">
-          ${p.literal_gloss ? `<div class="info-strip">
-            <span class="info-strip-label">Literal Chunks</span>
-            <span class="info-strip-text">${esc(p.literal_gloss)}</span>
-          </div>` : ''}
-          ${p.usage_tip ? `<div class="info-strip tip-strip">
-            <span class="info-strip-label">Bangkok Tip</span>
-            <span class="info-strip-text">${esc(p.usage_tip)}</span>
-          </div>` : ''}
-        </div>
+        ${renderPedagogyBlocksHtml(p, showThai)}
+
+        ${cardState.showBuilder ? '<div id="ped-builder-slot"></div>' : ''}
 
         <div class="thai-script-footer">
           <button type="button" id="btn-card-thai-toggle" class="thai-script-toggle">
@@ -5199,6 +5383,8 @@
         </div>
 
         ${stage2ScaffoldHtml}
+        ${stagePeekHintHtml}
+        ${!revealed && cardState.showBuilder ? '<div id="ped-builder-slot"></div>' : ''}
 
         ${!revealed ? `
           ${prefs.pauseTimer ? `<div class="recall-beat">
@@ -5239,6 +5425,8 @@
         </div>
 
         ${stage2ScaffoldHtml}
+        ${stagePeekHintHtml}
+        ${!revealed && cardState.showBuilder ? '<div id="ped-builder-slot"></div>' : ''}
 
         ${!revealed ? `
           ${prefs.pauseTimer ? `<div class="recall-beat">
@@ -5270,9 +5458,23 @@
           </div>
           ${mod ? `<span class="badge-role">${esc(mod.icon || '')} ${esc(mod.title)}</span>` : ''}
         </div>
+        ${troublemakerHtml}
+        ${scaffoldControlsHtml}
         ${bodyHtml}
       </div>
     `;
+
+    if (cardState.showBuilder && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderSentenceBuilder === 'function') {
+      const builderSlot = $('#ped-builder-slot', dom.sessionStage);
+      if (builderSlot) {
+        const modulePhrases = ((appState && appState.curriculum && appState.curriculum.phrases) || [])
+          .filter((x) => x.module_id === p.module_id);
+        window.KhrapFlowPedagogy.renderSentenceBuilder(builderSlot, p, {
+          modulePhrases,
+          playAudioFn: playUrl,
+        });
+      }
+    }
   }
 
   function completeStage1Echo({ manualOffMic = false, advanceAfter = false } = {}) {
@@ -5467,13 +5669,40 @@
       }
 
       if (appState && resp) {
+        if (!appState.progress) appState.progress = { cards: {} };
+        if (!appState.progress.cards) appState.progress.cards = {};
         if (resp.card_progress) {
-          if (!appState.progress) appState.progress = { cards: {} };
-          if (!appState.progress.cards) appState.progress.cards = {};
           appState.progress.cards[phraseId] = resp.card_progress;
+        }
+        const todayKey = localDateKey(new Date());
+        if (resp.daily_counts && typeof resp.daily_counts === 'object') {
+          appState.progress.daily_counts = { ...resp.daily_counts };
+        } else {
+          if (!appState.progress.daily_counts || typeof appState.progress.daily_counts !== 'object') {
+            appState.progress.daily_counts = {};
+          }
+          if (!isOverride) {
+            appState.progress.daily_counts[todayKey] = (Number(appState.progress.daily_counts[todayKey]) || 0) + 1;
+          }
+        }
+        if (Number.isFinite(Number(resp.streak_days))) {
+          appState.progress.streak_days = Number(resp.streak_days);
+        } else if (resp.stats && Number.isFinite(Number(resp.stats.streak_days))) {
+          appState.progress.streak_days = Number(resp.stats.streak_days);
+        }
+        appState.progress.last_active_date = resp.last_active_date || todayKey;
+        if (Array.isArray(resp.activity_dates)) {
+          appState.progress.activity_dates = [...resp.activity_dates];
+        } else {
+          const prevDates = Array.isArray(appState.progress.activity_dates) ? appState.progress.activity_dates : [];
+          if (!prevDates.includes(todayKey)) appState.progress.activity_dates = [...prevDates, todayKey].sort();
         }
         if (resp.stats) appState.stats = resp.stats;
         if (resp.nightly_preview) appState.nightly_preview = resp.nightly_preview;
+      }
+
+      if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.onCardResult === 'function') {
+        window.KhrapFlowGamify.onCardResult(entry, ratingInfo, isOverride);
       }
 
       scheduleGistAutoPush();
@@ -5591,6 +5820,10 @@
           </div>
         </div>
 
+        ${window.KhrapFlowGamify && typeof window.KhrapFlowGamify.renderSummaryBonusHtml === 'function'
+          ? window.KhrapFlowGamify.renderSummaryBonusHtml()
+          : ''}
+
         ${toneWatchlistHtml}
 
         <div class="summary-sleep-note">
@@ -5603,6 +5836,10 @@
         </div>
       </div>
     `;
+
+    if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.onSessionComplete === 'function') {
+      window.KhrapFlowGamify.onSessionComplete();
+    }
   }
 
   // ========================================================================
@@ -5802,23 +6039,21 @@
     dom.liveActiveLifelines.innerHTML = lifelinesHtml;
   }
 
-  function openLiveCallSheet() {
+  function openLiveCallSheet(scenarioIdOrOpts = null) {
     stopAudio();
-    liveCall.open = true;
-    dom.liveCallOverlay.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    dom.liveSetupView.classList.remove('hidden');
-    dom.liveActiveView.classList.add('hidden');
-    dom.liveCallHeaderTitle.textContent = '📞 Live Bangkok Roleplay';
-    dom.liveCallTimer.classList.add('hidden');
-    setLiveStatus('idle', 'Ready');
-    renderLiveSetupView();
+    if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.open === 'function') {
+      window.KhrapFlowCallStudio.open(scenarioIdOrOpts);
+      return;
+    }
+    showToast('AI Bangkok Call Studio is still loading — try again in a moment.', 'info');
   }
 
   function closeLiveCallSheet() {
-    endLiveVoiceCall(false);
-    liveCall.open = false;
-    dom.liveCallOverlay.classList.add('hidden');
+    if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.close === 'function') {
+      window.KhrapFlowCallStudio.close();
+      return;
+    }
+    if (dom.liveCallOverlay) dom.liveCallOverlay.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
@@ -6403,6 +6638,9 @@
     }
     stopMicAnalyzer();
     toneGym.recordingItemId = null;
+    if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.stopMinimalPairDuel === 'function') {
+      window.KhrapFlowPedagogy.stopMinimalPairDuel();
+    }
     stopAudio();
   }
 
@@ -6622,6 +6860,13 @@
             };
           } else {
             const passed = sc >= 7;
+            if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.recordToneOutcome === 'function') {
+              window.KhrapFlowPedagogy.recordToneOutcome({
+                expectedTone: item.tone,
+                heardTone: res.heard_tone || 'unclear',
+                correct: passed,
+              });
+            }
             toneGym.feedbackById[itemId] = {
               state: passed ? 'pass' : 'fix',
               score: sc,
@@ -6705,6 +6950,13 @@
     } else {
       toneGym.quizStreak = 0;
     }
+    if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.recordToneOutcome === 'function') {
+      window.KhrapFlowPedagogy.recordToneOutcome({
+        expectedTone: item.tone,
+        heardTone: chosenTone,
+        correct: isRight,
+      });
+    }
     renderToneGym();
 
     if (isRight) {
@@ -6723,6 +6975,17 @@
 
   function renderToneGym() {
     if (!dom.toneGymStage || !toneGym.open) return;
+
+    if (toneGym.mode === 'duel') {
+      if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderMinimalPairDuel === 'function') {
+        window.KhrapFlowPedagogy.renderMinimalPairDuel(dom.toneGymStage, { playToneClipFn: playToneGymClip });
+      }
+      return;
+    }
+
+    const masteryBarHtml = (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.renderToneMasteryBar === 'function')
+      ? window.KhrapFlowPedagogy.renderToneMasteryBar()
+      : '';
 
     if (toneGym.mode === 'quiz') {
       const item = toneGym.quizItem || TONE_GYM_ITEMS[0];
@@ -6757,6 +7020,7 @@
       ` : '';
 
       dom.toneGymStage.innerHTML = `
+        ${masteryBarHtml}
         <div class="tg-quiz-card">
           <div class="tg-quiz-stats">
             <span>Score: <strong>${toneGym.quizCorrect} / ${toneGym.quizTotal}</strong>${toneGym.quizTotal > 0 ? ` (${acc}%)` : ''}</span>
@@ -6831,6 +7095,7 @@
     }).join('');
 
     dom.toneGymStage.innerHTML = `
+      ${masteryBarHtml}
       <div class="tg-set-chips">${setChipsHtml}</div>
       <div class="tg-ladder-toolbar">
         <p class="tg-set-desc">${esc(curSet.desc)}</p>
@@ -6870,6 +7135,11 @@
     });
     if (dom.toneGymStage) {
       dom.toneGymStage.addEventListener('click', (e) => {
+        const sylToneBtn = e.target.closest('[data-syllable-tone]');
+        if (sylToneBtn && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.playToneGlide === 'function') {
+          window.KhrapFlowPedagogy.playToneGlide(sylToneBtn.dataset.syllableTone, 0.27);
+          return;
+        }
         const setBtn = e.target.closest('[data-tg-set]');
         if (setBtn) {
           stopToneGymPlaybackAndRec();
@@ -6913,27 +7183,16 @@
       });
     }
 
-    dom.btnOpenLiveCall.addEventListener('click', openLiveCallSheet);
-    dom.btnMissionsLiveCall.addEventListener('click', openLiveCallSheet);
+    if (dom.btnOpenLiveCall) dom.btnOpenLiveCall.addEventListener('click', () => openLiveCallSheet());
+    if (dom.btnMissionsLiveCall) dom.btnMissionsLiveCall.addEventListener('click', () => openLiveCallSheet());
+    if (dom.btnStartBlitz) {
+      dom.btnStartBlitz.addEventListener('click', () => {
+        if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.openBlitz === 'function') {
+          window.KhrapFlowGamify.openBlitz();
+        }
+      });
+    }
     dom.kpiSleepCard.addEventListener('click', () => setTab('sleep'));
-
-    // Live Bangkok Roleplay controls
-    dom.btnCloseLiveCall.addEventListener('click', closeLiveCallSheet);
-    dom.btnLiveGotoSettings.addEventListener('click', () => {
-      closeLiveCallSheet();
-      setTab('settings');
-      dom.inputGeminiKey.focus();
-    });
-    dom.liveScenariosGrid.addEventListener('click', (e) => {
-      const card = e.target.closest('[data-live-scenario]');
-      if (!card) return;
-      liveCall.scenarioId = card.dataset.liveScenario;
-      renderLiveSetupView();
-    });
-    dom.btnStartLiveCall.addEventListener('click', startLiveVoiceCall);
-    dom.btnLiveMute.addEventListener('click', toggleLiveMute);
-    dom.btnLiveSlower.addEventListener('click', sendLiveSlowerHint);
-    dom.btnLiveEnd.addEventListener('click', () => endLiveVoiceCall(true));
 
     dom.nextMissionContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-launch-mission]');
@@ -7177,6 +7436,37 @@
       savePrefs();
       scheduleGistAutoPush();
     });
+    if (dom.prefSfx) {
+      dom.prefSfx.addEventListener('change', () => {
+        prefs.sfxEnabled = dom.prefSfx.checked;
+        if (window.KhrapFlowSFX && typeof window.KhrapFlowSFX.setEnabled === 'function') {
+          window.KhrapFlowSFX.setEnabled(prefs.sfxEnabled);
+        }
+        savePrefs();
+        scheduleGistAutoPush();
+      });
+    }
+    if (dom.prefHaptics) {
+      dom.prefHaptics.addEventListener('change', () => {
+        prefs.hapticsEnabled = dom.prefHaptics.checked;
+        if (window.KhrapFlowSFX && typeof window.KhrapFlowSFX.setHaptics === 'function') {
+          window.KhrapFlowSFX.setHaptics(prefs.hapticsEnabled);
+        }
+        savePrefs();
+        scheduleGistAutoPush();
+      });
+    }
+    if (dom.prefDailyGoal) {
+      dom.prefDailyGoal.addEventListener('change', () => {
+        const goal = Number(dom.prefDailyGoal.value) || 10;
+        prefs.dailyGoal = goal;
+        savePrefs();
+        if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.setDailyGoal === 'function') {
+          window.KhrapFlowGamify.setDailyGoal(goal);
+        }
+        scheduleGistAutoPush();
+      });
+    }
 
     dom.btnToggleKeyVis.addEventListener('click', () => {
       const isPwd = dom.inputGeminiKey.type === 'password';
@@ -7188,6 +7478,9 @@
       const val = dom.inputGeminiKey.value.trim();
       setGeminiKey(val);
       syncSettingsInputs();
+      if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.refreshKeyState === 'function') {
+        window.KhrapFlowCallStudio.refreshKeyState();
+      }
       const fbSynced = window.KhrapFlowFirebase && window.KhrapFlowFirebase.getStatus().signedIn;
       if (fbSynced) window.KhrapFlowFirebase.syncGeminiKey(val);
       showToast(
@@ -7202,6 +7495,9 @@
       setGeminiKey('');
       dom.inputGeminiKey.value = '';
       syncSettingsInputs();
+      if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.refreshKeyState === 'function') {
+        window.KhrapFlowCallStudio.refreshKeyState();
+      }
       if (window.KhrapFlowFirebase && window.KhrapFlowFirebase.getStatus().signedIn) {
         window.KhrapFlowFirebase.syncGeminiKey('');
       }
@@ -7241,6 +7537,35 @@
     }
 
     dom.sessionStage.addEventListener('click', (e) => {
+      if (window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.handleInteraction === 'function') {
+        const handled = window.KhrapFlowPedagogy.handleInteraction(e, {
+          phrase: cardState && cardState.card && cardState.card.phrase,
+          cardState,
+          phraseMap,
+          cardProgressMap: (appState && appState.progress && appState.progress.cards) || {},
+          onReRender: renderCurrentCard,
+          onBlurModeChange: (m) => {
+            prefs.blurMode = m;
+            savePrefs();
+            renderCurrentCard();
+          },
+          onSpeedChange: (r) => {
+            prefs.playbackSpeed = r;
+            savePrefs();
+            renderCurrentCard();
+          },
+          onToggleBuilder: () => {
+            if (cardState) {
+              cardState.showBuilder = !cardState.showBuilder;
+              renderCurrentCard();
+            }
+          },
+          onPlayQuickAudio: (u, b, th) => playUrl(u, b, null, th, 0.94),
+          callGeminiInteractionJson,
+        });
+        if (handled) return;
+      }
+
       const target = e.target;
 
       const choiceBtn = target.closest('[data-choice-idx]');
@@ -7411,7 +7736,7 @@
         if (e.key === 'Escape') closeToneGym();
         return;
       }
-      if (liveCall.open) {
+      if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.isOpen === 'function' && window.KhrapFlowCallStudio.isOpen()) {
         if (e.key === 'Escape') closeLiveCallSheet();
         return;
       }
@@ -7514,7 +7839,8 @@
       let swReloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController || swReloading) return;
-        if (session || sleepCtx.active || liveCall.active || toneGym.open) return;
+        const callActive = Boolean(window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.isActive === 'function' && window.KhrapFlowCallStudio.isActive());
+        if (session || sleepCtx.active || callActive || toneGym.open) return;
         swReloading = true;
         window.location.reload();
       });
@@ -7543,6 +7869,10 @@
       await refreshState();
     }
 
+    if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.init === 'function') {
+      window.KhrapFlowGamify.init(appState);
+    }
+
     // Automatic startup Cloud Sync pull & smart-merge when configured
     if (getGistToken() && getGistId()) {
       gistPullAndMerge(true);
@@ -7551,13 +7881,168 @@
     }
   }
 
-  // Expose clean bridge for ./firebase-sync.js (ES module)
+  // Expose unified bridge for firebase-sync.js, gamify.js, pedagogy.js, and ai-call-studio.js
   window.__khrapflowBridge = {
     buildLocalPayload: () => buildGistPayload(),
+    getAppState: () => appState,
+    getCurriculum: () => (appState && appState.curriculum) || null,
+    getProgress: () => (appState && appState.progress) || loadStandaloneProgress(),
+    getCoveredPhrases: () => getCoveredAndCorePhrases().covered,
     getGeminiKey: () => getGeminiKey(),
+    setGeminiKey: (keyVal) => {
+      setGeminiKey(keyVal || '');
+      syncSettingsInputs();
+      if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.refreshKeyState === 'function') {
+        window.KhrapFlowCallStudio.refreshKeyState();
+      }
+    },
     applyRemoteGeminiKey: (keyVal) => {
       setGeminiKey(keyVal || '');
       syncSettingsInputs();
+      if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.refreshKeyState === 'function') {
+        window.KhrapFlowCallStudio.refreshKeyState();
+      }
+    },
+    callGeminiInteractionJson: (opts) => callGeminiInteractionJson(opts),
+    playAudioUrl: (url, el = null, cb = null, fallbackThai = null, rate = 0.92) => playUrl(url, el, cb, fallbackThai, rate),
+    playUrl: (url, el = null, cb = null, fallbackThai = null, rate = 0.92) => playUrl(url, el, cb, fallbackThai, rate),
+    stopAudio: () => stopAudio(),
+    applyVariantToAudioUrl: (url, v = 1) => applyVariantToAudioUrl(url, v),
+    speakNativeThai: (text, rate = 0.92, el = null, cb = null) => speakNativeGeminiOrBrowserThai(text, rate, el, cb),
+    startSession: (mode, moduleId = null, limit = 12) => startSession(mode, moduleId, limit),
+    applyStandaloneReview: (phraseId, rating, drillTypeOrMeta = 'speak_recall', spokeAloud = true, telemetry = {}) => {
+      let dt = 'speak_recall';
+      let spoke = Boolean(spokeAloud);
+      let tel = telemetry || {};
+      if (drillTypeOrMeta && typeof drillTypeOrMeta === 'object') {
+        dt = drillTypeOrMeta.drillType || 'speak_recall';
+        spoke = drillTypeOrMeta.spokeAloud !== false;
+        tel = {
+          ...tel,
+          last_auto_reason: drillTypeOrMeta.reason || tel.last_auto_reason || '',
+        };
+      } else if (typeof drillTypeOrMeta === 'string') {
+        dt = drillTypeOrMeta;
+      }
+      const resp = applyStandaloneReview(phraseId, rating, dt, spoke, tel);
+      if (appState && resp) {
+        if (!appState.progress) appState.progress = { cards: {} };
+        if (!appState.progress.cards) appState.progress.cards = {};
+        if (resp.card_progress) {
+          appState.progress.cards[phraseId] = resp.card_progress;
+        }
+        if (resp.daily_counts && typeof resp.daily_counts === 'object') {
+          appState.progress.daily_counts = { ...resp.daily_counts };
+        }
+        if (Number.isFinite(Number(resp.streak_days))) {
+          appState.progress.streak_days = Number(resp.streak_days);
+        }
+        if (resp.last_active_date) {
+          appState.progress.last_active_date = resp.last_active_date;
+        }
+        if (Array.isArray(resp.activity_dates)) {
+          appState.progress.activity_dates = [...resp.activity_dates];
+        }
+        if (resp.stats) appState.stats = resp.stats;
+        if (resp.nightly_preview) appState.nightly_preview = resp.nightly_preview;
+      }
+      scheduleGistAutoPush();
+      return resp;
+    },
+    saveCallPhrasesToDeck: (phrases) => {
+      const FEMALE_GUARD = /(?:ค่ะ|คะ|นะคะ|ดิฉัน|หนู)/;
+      const ASCII_GUARD = /[A-Za-z0-9]/;
+      const valid = [];
+      for (const p of phrases || []) {
+        const thai = String((p && p.thai) || '').trim();
+        const rom = String((p && p.romanization) || '').trim();
+        const en = String((p && p.english) || '').trim();
+        if (!thai || !rom || !en) continue;
+        if (FEMALE_GUARD.test(thai) || ASCII_GUARD.test(thai)) continue;
+        valid.push({
+          thai,
+          romanization: rom,
+          english: en,
+          literal_gloss: String(p.literal_gloss || '').trim(),
+          usage_tip: String(p.usage_tip || 'Saved from AI Bangkok Call Studio').trim(),
+          syllables: Array.isArray(p.syllables)
+            ? p.syllables.map((s) => ({ text: String(s.text || '').trim(), tone: normalizeTone(s.tone) }))
+            : [],
+        });
+      }
+      if (valid.length === 0) return 0;
+
+      const custom = loadCustomMissions();
+      const modId = 'custom_ai_calls';
+      if (!custom.modules.some((m) => m.id === modId)) {
+        custom.modules.push({
+          id: modId,
+          order: 99,
+          track: 'core',
+          title: 'Saved from AI Calls',
+          subtitle: 'Phrases you captured during live Bangkok roleplay calls',
+          icon: '📞',
+          is_custom: true,
+        });
+      }
+      let added = 0;
+      for (const p of valid) {
+        if (custom.phrases.some((ex) => ex.module_id === modId && ex.thai === p.thai)) continue;
+        custom.phrases.push({
+          id: `${modId}_${Date.now().toString(36)}_${added}`,
+          module_id: modId,
+          track: 'core',
+          difficulty: 2,
+          english: p.english,
+          thai: p.thai,
+          romanization: p.romanization,
+          syllables: p.syllables,
+          literal_gloss: p.literal_gloss,
+          usage_tip: p.usage_tip,
+          distractors_en: ['Thank you very much.', 'It is okay, no problem.', 'Excuse me, please.'],
+          dialogue_prompt: null,
+          is_custom: true,
+        });
+        added += 1;
+      }
+      saveCustomMissions(custom);
+      refreshState(true);
+      scheduleGistAutoPush();
+      return added;
+    },
+    creditCallActivity: (turns = 1) => {
+      const count = Math.max(1, Math.min(20, Math.round(Number(turns) || 1)));
+      const prog = loadStandaloneProgress();
+      const todayKey = localDateKey(new Date());
+      if (prog.last_active_date !== todayKey) {
+        const freezeRes = window.KhrapFlowGamify && typeof window.KhrapFlowGamify.tryConsumeStreakFreeze === 'function'
+          ? window.KhrapFlowGamify.tryConsumeStreakFreeze(prog, todayKey)
+          : null;
+        if (freezeRes && freezeRes.preserved) {
+          prog.streak_days = freezeRes.newStreak;
+        } else if (prog.last_active_date) {
+          const prev = new Date(`${prog.last_active_date}T00:00:00`);
+          const curr = new Date(`${todayKey}T00:00:00`);
+          const diffDays = Math.round((curr - prev) / 86400000);
+          prog.streak_days = diffDays === 1 ? (prog.streak_days || 0) + 1 : 1;
+        } else {
+          prog.streak_days = 1;
+        }
+        prog.last_active_date = todayKey;
+      }
+      if (!prog.daily_counts || typeof prog.daily_counts !== 'object') prog.daily_counts = {};
+      prog.daily_counts[todayKey] = (Number(prog.daily_counts[todayKey]) || 0) + count;
+      saveStandaloneProgress(prog);
+      refreshState(true);
+      scheduleGistAutoPush();
+    },
+    refreshState: (silent = true) => refreshState(Boolean(silent)),
+    scheduleGistAutoPush: () => scheduleGistAutoPush(),
+    openCallStudio: (scenarioIdOrOpts = null) => openLiveCallSheet(scenarioIdOrOpts),
+    openSettingsKeyFocus: () => {
+      closeLiveCallSheet();
+      setTab('settings');
+      if (dom.inputGeminiKey) dom.inputGeminiKey.focus();
     },
     applyRemoteState: async (remoteParsed) => {
       if (!remoteParsed || typeof remoteParsed !== 'object') return { localHadNewer: false };
@@ -7586,6 +8071,17 @@
         if (typeof rs.sleepAutoFill === 'boolean') prefs.sleepAutoFill = rs.sleepAutoFill;
         if (Number.isFinite(Number(rs.sleepRainVol))) prefs.rainVol = Number(rs.sleepRainVol);
         if (Number.isFinite(Number(rs.sleepDim))) prefs.oledDim = Number(rs.sleepDim);
+        if (typeof rs.sfxEnabled === 'boolean') prefs.sfxEnabled = rs.sfxEnabled;
+        if (typeof rs.hapticsEnabled === 'boolean') prefs.hapticsEnabled = rs.hapticsEnabled;
+        if (Number.isFinite(Number(rs.dailyGoal))) prefs.dailyGoal = Number(rs.dailyGoal);
+        if (typeof rs.blurMode === 'string') prefs.blurMode = rs.blurMode;
+        if (Number.isFinite(Number(rs.playbackSpeed))) prefs.playbackSpeed = Number(rs.playbackSpeed);
+        if (rs.gamify && window.KhrapFlowGamify && typeof window.KhrapFlowGamify.mergeRemoteState === 'function') {
+          window.KhrapFlowGamify.mergeRemoteState(rs.gamify);
+        }
+        if (rs.pedagogy && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.mergeRemoteState === 'function') {
+          window.KhrapFlowPedagogy.mergeRemoteState(rs.pedagogy);
+        }
         savePrefs();
       }
       await refreshState(true);
