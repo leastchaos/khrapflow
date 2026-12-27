@@ -1660,10 +1660,17 @@
   function handleInteraction(event, ctx = {}) {
     const target = event && event.target;
     if (!target || typeof target.closest !== 'function') return false;
+    const isRec = Boolean(ctx.isRecording);
+    const guardRec = (muteMs = 550) => {
+      if (isRec && typeof ctx.onUiHintDuringRec === 'function') {
+        ctx.onUiHintDuringRec(muteMs);
+      }
+    };
 
     // 1. Tap individual syllable pill -> play pitch contour glide
     const sylBtn = target.closest('[data-syllable-tone]');
     if (sylBtn) {
+      if (isRec) guardRec(650);
       playToneGlide(sylBtn.dataset.syllableTone, 0.27);
       sylBtn.classList.add('is-pulsing');
       setTimeout(() => sylBtn.classList.remove('is-pulsing'), 300);
@@ -1678,6 +1685,7 @@
       if (!syls.length && ribbon && ribbon.dataset.syllablesJson) {
         try { syls = JSON.parse(ribbon.dataset.syllablesJson); } catch {}
       }
+      if (isRec) guardRec(Math.max(900, (syls.length || 3) * 320 + 450));
       playPhraseMelodySweep(syls, ribbon);
       return true;
     }
@@ -1693,9 +1701,10 @@
     }
 
     // 4. Tap Lego Block -> Peek if blurred, toggle inline insight drawer
-    const legoBtn = target.closest('[data-lego-idx]');
+    const legoBtn = target.closest('[data-lego-idx], [data-peek-block]');
     if (legoBtn) {
-      const idx = Number(legoBtn.dataset.legoIdx);
+      if (isRec) guardRec(550);
+      const idx = Number(legoBtn.dataset.legoIdx ?? legoBtn.dataset.peekBlock);
       const cs = ctx.cardState;
       if (cs) {
         if (!(cs.revealedBlocks instanceof Set)) cs.revealedBlocks = new Set();
@@ -1707,7 +1716,7 @@
           cs.activeLegoIdx = cs.activeLegoIdx === idx ? -1 : idx;
         }
       }
-      if (ctx.phrase) {
+      if (!isRec && ctx.phrase) {
         const blocks = parsePhraseBlocks(ctx.phrase);
         if (blocks[idx]) playToneGlide(blocks[idx].primaryTone, 0.22);
       }
@@ -1718,6 +1727,7 @@
     // 5. Tap "✨ Memory Hook" -> fetch & cache Gemini Fast AI (or offline) hook
     const hookBtn = target.closest('[data-ped-deep-hook]');
     if (hookBtn && ctx.phrase) {
+      if (isRec) guardRec(550);
       const cs = ctx.cardState;
       if (cs) cs.loadingDeepHook = true;
       if (typeof ctx.onReRender === 'function') ctx.onReRender();
@@ -1743,8 +1753,9 @@
 
     // 7. Progressive Stage 2/3 "Peek 1st Block" (soft hint — zero penalty)
     if (target.closest('[data-peek-first-block]')) {
+      if (isRec) guardRec(550);
       if (ctx.cardState) ctx.cardState.peekedFirstBlock = true;
-      if (ctx.phrase) {
+      if (!isRec && ctx.phrase) {
         const blks = parsePhraseBlocks(ctx.phrase);
         if (blks[0]) playToneGlide(blks[0].primaryTone, 0.24);
       }
@@ -1756,6 +1767,7 @@
     // 8. Blur Mode chip (`Clear | Blur Rom | Blur En`)
     const blurBtn = target.closest('[data-blur-mode]');
     if (blurBtn) {
+      if (isRec) guardRec(550);
       const mode = blurBtn.dataset.blurMode || 'off';
       if (ctx.cardState) ctx.cardState.revealedBlocks = new Set();
       if (typeof ctx.onBlurModeChange === 'function') ctx.onBlurModeChange(mode);
@@ -1765,6 +1777,7 @@
     // 9. Audio Speed cycle chip (`0.75x / 0.9x / 1.0x`)
     const speedBtn = target.closest('[data-speed-rate]');
     if (speedBtn) {
+      if (isRec) guardRec(550);
       const next = nextPlaybackSpeed(speedBtn.dataset.speedRate);
       if (typeof ctx.onSpeedChange === 'function') ctx.onSpeedChange(next);
       return true;
@@ -1772,6 +1785,7 @@
 
     // 10. Toggle inline Lego Sentence Builder
     if (target.closest('[data-toggle-builder]')) {
+      if (isRec) guardRec(550);
       if (typeof ctx.onToggleBuilder === 'function') ctx.onToggleBuilder();
       return true;
     }

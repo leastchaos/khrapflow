@@ -288,6 +288,7 @@
   let recNoiseFloor = 0.006;
   let recLastSpeechTs = 0;
   let recPeakRms = 0;
+  let recVadIgnoreUntilTs = 0;
   let autoRecTimer = null;
   let autoRecToken = 0;
   let autoAdvanceTimer = null;
@@ -2397,6 +2398,7 @@
     recNoiseFloor = 0.005;
     recLastSpeechTs = 0;
     recPeakRms = 0;
+    recVadIgnoreUntilTs = 0;
 
     if (!stream) return;
     const ctx = warmMicAudioContext();
@@ -2413,7 +2415,23 @@
     }
   }
 
+  function guardRecordingForUiHint(muteMs = 550) {
+    if (!isRecording) return;
+    const now = Date.now();
+    recVadIgnoreUntilTs = Math.max(recVadIgnoreUntilTs, now + Math.max(250, Number(muteMs) || 550));
+    if (!recHadSpeech || (recSpeechFrames <= 2 && now - recLastSpeechTs < 400)) {
+      recHadSpeech = false;
+      recSpeechFrames = 0;
+      recLastSpeechTs = 0;
+      recStartTs = now;
+      if (cardState && cardState.autoRecState === 'hearing') {
+        cardState.autoRecState = 'listening';
+      }
+    }
+  }
+
   function sampleMicVoiceActivity() {
+    if (Date.now() < recVadIgnoreUntilTs) return false;
     if (!recAnalyser || !recPcmBuf || !recAudioCtx || recAudioCtx.state !== 'running') {
       return false;
     }
@@ -7630,18 +7648,27 @@
           cardState,
           phraseMap,
           cardProgressMap: (appState && appState.progress && appState.progress.cards) || {},
+          isRecording,
+          onUiHintDuringRec: guardRecordingForUiHint,
+          onPeekFirstBlock: () => {
+            guardRecordingForUiHint(550);
+            renderCurrentCard();
+          },
           onReRender: renderCurrentCard,
           onBlurModeChange: (m) => {
+            guardRecordingForUiHint(550);
             prefs.blurMode = m;
             savePrefs();
             renderCurrentCard();
           },
           onSpeedChange: (r) => {
+            guardRecordingForUiHint(550);
             prefs.playbackSpeed = r;
             savePrefs();
             renderCurrentCard();
           },
           onToggleBuilder: () => {
+            guardRecordingForUiHint(550);
             if (cardState) {
               cardState.showBuilder = !cardState.showBuilder;
               renderCurrentCard();
@@ -7686,6 +7713,7 @@
       }
 
       if (target.closest('#btn-show-phonetics-hint')) {
+        guardRecordingForUiHint(550);
         if (cardState) {
           cardState.showPhoneticsHint = true;
           cardState.hintUsed = true;
@@ -7695,6 +7723,7 @@
       }
 
       if (target.closest('#btn-toggle-stage3-transcript')) {
+        guardRecordingForUiHint(550);
         if (cardState) {
           cardState.showStage3LocalText = true;
           cardState.hintUsed = true;
