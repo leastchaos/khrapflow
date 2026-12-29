@@ -1763,5 +1763,6905 @@
         }
       ]
     }
+  ],
+  "flow_songs": [
+    {
+      "id": "flow_m01",
+      "module_id": "m01",
+      "type": "flow_song",
+      "title": "LESSON 1 · MALE REFLEXES",
+      "anchor_thai": "ครับ",
+      "anchor_rom": "khráp",
+      "anchor_en": "MALE POLITE REFLEX",
+      "pattern_formula": "ผม (I) + [phrase] + หน่อย / นะ + ครับ = Smooth Male Bangkok Thai",
+      "tagline": "Master ผม, ครับ, หน่อยครับ & นะครับ on a 108 BPM Bangkok hip-hop groove.",
+      "accent": "#F2B84B",
+      "audio_url": "./audio/songs/flow/m01_song.mp3",
+      "duration_ms": 79099,
+      "bpm": 108,
+      "style_label": "Bangkok Hip-Hop / R&B Groove",
+      "lines": [
+        {
+          "id": "flow_m01_l01",
+          "phrase_id": "m01_p01",
+          "section": "[Verse 1]",
+          "en": "Hello.",
+          "thai": "สวัสดีครับ",
+          "rom": "sà-wàt-dii khráp",
+          "lyric_hook": "Step in Bangkok, keep it smooth, start it right — สวัสดีครับ — hello, day or night!",
+          "start_ms": 4640,
+          "end_ms": 9160,
+          "syllables": [
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "wàt",
+              "tone": "low"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l02",
+          "phrase_id": "m01_p02",
+          "section": "[Verse 1]",
+          "en": "Thank you very much.",
+          "thai": "ขอบคุณมากครับ",
+          "rom": "khàwp-khun mâak khráp",
+          "lyric_hook": "Coffee on the table, smile right back — ขอบคุณมากครับ — thank you so much for that!",
+          "start_ms": 9160,
+          "end_ms": 13600,
+          "syllables": [
+            {
+              "text": "khàwp",
+              "tone": "low"
+            },
+            {
+              "text": "khun",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l03",
+          "phrase_id": "m01_p03",
+          "section": "[Verse 1]",
+          "en": "It's okay, no problem.",
+          "thai": "ไม่เป็นไรครับ",
+          "rom": "mâi pen rai khráp",
+          "lyric_hook": "Wait a little longer? Keep the vibe light — ไม่เป็นไรครับ — no problem, it's alright!",
+          "start_ms": 13600,
+          "end_ms": 17960,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l04",
+          "phrase_id": "m01_p04",
+          "section": "[Verse 1]",
+          "en": "Excuse me, or I'm sorry.",
+          "thai": "ขอโทษครับ",
+          "rom": "khǎw-thôot khráp",
+          "lyric_hook": "Need to pass or say sorry? Never lose your cool — ขอโทษครับ — excuse me, sorry, golden rule!",
+          "start_ms": 17960,
+          "end_ms": 22520,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "thôot",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l05",
+          "phrase_id": "m01_p05",
+          "section": "[Chorus]",
+          "en": "Yes, sure.",
+          "thai": "ได้ครับ",
+          "rom": "dâi khráp",
+          "lyric_hook": "Ready to roll? Say yes or say you can't — ได้ครับ — yes, sure!",
+          "start_ms": 22520,
+          "end_ms": 28060,
+          "syllables": [
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l06",
+          "phrase_id": "m01_p06",
+          "section": "[Chorus]",
+          "en": "No, I can't.",
+          "thai": "ไม่ได้ครับ",
+          "rom": "mâi dâi khráp",
+          "lyric_hook": "ไม่ได้ครับ — no, I can't!",
+          "start_ms": 28060,
+          "end_ms": 29360,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l07",
+          "phrase_id": "m01_p07",
+          "section": "[Chorus]",
+          "en": "Yes, that's right.",
+          "thai": "ใช่ครับ",
+          "rom": "châi khráp",
+          "lyric_hook": "Check the facts quick, keep your answers tight — ใช่ครับ — yes, that's right!",
+          "start_ms": 29360,
+          "end_ms": 33100,
+          "syllables": [
+            {
+              "text": "châi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l08",
+          "phrase_id": "m01_p08",
+          "section": "[Chorus]",
+          "en": "No, that's not right.",
+          "thai": "ไม่ใช่ครับ",
+          "rom": "mâi châi khráp",
+          "lyric_hook": "ไม่ใช่ครับ — no, not right!",
+          "start_ms": 33100,
+          "end_ms": 35300,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "châi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l09",
+          "phrase_id": "",
+          "section": "[Chorus]",
+          "en": "I (male) · polite male ending",
+          "thai": "ผม · ครับ",
+          "rom": "phǒm · khráp",
+          "lyric_hook": "ผม is I, ครับ keeps it polite, Bangkok reflexes locked in day and night!",
+          "start_ms": 35300,
+          "end_ms": 40540,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l10",
+          "phrase_id": "m01_p09",
+          "section": "[Verse 2]",
+          "en": "I understand now.",
+          "thai": "เข้าใจแล้วครับ",
+          "rom": "khâo-jai láew khráp",
+          "lyric_hook": "Got the street map, now it clicks in your mind — เข้าใจแล้วครับ — I understand, every sign!",
+          "start_ms": 40540,
+          "end_ms": 44800,
+          "syllables": [
+            {
+              "text": "khâo",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l11",
+          "phrase_id": "m01_p10",
+          "section": "[Verse 2]",
+          "en": "I don't understand.",
+          "thai": "ผมไม่เข้าใจครับ",
+          "rom": "phǒm mâi khâo-jai khráp",
+          "lyric_hook": "Lost in the talk? Stay calm, don't stress — ผมไม่เข้าใจครับ — I don't understand, no guess!",
+          "start_ms": 44800,
+          "end_ms": 49160,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "khâo",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l12",
+          "phrase_id": "m01_p11",
+          "section": "[Verse 2]",
+          "en": "Could you speak a little slower?",
+          "thai": "พูดช้าๆ หน่อยได้ไหมครับ",
+          "rom": "phûut cháa-cháa nòi dâi mái khráp",
+          "lyric_hook": "Talking too fast? Drop หน่อย, slow the pace — พูดช้าๆ หน่อยได้ไหมครับ — slower please, with grace!",
+          "start_ms": 49160,
+          "end_ms": 53680,
+          "syllables": [
+            {
+              "text": "phûut",
+              "tone": "falling"
+            },
+            {
+              "text": "cháa",
+              "tone": "high"
+            },
+            {
+              "text": "cháa",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l13",
+          "phrase_id": "m01_p12",
+          "section": "[Verse 2]",
+          "en": "Could you say that again?",
+          "thai": "พูดอีกครั้งได้ไหมครับ",
+          "rom": "phûut ìik khráng dâi mái khráp",
+          "lyric_hook": "Loud night market, missed a word in the crowd — พูดอีกครั้งได้ไหมครับ — say it again out loud!",
+          "start_ms": 53680,
+          "end_ms": 58020,
+          "syllables": [
+            {
+              "text": "phûut",
+              "tone": "falling"
+            },
+            {
+              "text": "ìik",
+              "tone": "low"
+            },
+            {
+              "text": "khráng",
+              "tone": "high"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l14",
+          "phrase_id": "m01_p13",
+          "section": "[Outro]",
+          "en": "Excuse me, coming through.",
+          "thai": "ขอทางหน่อยครับ",
+          "rom": "khǎw thaang nòi khráp",
+          "lyric_hook": "Skytrain packed tight, need a lane to slide through — ขอทางหน่อยครับ — coming through, smooth and true!",
+          "start_ms": 58020,
+          "end_ms": 62720,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l15",
+          "phrase_id": "m01_p14",
+          "section": "[Outro]",
+          "en": "Just a moment, please.",
+          "thai": "รอสักครู่นะครับ",
+          "rom": "raw sàk-khrûu ná khráp",
+          "lyric_hook": "Grab is outside, give me one chill beat — รอสักครู่นะครับ — just a moment, nice and neat!",
+          "start_ms": 62720,
+          "end_ms": 66920,
+          "syllables": [
+            {
+              "text": "raw",
+              "tone": "mid"
+            },
+            {
+              "text": "sàk",
+              "tone": "low"
+            },
+            {
+              "text": "khrûu",
+              "tone": "falling"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l16",
+          "phrase_id": "m01_p15",
+          "section": "[Outro]",
+          "en": "Could you help me out a bit?",
+          "thai": "ช่วยผมหน่อยได้ไหมครับ",
+          "rom": "chûai phǒm nòi dâi mái khráp",
+          "lyric_hook": "Need a quick hand? Ask warm, stay legit — ช่วยผมหน่อยได้ไหมครับ — help me out a bit!",
+          "start_ms": 66920,
+          "end_ms": 71320,
+          "syllables": [
+            {
+              "text": "chûai",
+              "tone": "falling"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m01_l17",
+          "phrase_id": "",
+          "section": "[Outro]",
+          "en": "Polite male Thai softeners every day",
+          "thai": "หน่อยครับ · นะครับ · ผม · ครับ",
+          "rom": "nòi khráp · ná khráp · phǒm · khráp",
+          "lyric_hook": "หน่อยครับ, นะครับ, ผม and ครับ every day, KhrapFlow Bangkok — speak the male Thai way!",
+          "start_ms": 71320,
+          "end_ms": 75820,
+          "syllables": [
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m02",
+      "module_id": "m02",
+      "type": "flow_song",
+      "title": "LESSON 2 · AIRPORT & HOTEL",
+      "anchor_thai": "ขอเช็กอิน",
+      "anchor_rom": "khǎw chék-in",
+      "anchor_en": "ARRIVAL & CHECK-IN",
+      "pattern_formula": "ผมพักที่... / ขอ...หน่อยครับ / ...ได้ไหมครับ = Smooth Arrival Thai",
+      "tagline": "Breeze through Suvarnabhumi, SIM cards, luggage & hotel desks at 112 BPM.",
+      "accent": "#60A5FA",
+      "audio_url": "./audio/songs/flow/m02_song.mp3",
+      "duration_ms": 85342,
+      "bpm": 112,
+      "style_label": "Smooth Pop-Funk / City Groove",
+      "lines": [
+        {
+          "id": "flow_m02_l01",
+          "phrase_id": "m02_p01",
+          "section": "[Verse 1]",
+          "en": "I'm here for travel and business.",
+          "thai": "ผมมาเที่ยวและทำงานครับ",
+          "rom": "phǒm maa thîao láe tham-ngaan khráp",
+          "lyric_hook": "Touch down Bangkok, passport clean, step through the gate — ผมมาเที่ยวและทำงานครับ — travel and work, feels great!",
+          "start_ms": 9960,
+          "end_ms": 14080,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "thîao",
+              "tone": "falling"
+            },
+            {
+              "text": "láe",
+              "tone": "high"
+            },
+            {
+              "text": "tham",
+              "tone": "mid"
+            },
+            {
+              "text": "ngaan",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l02",
+          "phrase_id": "m02_p02",
+          "section": "[Verse 1]",
+          "en": "I'm staying at a hotel in Sukhumvit.",
+          "thai": "ผมพักที่โรงแรมแถวสุขุมวิทครับ",
+          "rom": "phǒm phák thîi roong-raem thǎeo sù-khǔm-wít khráp",
+          "lyric_hook": "Where you staying tonight? Tell the desk where you fit — ผมพักที่โรงแรมแถวสุขุมวิทครับ — hotel in Sukhumvit!",
+          "start_ms": 14080,
+          "end_ms": 19320,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "phák",
+              "tone": "high"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "roong",
+              "tone": "mid"
+            },
+            {
+              "text": "raem",
+              "tone": "mid"
+            },
+            {
+              "text": "thǎeo",
+              "tone": "rising"
+            },
+            {
+              "text": "sù",
+              "tone": "low"
+            },
+            {
+              "text": "khǔm",
+              "tone": "rising"
+            },
+            {
+              "text": "wít",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l03",
+          "phrase_id": "m02_p03",
+          "section": "[Verse 1]",
+          "en": "Where is baggage claim?",
+          "thai": "รับกระเป๋าตรงไหนครับ",
+          "rom": "ráp krà-pǎo trong nǎi khráp",
+          "lyric_hook": "Off the jet bridge quick, got a bag to claim — รับกระเป๋าตรงไหนครับ — where's baggage claim?",
+          "start_ms": 19320,
+          "end_ms": 22660,
+          "syllables": [
+            {
+              "text": "ráp",
+              "tone": "high"
+            },
+            {
+              "text": "krà",
+              "tone": "low"
+            },
+            {
+              "text": "pǎo",
+              "tone": "rising"
+            },
+            {
+              "text": "trong",
+              "tone": "mid"
+            },
+            {
+              "text": "nǎi",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l04",
+          "phrase_id": "m02_p04",
+          "section": "[Verse 1]",
+          "en": "Where can I buy a SIM card?",
+          "thai": "ซื้อซิมการ์ดได้ที่ไหนครับ",
+          "rom": "súe sim-kàat dâi thîi nǎi khráp",
+          "lyric_hook": "Need data fast before you step outside — ซื้อซิมการ์ดได้ที่ไหนครับ — where's a SIM card nearby?",
+          "start_ms": 23560,
+          "end_ms": 27060,
+          "syllables": [
+            {
+              "text": "súe",
+              "tone": "high"
+            },
+            {
+              "text": "sim",
+              "tone": "mid"
+            },
+            {
+              "text": "kàat",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "nǎi",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l05",
+          "phrase_id": "m02_p05",
+          "section": "[Chorus]",
+          "en": "I'd like to exchange some money.",
+          "thai": "ผมอยากแลกเงินครับ",
+          "rom": "phǒm yàak lâek ngoen khráp",
+          "lyric_hook": "Change some baht at the booth, keep it crisp and fly — ผมอยากแลกเงินครับ — swap cash, ready to ride!",
+          "start_ms": 27900,
+          "end_ms": 31220,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "lâek",
+              "tone": "falling"
+            },
+            {
+              "text": "ngoen",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l06",
+          "phrase_id": "m02_p06",
+          "section": "[Chorus]",
+          "en": "May I check in, please?",
+          "thai": "ขอเช็กอินหน่อยครับ",
+          "rom": "khǎw chék-in nòi khráp",
+          "lyric_hook": "Lobby doors open wide, smile at the desk — ขอเช็กอินหน่อยครับ — check me in at my best!",
+          "start_ms": 31220,
+          "end_ms": 36780,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "in",
+              "tone": "mid"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l07",
+          "phrase_id": "m02_p07",
+          "section": "[Chorus]",
+          "en": "I already have a reservation.",
+          "thai": "ผมจองห้องไว้แล้วครับ",
+          "rom": "phǒm jawng hâwng wái láew khráp",
+          "lyric_hook": "Booking's locked in tight, tell them right on cue — ผมจองห้องไว้แล้วครับ — got a room reserved too!",
+          "start_ms": 36780,
+          "end_ms": 40060,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "jawng",
+              "tone": "mid"
+            },
+            {
+              "text": "hâwng",
+              "tone": "falling"
+            },
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l08",
+          "phrase_id": "m02_p08",
+          "section": "[Chorus]",
+          "en": "Is early check-in possible?",
+          "thai": "เช็กอินก่อนเวลาได้ไหมครับ",
+          "rom": "chék-in kàwn wee-laa dâi mái khráp",
+          "lyric_hook": "Landed early today? Ask polite and fine — เช็กอินก่อนเวลาได้ไหมครับ — early check-in this time?",
+          "start_ms": 40060,
+          "end_ms": 44480,
+          "syllables": [
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "in",
+              "tone": "mid"
+            },
+            {
+              "text": "kàwn",
+              "tone": "low"
+            },
+            {
+              "text": "wee",
+              "tone": "mid"
+            },
+            {
+              "text": "laa",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l09",
+          "phrase_id": "m02_p09",
+          "section": "[Verse 2]",
+          "en": "What is the Wi-Fi password?",
+          "thai": "รหัสไวไฟอะไรครับ",
+          "rom": "rá-hàt wai-fai à-rai khráp",
+          "lyric_hook": "Drop your bags in the room, get online right away — รหัสไวไฟอะไรครับ — Wi-Fi password, what's it say?",
+          "start_ms": 44480,
+          "end_ms": 50140,
+          "syllables": [
+            {
+              "text": "rá",
+              "tone": "high"
+            },
+            {
+              "text": "hàt",
+              "tone": "low"
+            },
+            {
+              "text": "wai",
+              "tone": "mid"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l10",
+          "phrase_id": "m02_p10",
+          "section": "[Verse 2]",
+          "en": "What time is breakfast served?",
+          "thai": "อาหารเช้าเริ่มกี่โมงครับ",
+          "rom": "aa-hǎan cháo rôem kìi moong khráp",
+          "lyric_hook": "Hungry tomorrow morning? Check the buffet clock — อาหารเช้าเริ่มกี่โมงครับ — breakfast time on the dot!",
+          "start_ms": 50220,
+          "end_ms": 53360,
+          "syllables": [
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "hǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "cháo",
+              "tone": "high"
+            },
+            {
+              "text": "rôem",
+              "tone": "falling"
+            },
+            {
+              "text": "kìi",
+              "tone": "low"
+            },
+            {
+              "text": "moong",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l11",
+          "phrase_id": "m02_p11",
+          "section": "[Verse 2]",
+          "en": "Can I leave my luggage here?",
+          "thai": "ฝากกระเป๋าไว้ที่นี่ได้ไหมครับ",
+          "rom": "fàak krà-pǎo wái thîi-nîi dâi mái khráp",
+          "lyric_hook": "Exploring the city before your room is clear — ฝากกระเป๋าไว้ที่นี่ได้ไหมครับ — leave my luggage right here?",
+          "start_ms": 54200,
+          "end_ms": 57840,
+          "syllables": [
+            {
+              "text": "fàak",
+              "tone": "low"
+            },
+            {
+              "text": "krà",
+              "tone": "low"
+            },
+            {
+              "text": "pǎo",
+              "tone": "rising"
+            },
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "nîi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l12",
+          "phrase_id": "m02_p12",
+          "section": "[Verse 2]",
+          "en": "May I have an extra key card?",
+          "thai": "ขอคีย์การ์ดเพิ่มอีกใบได้ไหมครับ",
+          "rom": "khǎw khii-kàat phôem ìik bai dâi mái khráp",
+          "lyric_hook": "Keep the AC cool with a spare in your hand — ขอคีย์การ์ดเพิ่มอีกใบได้ไหมครับ — extra key card on demand!",
+          "start_ms": 57840,
+          "end_ms": 62260,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "khii",
+              "tone": "mid"
+            },
+            {
+              "text": "kàat",
+              "tone": "low"
+            },
+            {
+              "text": "phôem",
+              "tone": "falling"
+            },
+            {
+              "text": "ìik",
+              "tone": "low"
+            },
+            {
+              "text": "bai",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l13",
+          "phrase_id": "m02_p13",
+          "section": "[Outro]",
+          "en": "May I have a late check-out?",
+          "thai": "ขอเช็กเอาต์ช้าหน่อยได้ไหมครับ",
+          "rom": "khǎw chék-áo cháa nòi dâi mái khráp",
+          "lyric_hook": "Flight is late tonight? Ask smooth without stress — ขอเช็กเอาต์ช้าหน่อยได้ไหมครับ — late check-out, yes!",
+          "start_ms": 62260,
+          "end_ms": 69680,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "áo",
+              "tone": "high"
+            },
+            {
+              "text": "cháa",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l14",
+          "phrase_id": "m02_p14",
+          "section": "[Outro]",
+          "en": "Could you call a taxi for me?",
+          "thai": "ช่วยเรียกแท็กซี่ให้หน่อยได้ไหมครับ",
+          "rom": "chûai rîak tháek-sîi hâi nòi dâi mái khráp",
+          "lyric_hook": "Ready for the road? Ask the bellman with ease — ช่วยเรียกแท็กซี่ให้หน่อยได้ไหมครับ — call a taxi, please!",
+          "start_ms": 69680,
+          "end_ms": 75620,
+          "syllables": [
+            {
+              "text": "chûai",
+              "tone": "falling"
+            },
+            {
+              "text": "rîak",
+              "tone": "falling"
+            },
+            {
+              "text": "tháek",
+              "tone": "high"
+            },
+            {
+              "text": "sîi",
+              "tone": "falling"
+            },
+            {
+              "text": "hâi",
+              "tone": "falling"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m02_l15",
+          "phrase_id": "m02_p15",
+          "section": "[Outro]",
+          "en": "May I check out now?",
+          "thai": "ขอเช็กเอาต์ตอนนี้ครับ",
+          "rom": "khǎw chék-áo tawn níi khráp",
+          "lyric_hook": "Hand the key back clean, take a bow — ขอเช็กเอาต์ตอนนี้ครับ — checking out right now!",
+          "start_ms": 76420,
+          "end_ms": 79440,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "áo",
+              "tone": "high"
+            },
+            {
+              "text": "tawn",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m03",
+      "module_id": "m03",
+      "type": "flow_song",
+      "title": "LESSON 3 · GRAB, TAXI & BTS",
+      "anchor_thai": "จอดตรงนี้",
+      "anchor_rom": "jàwt trong níi",
+      "anchor_en": "BANGKOK NAVIGATION",
+      "pattern_formula": "ไป... / เลี้ยว... / จอด...ได้เลยครับ = Taxi & Grab Mastery",
+      "tagline": "Meters, expressways, turns, drop-offs & BTS Skytrain cues at 114 BPM.",
+      "accent": "#34D399",
+      "audio_url": "./audio/songs/flow/m03_song.mp3",
+      "duration_ms": 85577,
+      "bpm": 114,
+      "style_label": "Upbeat Trap-Bounce / Night Drive",
+      "lines": [
+        {
+          "id": "flow_m03_l01",
+          "phrase_id": "m03_p01",
+          "section": "[Verse 1]",
+          "en": "Please go here.",
+          "thai": "ไปที่นี่ครับ",
+          "rom": "pai thîi-nîi khráp",
+          "lyric_hook": "Hop in the pink cab, show the pin so it's clear — ไปที่นี่ครับ — driver, please go right here!",
+          "start_ms": 7940,
+          "end_ms": 12220,
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "nîi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l02",
+          "phrase_id": "m03_p02",
+          "section": "[Verse 1]",
+          "en": "Please turn on the meter.",
+          "thai": "เปิดมิเตอร์ด้วยครับ",
+          "rom": "pòet mí-tôe dûai khráp",
+          "lyric_hook": "Keep the fare fair before we roll down the street — เปิดมิเตอร์ด้วยครับ — turn the meter on, sweet!",
+          "start_ms": 12220,
+          "end_ms": 16960,
+          "syllables": [
+            {
+              "text": "pòet",
+              "tone": "low"
+            },
+            {
+              "text": "mí",
+              "tone": "high"
+            },
+            {
+              "text": "tôe",
+              "tone": "falling"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l03",
+          "phrase_id": "m03_p03",
+          "section": "[Verse 1]",
+          "en": "Go ahead and take the expressway.",
+          "thai": "ขึ้นทางด่วนเลยครับ",
+          "rom": "khûen thaang-dùan loei khráp",
+          "lyric_hook": "Traffic's packed below? Take the skyway fast — ขึ้นทางด่วนเลยครับ — hit the expressway, blast!",
+          "start_ms": 16960,
+          "end_ms": 21400,
+          "syllables": [
+            {
+              "text": "khûen",
+              "tone": "falling"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "dùan",
+              "tone": "low"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l04",
+          "phrase_id": "m03_p04",
+          "section": "[Verse 1]",
+          "en": "No need to take the expressway.",
+          "thai": "ไม่ต้องขึ้นทางด่วนครับ",
+          "rom": "mâi tâwng khûen thaang-dùan khráp",
+          "lyric_hook": "Got time to cruise? Skip the toll gate pay — ไม่ต้องขึ้นทางด่วนครับ — no expressway today!",
+          "start_ms": 21400,
+          "end_ms": 25560,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "tâwng",
+              "tone": "falling"
+            },
+            {
+              "text": "khûen",
+              "tone": "falling"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "dùan",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l05",
+          "phrase_id": "m03_p05",
+          "section": "[Chorus]",
+          "en": "Keep going straight.",
+          "thai": "ตรงไปเรื่อยๆ ครับ",
+          "rom": "trong pai rûeai-rûeai khráp",
+          "lyric_hook": "City lights flashing, navigate like a pro — ตรงไปเรื่อยๆ ครับ — keep it straight, let's go!",
+          "start_ms": 25560,
+          "end_ms": 32940,
+          "syllables": [
+            {
+              "text": "trong",
+              "tone": "mid"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "rûeai",
+              "tone": "falling"
+            },
+            {
+              "text": "rûeai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l06",
+          "phrase_id": "m03_p06",
+          "section": "[Chorus]",
+          "en": "Turn left up ahead.",
+          "thai": "เลี้ยวซ้ายข้างหน้าครับ",
+          "rom": "líao sáai khâang-nâa khráp",
+          "lyric_hook": "See the soi coming up? Call the turn in your head — เลี้ยวซ้ายข้างหน้าครับ — turn left up ahead!",
+          "start_ms": 32940,
+          "end_ms": 36460,
+          "syllables": [
+            {
+              "text": "líao",
+              "tone": "high"
+            },
+            {
+              "text": "sáai",
+              "tone": "high"
+            },
+            {
+              "text": "khâang",
+              "tone": "falling"
+            },
+            {
+              "text": "nâa",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l07",
+          "phrase_id": "m03_p07",
+          "section": "[Chorus]",
+          "en": "Turn right at this intersection.",
+          "thai": "เลี้ยวขวาตรงแยกนี้ครับ",
+          "rom": "líao khwǎa trong yâek níi khráp",
+          "lyric_hook": "Crossroads blinking green, point right on the map — เลี้ยวขวาตรงแยกนี้ครับ — turn right at this gap!",
+          "start_ms": 37740,
+          "end_ms": 41960,
+          "syllables": [
+            {
+              "text": "líao",
+              "tone": "high"
+            },
+            {
+              "text": "khwǎa",
+              "tone": "rising"
+            },
+            {
+              "text": "trong",
+              "tone": "mid"
+            },
+            {
+              "text": "yâek",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l08",
+          "phrase_id": "m03_p08",
+          "section": "[Chorus]",
+          "en": "Make a U-turn ahead.",
+          "thai": "กลับรถข้างหน้าครับ",
+          "rom": "klàp rót khâang-nâa khráp",
+          "lyric_hook": "Passed the spot? Flip around smooth, no sweat — กลับรถข้างหน้าครับ — U-turn up ahead!",
+          "start_ms": 41960,
+          "end_ms": 46020,
+          "syllables": [
+            {
+              "text": "klàp",
+              "tone": "low"
+            },
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "khâang",
+              "tone": "falling"
+            },
+            {
+              "text": "nâa",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l09",
+          "phrase_id": "m03_p09",
+          "section": "[Verse 2]",
+          "en": "You can stop right here.",
+          "thai": "จอดตรงนี้ได้เลยครับ",
+          "rom": "jàwt trong níi dâi loei khráp",
+          "lyric_hook": "Right by the curb, you can pull in clear — จอดตรงนี้ได้เลยครับ — stop right here!",
+          "start_ms": 46020,
+          "end_ms": 50320,
+          "syllables": [
+            {
+              "text": "jàwt",
+              "tone": "low"
+            },
+            {
+              "text": "trong",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l10",
+          "phrase_id": "m03_p10",
+          "section": "[Verse 2]",
+          "en": "You can drop me off in front of the hotel.",
+          "thai": "จอดหน้าโรงแรมได้เลยครับ",
+          "rom": "jàwt nâa roong-raem dâi loei khráp",
+          "lyric_hook": "Rolling up the driveway where the lobby lights glow — จอดหน้าโรงแรมได้เลยครับ — front of hotel, let's go!",
+          "start_ms": 50320,
+          "end_ms": 53780,
+          "syllables": [
+            {
+              "text": "jàwt",
+              "tone": "low"
+            },
+            {
+              "text": "nâa",
+              "tone": "falling"
+            },
+            {
+              "text": "roong",
+              "tone": "mid"
+            },
+            {
+              "text": "raem",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l11",
+          "phrase_id": "m03_p11",
+          "section": "[Verse 2]",
+          "en": "I'm waiting in front of the building.",
+          "thai": "ผมรออยู่หน้าตึกครับ",
+          "rom": "phǒm raw yùu nâa tùek khráp",
+          "lyric_hook": "Grab driver calling? Tell him where you stand — ผมรออยู่หน้าตึกครับ — front of the building, on hand!",
+          "start_ms": 54940,
+          "end_ms": 59260,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "raw",
+              "tone": "mid"
+            },
+            {
+              "text": "yùu",
+              "tone": "low"
+            },
+            {
+              "text": "nâa",
+              "tone": "falling"
+            },
+            {
+              "text": "tùek",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l12",
+          "phrase_id": "m03_p12",
+          "section": "[Verse 2]",
+          "en": "Are we almost there?",
+          "thai": "ใกล้ถึงแล้วหรือยังครับ",
+          "rom": "klâi thǔeng láew rǔe-yang khráp",
+          "lyric_hook": "Watch the ETA tick, check how close you get — ใกล้ถึงแล้วหรือยังครับ — are we almost there yet?",
+          "start_ms": 59260,
+          "end_ms": 63520,
+          "syllables": [
+            {
+              "text": "klâi",
+              "tone": "falling"
+            },
+            {
+              "text": "thǔeng",
+              "tone": "rising"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "rǔe",
+              "tone": "rising"
+            },
+            {
+              "text": "yang",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l13",
+          "phrase_id": "m03_p13",
+          "section": "[Outro]",
+          "en": "The traffic is really heavy.",
+          "thai": "รถติดมากเลยครับ",
+          "rom": "rót tìt mâak loei khráp",
+          "lyric_hook": "Red tail lights stretching down Sukhumvit lane — รถติดมากเลยครับ — heavy traffic again!",
+          "start_ms": 63820,
+          "end_ms": 69360,
+          "syllables": [
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "tìt",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l14",
+          "phrase_id": "m03_p14",
+          "section": "[Outro]",
+          "en": "To Suvarnabhumi Airport, please.",
+          "thai": "ไปสนามบินสุวรรณภูมิครับ",
+          "rom": "pai sà-nǎam-bin sù-wan-ná-phuum khráp",
+          "lyric_hook": "Time to catch your flight? Call the runway name — ไปสนามบินสุวรรณภูมิครับ — Suvarnabhumi plane!",
+          "start_ms": 70800,
+          "end_ms": 75120,
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "nǎam",
+              "tone": "rising"
+            },
+            {
+              "text": "bin",
+              "tone": "mid"
+            },
+            {
+              "text": "sù",
+              "tone": "low"
+            },
+            {
+              "text": "wan",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "phuum",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m03_l15",
+          "phrase_id": "m03_p15",
+          "section": "[Outro]",
+          "en": "Where is the Skytrain station?",
+          "thai": "สถานีรถไฟฟ้าอยู่ไหนครับ",
+          "rom": "sà-thǎa-nii rót-fai-fáa yùu nǎi khráp",
+          "lyric_hook": "Beat the jam above on the elevated train — สถานีรถไฟฟ้าอยู่ไหนครับ — where's the Skytrain?",
+          "start_ms": 76220,
+          "end_ms": 83480,
+          "syllables": [
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "thǎa",
+              "tone": "rising"
+            },
+            {
+              "text": "nii",
+              "tone": "mid"
+            },
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "fáa",
+              "tone": "high"
+            },
+            {
+              "text": "yùu",
+              "tone": "low"
+            },
+            {
+              "text": "nǎi",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m04",
+      "module_id": "m04",
+      "type": "flow_song",
+      "title": "LESSON 4 · STREET FOOD & CAFÉS",
+      "anchor_thai": "อร่อยมาก",
+      "anchor_rom": "à-ròi mâak",
+      "anchor_en": "ORDER LIKE A LOCAL",
+      "pattern_formula": "ขอ... / เอา... / ไม่ใส่...ครับ = Bangkok Food & Café Mastery",
+      "tagline": "Order spice, sweetness, iced coffee, pad krapow & the bill at 106 BPM.",
+      "accent": "#FB923C",
+      "audio_url": "./audio/songs/flow/m04_song.mp3",
+      "duration_ms": 85368,
+      "bpm": 106,
+      "style_label": "Bouncy Funk-Rap / Street Groove",
+      "lines": [
+        {
+          "id": "flow_m04_l01",
+          "phrase_id": "m04_p01",
+          "section": "[Verse 1]",
+          "en": "May I have the menu, please?",
+          "thai": "ขอเมนูหน่อยครับ",
+          "rom": "khǎw mee-nuu nòi khráp",
+          "lyric_hook": "Pull up to the stall, wok smoke rising high — ขอเมนูหน่อยครับ — pass the menu, let's dive!",
+          "start_ms": 12000,
+          "end_ms": 16500,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "mee",
+              "tone": "mid"
+            },
+            {
+              "text": "nuu",
+              "tone": "mid"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l02",
+          "phrase_id": "m04_p02",
+          "section": "[Verse 1]",
+          "en": "I'll take this one.",
+          "thai": "เอาอันนี้ครับ",
+          "rom": "ao an níi khráp",
+          "lyric_hook": "Point straight at the dish that looks best on the list — เอาอันนี้ครับ — I'll take this one, can't miss!",
+          "start_ms": 16500,
+          "end_ms": 21000,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l03",
+          "phrase_id": "m04_p03",
+          "section": "[Verse 1]",
+          "en": "Make it not spicy, please.",
+          "thai": "เอาแบบไม่เผ็ดครับ",
+          "rom": "ao bàep mâi phèt khráp",
+          "lyric_hook": "Skip the chili heat if you want it mild — เอาแบบไม่เผ็ดครับ — not spicy, my style!",
+          "start_ms": 21000,
+          "end_ms": 25500,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "bàep",
+              "tone": "low"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "phèt",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l04",
+          "phrase_id": "m04_p04",
+          "section": "[Verse 1]",
+          "en": "May I have it a little spicy, please?",
+          "thai": "ขอเผ็ดน้อยครับ",
+          "rom": "khǎw phèt nói khráp",
+          "lyric_hook": "Want just a little kick? Keep the flavor nice — ขอเผ็ดน้อยครับ — just a little bit of spice!",
+          "start_ms": 25500,
+          "end_ms": 30000,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "phèt",
+              "tone": "low"
+            },
+            {
+              "text": "nói",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l05",
+          "phrase_id": "m04_p05",
+          "section": "[Chorus]",
+          "en": "No MSG, please.",
+          "thai": "ไม่ใส่ผงชูรสครับ",
+          "rom": "mâi sài phǒng-chuu-rót khráp",
+          "lyric_hook": "Keep it clean in the wok, tell the chef on the spot — ไม่ใส่ผงชูรสครับ — no MSG in the pot!",
+          "start_ms": 30000,
+          "end_ms": 37280,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "phǒng",
+              "tone": "rising"
+            },
+            {
+              "text": "chuu",
+              "tone": "mid"
+            },
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l06",
+          "phrase_id": "m04_p06",
+          "section": "[Chorus]",
+          "en": "May I have one bottle of plain water?",
+          "thai": "ขอน้ำเปล่าขวดหนึ่งครับ",
+          "rom": "khǎw náam-plào khùat nùeng khráp",
+          "lyric_hook": "Bangkok heat is real, grab a cool drink first — ขอน้ำเปล่าขวดหนึ่งครับ — bottle of water for the thirst!",
+          "start_ms": 38360,
+          "end_ms": 43060,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "náam",
+              "tone": "high"
+            },
+            {
+              "text": "plào",
+              "tone": "low"
+            },
+            {
+              "text": "khùat",
+              "tone": "low"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l07",
+          "phrase_id": "m04_p07",
+          "section": "[Chorus]",
+          "en": "May I have ice as well?",
+          "thai": "ขอน้ำแข็งด้วยครับ",
+          "rom": "khǎw náam-khǎeng dûai khráp",
+          "lyric_hook": "Clink that frosty cup, make it chill and nice — ขอน้ำแข็งด้วยครับ — bring a bucket of ice!",
+          "start_ms": 43060,
+          "end_ms": 46520,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "náam",
+              "tone": "high"
+            },
+            {
+              "text": "khǎeng",
+              "tone": "rising"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l08",
+          "phrase_id": "m04_p08",
+          "section": "[Chorus]",
+          "en": "May I have one iced Americano?",
+          "thai": "ขออเมริกาโน่เย็นแก้วหนึ่งครับ",
+          "rom": "khǎw à-mee-rí-kaa-nôo yen kâew nùeng khráp",
+          "lyric_hook": "Café stop next, wake the afternoon up — ขออเมริกาโน่เย็นแก้วหนึ่งครับ — iced Americano cup!",
+          "start_ms": 46920,
+          "end_ms": 51200,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "mee",
+              "tone": "mid"
+            },
+            {
+              "text": "rí",
+              "tone": "high"
+            },
+            {
+              "text": "kaa",
+              "tone": "mid"
+            },
+            {
+              "text": "nôo",
+              "tone": "falling"
+            },
+            {
+              "text": "yen",
+              "tone": "mid"
+            },
+            {
+              "text": "kâew",
+              "tone": "falling"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l09",
+          "phrase_id": "m04_p09",
+          "section": "[Verse 2]",
+          "en": "Less sweet, please.",
+          "thai": "เอาหวานน้อยครับ",
+          "rom": "ao wǎan nói khráp",
+          "lyric_hook": "Thai drinks come sweet, dial it back on the beat — เอาหวานน้อยครับ — less sweet, keep it neat!",
+          "start_ms": 51200,
+          "end_ms": 56200,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "wǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "nói",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l10",
+          "phrase_id": "m04_p10",
+          "section": "[Verse 2]",
+          "en": "No sugar, please.",
+          "thai": "ไม่ใส่น้ำตาลครับ",
+          "rom": "mâi sài náam-taan khráp",
+          "lyric_hook": "Zero syrup at all, keep it pure and bold — ไม่ใส่น้ำตาลครับ — no sugar, ice cold!",
+          "start_ms": 56200,
+          "end_ms": 60780,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "náam",
+              "tone": "high"
+            },
+            {
+              "text": "taan",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l11",
+          "phrase_id": "m04_p11",
+          "section": "[Verse 2]",
+          "en": "May I have one plate of stir-fried basil pork?",
+          "thai": "ขอกะเพราหมูสับจานหนึ่งครับ",
+          "rom": "khǎw kà-phrao mǔu-sàp jaan nùeng khráp",
+          "lyric_hook": "Bangkok's number one lunch, sizzling on the flame — ขอกะเพราหมูสับจานหนึ่งครับ — basil pork by name!",
+          "start_ms": 60780,
+          "end_ms": 65480,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "kà",
+              "tone": "low"
+            },
+            {
+              "text": "phrao",
+              "tone": "mid"
+            },
+            {
+              "text": "mǔu",
+              "tone": "rising"
+            },
+            {
+              "text": "sàp",
+              "tone": "low"
+            },
+            {
+              "text": "jaan",
+              "tone": "mid"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l12",
+          "phrase_id": "m04_p12",
+          "section": "[Verse 2]",
+          "en": "Eating here.",
+          "thai": "กินที่นี่ครับ",
+          "rom": "kin thîi-nîi khráp",
+          "lyric_hook": "Grab a plastic stool right here in the street — กินที่นี่ครับ — eating here in my seat!",
+          "start_ms": 65480,
+          "end_ms": 69960,
+          "syllables": [
+            {
+              "text": "kin",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "nîi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l13",
+          "phrase_id": "m04_p13",
+          "section": "[Outro]",
+          "en": "To go, packed in a box.",
+          "thai": "ใส่กล่องกลับบ้านครับ",
+          "rom": "sài klàwng klàp bâan khráp",
+          "lyric_hook": "Taking dinner back to the room tonight? — ใส่กล่องกลับบ้านครับ — pack a box nice and tight!",
+          "start_ms": 69960,
+          "end_ms": 74620,
+          "syllables": [
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "klàwng",
+              "tone": "low"
+            },
+            {
+              "text": "klàp",
+              "tone": "low"
+            },
+            {
+              "text": "bâan",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l14",
+          "phrase_id": "m04_p14",
+          "section": "[Outro]",
+          "en": "It's delicious.",
+          "thai": "อร่อยมากครับ",
+          "rom": "à-ròi mâak khráp",
+          "lyric_hook": "Empty plate smiling, give the chef real props — อร่อยมากครับ — delicious, never stops!",
+          "start_ms": 74620,
+          "end_ms": 79040,
+          "syllables": [
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "ròi",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m04_l15",
+          "phrase_id": "m04_p15",
+          "section": "[Outro]",
+          "en": "Check, please.",
+          "thai": "เก็บเงินด้วยครับ",
+          "rom": "kèp ngoen dûai khráp",
+          "lyric_hook": "Wave calm at the end, settle up with ease — เก็บเงินด้วยครับ — check the bill, please!",
+          "start_ms": 79040,
+          "end_ms": 83680,
+          "syllables": [
+            {
+              "text": "kèp",
+              "tone": "low"
+            },
+            {
+              "text": "ngoen",
+              "tone": "mid"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m05",
+      "module_id": "m05",
+      "type": "flow_song",
+      "title": "LESSON 5 · MARKETS & BARGAINING",
+      "anchor_thai": "เท่าไหร่ครับ",
+      "anchor_rom": "thâo-rài khráp",
+      "anchor_en": "WARM BARGAINING",
+      "pattern_formula": "เท่าไหร่ครับ / ลดหน่อยได้ไหมครับ / สแกนจ่าย = Market Fluency",
+      "tagline": "Ask prices, bargain warmly, check sizes & pay via QR scan at 110 BPM.",
+      "accent": "#F472B6",
+      "audio_url": "./audio/songs/flow/m05_song.mp3",
+      "duration_ms": 85107,
+      "bpm": 110,
+      "style_label": "Playful Boom-Bap / Hip-Hop",
+      "lines": [
+        {
+          "id": "flow_m05_l01",
+          "phrase_id": "m05_p01",
+          "section": "[Verse 1]",
+          "en": "How much is this?",
+          "thai": "อันนี้เท่าไหร่ครับ",
+          "rom": "an níi thâo-rài khráp",
+          "lyric_hook": "Chatuchak aisle shining, spotted something nice — อันนี้เท่าไหร่ครับ — how much is this price?",
+          "start_ms": 9880,
+          "end_ms": 13100,
+          "syllables": [
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "thâo",
+              "tone": "falling"
+            },
+            {
+              "text": "rài",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l02",
+          "phrase_id": "m05_p02",
+          "section": "[Verse 1]",
+          "en": "How much is it all together?",
+          "thai": "ทั้งหมดเท่าไหร่ครับ",
+          "rom": "tháng-mòt thâo-rài khráp",
+          "lyric_hook": "Stacking up the picks, check the grand total clear — ทั้งหมดเท่าไหร่ครับ — all together right here?",
+          "start_ms": 14080,
+          "end_ms": 17480,
+          "syllables": [
+            {
+              "text": "tháng",
+              "tone": "high"
+            },
+            {
+              "text": "mòt",
+              "tone": "low"
+            },
+            {
+              "text": "thâo",
+              "tone": "falling"
+            },
+            {
+              "text": "rài",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l03",
+          "phrase_id": "m05_p03",
+          "section": "[Verse 1]",
+          "en": "Could you lower the price a little?",
+          "thai": "ลดหน่อยได้ไหมครับ",
+          "rom": "lót nòi dâi mái khráp",
+          "lyric_hook": "Flash a friendly smile, bargain warm and light — ลดหน่อยได้ไหมครับ — lower it a bit, alright?",
+          "start_ms": 17480,
+          "end_ms": 20640,
+          "syllables": [
+            {
+              "text": "lót",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l04",
+          "phrase_id": "m05_p04",
+          "section": "[Verse 1]",
+          "en": "That's a bit too expensive.",
+          "thai": "แพงไปหน่อยครับ",
+          "rom": "phaeng pai nòi khráp",
+          "lyric_hook": "Price tag looking steep? Say it smooth, never rude — แพงไปหน่อยครับ — a bit pricey, good mood!",
+          "start_ms": 20640,
+          "end_ms": 24020,
+          "syllables": [
+            {
+              "text": "phaeng",
+              "tone": "mid"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l05",
+          "phrase_id": "m05_p05",
+          "section": "[Chorus]",
+          "en": "If I buy two, can you give a discount?",
+          "thai": "ซื้อสองอันลดได้ไหมครับ",
+          "rom": "súe sǎwng an lót dâi mái khráp",
+          "lyric_hook": "Double up the deal, make the vendor grin — ซื้อสองอันลดได้ไหมครับ — buy two, discount in?",
+          "start_ms": 26700,
+          "end_ms": 34400,
+          "syllables": [
+            {
+              "text": "súe",
+              "tone": "high"
+            },
+            {
+              "text": "sǎwng",
+              "tone": "rising"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "lót",
+              "tone": "high"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l06",
+          "phrase_id": "m05_p06",
+          "section": "[Chorus]",
+          "en": "May I think about it first?",
+          "thai": "ขอคิดดูก่อนนะครับ",
+          "rom": "khǎw khít duu kàwn ná khráp",
+          "lyric_hook": "Not quite ready yet? Step back polite and sweet — ขอคิดดูก่อนนะครับ — let me think down the street!",
+          "start_ms": 35940,
+          "end_ms": 39260,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "khít",
+              "tone": "high"
+            },
+            {
+              "text": "duu",
+              "tone": "mid"
+            },
+            {
+              "text": "kàwn",
+              "tone": "low"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l07",
+          "phrase_id": "m05_p07",
+          "section": "[Chorus]",
+          "en": "May I take a look at that one?",
+          "thai": "ขอดูอันนั้นหน่อยครับ",
+          "rom": "khǎw duu an nán nòi khráp",
+          "lyric_hook": "Point up at the shelf where the cool stuff sits — ขอดูอันนั้นหน่อยครับ — let me check that pick!",
+          "start_ms": 39260,
+          "end_ms": 41340,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "duu",
+              "tone": "mid"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "nán",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l08",
+          "phrase_id": "m05_p08",
+          "section": "[Chorus]",
+          "en": "Do you have other colors?",
+          "thai": "มีสีอื่นไหมครับ",
+          "rom": "mii sǐi ùen mái khráp",
+          "lyric_hook": "Want a fresh shade? Ask easy on the beat — มีสีอื่นไหมครับ — other colors in the heat?",
+          "start_ms": 46820,
+          "end_ms": 52400,
+          "syllables": [
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "sǐi",
+              "tone": "rising"
+            },
+            {
+              "text": "ùen",
+              "tone": "low"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l09",
+          "phrase_id": "m05_p09",
+          "section": "[Verse 2]",
+          "en": "Do you have a bigger size?",
+          "thai": "มีไซส์ใหญ่กว่านี้ไหมครับ",
+          "rom": "mii sái yài kwàa níi mái khráp",
+          "lyric_hook": "Shirt runs tight? Ask smooth for room to breathe — มีไซส์ใหญ่กว่านี้ไหมครับ — bigger size up my sleeve?",
+          "start_ms": 53340,
+          "end_ms": 56720,
+          "syllables": [
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "sái",
+              "tone": "high"
+            },
+            {
+              "text": "yài",
+              "tone": "low"
+            },
+            {
+              "text": "kwàa",
+              "tone": "low"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l10",
+          "phrase_id": "m05_p10",
+          "section": "[Verse 2]",
+          "en": "May I try this on?",
+          "thai": "ขอลองใส่ดูได้ไหมครับ",
+          "rom": "khǎw lawng sài duu dâi mái khráp",
+          "lyric_hook": "Check the fit quick before you grab the gear — ขอลองใส่ดูได้ไหมครับ — try it on right here?",
+          "start_ms": 57660,
+          "end_ms": 61000,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "lawng",
+              "tone": "mid"
+            },
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "duu",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l11",
+          "phrase_id": "m05_p11",
+          "section": "[Verse 2]",
+          "en": "Can I pay by QR scan?",
+          "thai": "สแกนจ่ายได้ไหมครับ",
+          "rom": "sà-kaen jàai dâi mái khráp",
+          "lyric_hook": "PromptPay glowing bright on every Bangkok stand — สแกนจ่ายได้ไหมครับ — QR scan in my hand?",
+          "start_ms": 62040,
+          "end_ms": 65520,
+          "syllables": [
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "kaen",
+              "tone": "mid"
+            },
+            {
+              "text": "jàai",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l12",
+          "phrase_id": "m05_p12",
+          "section": "[Verse 2]",
+          "en": "Do you accept credit cards?",
+          "thai": "รับบัตรเครดิตไหมครับ",
+          "rom": "ráp bàt khree-dìt mái khráp",
+          "lyric_hook": "Shopping at the mall? Pull the plastic out — รับบัตรเครดิตไหมครับ — take credit cards, no doubt?",
+          "start_ms": 65520,
+          "end_ms": 68680,
+          "syllables": [
+            {
+              "text": "ráp",
+              "tone": "high"
+            },
+            {
+              "text": "bàt",
+              "tone": "low"
+            },
+            {
+              "text": "khree",
+              "tone": "mid"
+            },
+            {
+              "text": "dìt",
+              "tone": "low"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l13",
+          "phrase_id": "m05_p13",
+          "section": "[Outro]",
+          "en": "I'll pay in cash.",
+          "thai": "ผมจ่ายเงินสดครับ",
+          "rom": "phǒm jàai ngoen-sòt khráp",
+          "lyric_hook": "Crisp baht notes ready, keep the checkout fast — ผมจ่ายเงินสดครับ — paying cash, first class!",
+          "start_ms": 70860,
+          "end_ms": 74140,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "jàai",
+              "tone": "low"
+            },
+            {
+              "text": "ngoen",
+              "tone": "mid"
+            },
+            {
+              "text": "sòt",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l14",
+          "phrase_id": "m05_p14",
+          "section": "[Outro]",
+          "en": "Keep the change.",
+          "thai": "ไม่ต้องทอนครับ",
+          "rom": "mâi tâwng thawn khráp",
+          "lyric_hook": "Leave a warm tip when the service shines bright — ไม่ต้องทอนครับ — keep the change, alright!",
+          "start_ms": 75140,
+          "end_ms": 78440,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "tâwng",
+              "tone": "falling"
+            },
+            {
+              "text": "thawn",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m05_l15",
+          "phrase_id": "m05_p15",
+          "section": "[Outro]",
+          "en": "No bag needed.",
+          "thai": "ไม่ต้องใส่ถุงครับ",
+          "rom": "mâi tâwng sài thǔng khráp",
+          "lyric_hook": "Tote bag on your shoulder, skip the plastic wrap — ไม่ต้องใส่ถุงครับ — no bag needed, that's a wrap!",
+          "start_ms": 79600,
+          "end_ms": 82860,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "tâwng",
+              "tone": "falling"
+            },
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "thǔng",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m06",
+      "module_id": "m06",
+      "type": "flow_song",
+      "title": "LESSON 6 · BUSINESS & LINE",
+      "anchor_thai": "ยินดีที่ได้รู้จัก",
+      "anchor_rom": "yin-dii thîi dâi rúu-jàk",
+      "anchor_en": "BOARDROOM & LINE",
+      "pattern_formula": "นี่...ของผมครับ / เดี๋ยวผม...นะครับ = Sharp Bangkok Business Thai",
+      "tagline": "Swap cards, lead meetings, add LINE & schedule follow-ups at 104 BPM.",
+      "accent": "#818CF8",
+      "audio_url": "./audio/songs/flow/m06_song.mp3",
+      "duration_ms": 85107,
+      "bpm": 104,
+      "style_label": "Sleek Neo-Soul / Chill R&B",
+      "lines": [
+        {
+          "id": "flow_m06_l01",
+          "phrase_id": "m06_p01",
+          "section": "[Verse 1]",
+          "en": "Nice to meet you.",
+          "thai": "ยินดีที่ได้รู้จักครับ",
+          "rom": "yin-dii thîi dâi rúu-jàk khráp",
+          "lyric_hook": "Step in the Sathorn tower, give a warm Thai wai — ยินดีที่ได้รู้จักครับ — nice to meet you, stand high!",
+          "start_ms": 8200,
+          "end_ms": 12700,
+          "syllables": [
+            {
+              "text": "yin",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "rúu",
+              "tone": "high"
+            },
+            {
+              "text": "jàk",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l02",
+          "phrase_id": "m06_p02",
+          "section": "[Verse 1]",
+          "en": "Here is my business card.",
+          "thai": "นี่นามบัตรของผมครับ",
+          "rom": "nîi naam-bàt khǎwng phǒm khráp",
+          "lyric_hook": "Two hands forward, pass your contact clean — นี่นามบัตรของผมครับ — here's my card on the scene!",
+          "start_ms": 12700,
+          "end_ms": 17200,
+          "syllables": [
+            {
+              "text": "nîi",
+              "tone": "falling"
+            },
+            {
+              "text": "naam",
+              "tone": "mid"
+            },
+            {
+              "text": "bàt",
+              "tone": "low"
+            },
+            {
+              "text": "khǎwng",
+              "tone": "rising"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l03",
+          "phrase_id": "m06_p03",
+          "section": "[Verse 1]",
+          "en": "I work in technology.",
+          "thai": "ผมทำงานด้านเทคโนโลยีครับ",
+          "rom": "phǒm tham-ngaan dâan thék-noo-loo-yii khráp",
+          "lyric_hook": "What field you build in? Tell the room with pride — ผมทำงานด้านเทคโนโลยีครับ — tech work, Bangkok side!",
+          "start_ms": 17200,
+          "end_ms": 21700,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "tham",
+              "tone": "mid"
+            },
+            {
+              "text": "ngaan",
+              "tone": "mid"
+            },
+            {
+              "text": "dâan",
+              "tone": "falling"
+            },
+            {
+              "text": "thék",
+              "tone": "high"
+            },
+            {
+              "text": "noo",
+              "tone": "mid"
+            },
+            {
+              "text": "loo",
+              "tone": "mid"
+            },
+            {
+              "text": "yii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l04",
+          "phrase_id": "m06_p04",
+          "section": "[Verse 1]",
+          "en": "I'm in Bangkok on business.",
+          "thai": "ผมมาทำงานที่กรุงเทพครับ",
+          "rom": "phǒm maa tham-ngaan thîi krung-thêep khráp",
+          "lyric_hook": "Flew in for the deals, tell them why you're here — ผมมาทำงานที่กรุงเทพครับ — Bangkok business clear!",
+          "start_ms": 21700,
+          "end_ms": 26200,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "tham",
+              "tone": "mid"
+            },
+            {
+              "text": "ngaan",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "krung",
+              "tone": "mid"
+            },
+            {
+              "text": "thêep",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l05",
+          "phrase_id": "m06_p05",
+          "section": "[Chorus]",
+          "en": "I'm staying here for one week.",
+          "thai": "ผมมาอยู่หนึ่งอาทิตย์ครับ",
+          "rom": "phǒm maa yùu nùeng aa-thít khráp",
+          "lyric_hook": "Seven days locked in, schedule tight and sleek — ผมมาอยู่หนึ่งอาทิตย์ครับ — staying here one week!",
+          "start_ms": 26200,
+          "end_ms": 30700,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "yùu",
+              "tone": "low"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "thít",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l06",
+          "phrase_id": "m06_p06",
+          "section": "[Chorus]",
+          "en": "May I add you on LINE?",
+          "thai": "ขอแอดไลน์ไว้ได้ไหมครับ",
+          "rom": "khǎw àet laai wái dâi mái khráp",
+          "lyric_hook": "Thailand runs on chat, pull your QR code fine — ขอแอดไลน์ไว้ได้ไหมครับ — add you on LINE?",
+          "start_ms": 30700,
+          "end_ms": 34980,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "àet",
+              "tone": "low"
+            },
+            {
+              "text": "laai",
+              "tone": "mid"
+            },
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l07",
+          "phrase_id": "m06_p07",
+          "section": "[Chorus]",
+          "en": "I'll send the details on LINE.",
+          "thai": "เดี๋ยวผมส่งรายละเอียดทางไลน์นะครับ",
+          "rom": "dǐao phǒm sòng raai-lá-ìat thaang laai ná khráp",
+          "lyric_hook": "Follow up fast so the momentum shines — เดี๋ยวผมส่งรายละเอียดทางไลน์นะครับ — details on LINE!",
+          "start_ms": 34980,
+          "end_ms": 39760,
+          "syllables": [
+            {
+              "text": "dǐao",
+              "tone": "rising"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "sòng",
+              "tone": "low"
+            },
+            {
+              "text": "raai",
+              "tone": "mid"
+            },
+            {
+              "text": "lá",
+              "tone": "high"
+            },
+            {
+              "text": "ìat",
+              "tone": "low"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "laai",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l08",
+          "phrase_id": "m06_p08",
+          "section": "[Chorus]",
+          "en": "Thank you for making time today.",
+          "thai": "ขอบคุณที่สละเวลามานะครับ",
+          "rom": "khàwp-khun thîi sà-là wee-laa maa ná khráp",
+          "lyric_hook": "Respect everyone's clock before you start the play — ขอบคุณที่สละเวลามานะครับ — thanks for your time today!",
+          "start_ms": 39760,
+          "end_ms": 46360,
+          "syllables": [
+            {
+              "text": "khàwp",
+              "tone": "low"
+            },
+            {
+              "text": "khun",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "là",
+              "tone": "low"
+            },
+            {
+              "text": "wee",
+              "tone": "mid"
+            },
+            {
+              "text": "laa",
+              "tone": "mid"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l09",
+          "phrase_id": "m06_p09",
+          "section": "[Verse 2]",
+          "en": "Let's start the meeting.",
+          "thai": "เริ่มประชุมกันเลยนะครับ",
+          "rom": "rôem prà-chum kan loei ná khráp",
+          "lyric_hook": "Coffee cups set, open up the deck right now — เริ่มประชุมกันเลยนะครับ — start the meeting, take a bow!",
+          "start_ms": 46360,
+          "end_ms": 50920,
+          "syllables": [
+            {
+              "text": "rôem",
+              "tone": "falling"
+            },
+            {
+              "text": "prà",
+              "tone": "low"
+            },
+            {
+              "text": "chum",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l10",
+          "phrase_id": "m06_p10",
+          "section": "[Verse 2]",
+          "en": "That sounds like a great idea.",
+          "thai": "ไอเดียดีมากเลยครับ",
+          "rom": "ai-dia dii mâak loei khráp",
+          "lyric_hook": "Partner drops a spark? Back it up sincere — ไอเดียดีมากเลยครับ — great idea right here!",
+          "start_ms": 52040,
+          "end_ms": 55440,
+          "syllables": [
+            {
+              "text": "ai",
+              "tone": "mid"
+            },
+            {
+              "text": "dia",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l11",
+          "phrase_id": "m06_p11",
+          "section": "[Verse 2]",
+          "en": "Let me check with my team first.",
+          "thai": "เดี๋ยวผมเช็กกับทีมก่อนนะครับ",
+          "rom": "dǐao phǒm chék kàp thiim kàwn ná khráp",
+          "lyric_hook": "Need to verify specs? Stay composed and smart — เดี๋ยวผมเช็กกับทีมก่อนนะครับ — check my team from the start!",
+          "start_ms": 55440,
+          "end_ms": 60300,
+          "syllables": [
+            {
+              "text": "dǐao",
+              "tone": "rising"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "kàp",
+              "tone": "low"
+            },
+            {
+              "text": "thiim",
+              "tone": "mid"
+            },
+            {
+              "text": "kàwn",
+              "tone": "low"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l12",
+          "phrase_id": "m06_p12",
+          "section": "[Verse 2]",
+          "en": "May I schedule a follow-up call?",
+          "thai": "ขอนัดคุยกันอีกรอบได้ไหมครับ",
+          "rom": "khǎw nát khui-kan ìik râwp dâi mái khráp",
+          "lyric_hook": "Keep the deal moving after everyone leaves — ขอนัดคุยกันอีกรอบได้ไหมครับ — next call, if you please?",
+          "start_ms": 60300,
+          "end_ms": 65200,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "nát",
+              "tone": "high"
+            },
+            {
+              "text": "khui",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "ìik",
+              "tone": "low"
+            },
+            {
+              "text": "râwp",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l13",
+          "phrase_id": "m06_p13",
+          "section": "[Outro]",
+          "en": "Does tomorrow afternoon work?",
+          "thai": "พรุ่งนี้บ่ายสะดวกไหมครับ",
+          "rom": "phrûng-níi bàai sà-dùak mái khráp",
+          "lyric_hook": "Check tomorrow's slot, keep the calendar tight — พรุ่งนี้บ่ายสะดวกไหมครับ — tomorrow afternoon alright?",
+          "start_ms": 65200,
+          "end_ms": 70780,
+          "syllables": [
+            {
+              "text": "phrûng",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "bàai",
+              "tone": "low"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "dùak",
+              "tone": "low"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l14",
+          "phrase_id": "m06_p14",
+          "section": "[Outro]",
+          "en": "I'll be there ten minutes early.",
+          "thai": "ผมจะไปถึงก่อนสิบนาทีครับ",
+          "rom": "phǒm jà pai thǔeng kàwn sìp naa-thii khráp",
+          "lyric_hook": "Show up sharp and early, earn trust on the dot — ผมจะไปถึงก่อนสิบนาทีครับ — ten minutes early on the spot!",
+          "start_ms": 70780,
+          "end_ms": 76520,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "jà",
+              "tone": "low"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "thǔeng",
+              "tone": "rising"
+            },
+            {
+              "text": "kàwn",
+              "tone": "low"
+            },
+            {
+              "text": "sìp",
+              "tone": "low"
+            },
+            {
+              "text": "naa",
+              "tone": "mid"
+            },
+            {
+              "text": "thii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m06_l15",
+          "phrase_id": "m06_p15",
+          "section": "[Outro]",
+          "en": "I look forward to working together.",
+          "thai": "ยินดีที่ได้ร่วมงานกันครับ",
+          "rom": "yin-dii thîi dâi rûam-ngaan kan khráp",
+          "lyric_hook": "Shake hands strong, future looking bright — ยินดีที่ได้ร่วมงานกันครับ — great to work together, right!",
+          "start_ms": 76520,
+          "end_ms": 83160,
+          "syllables": [
+            {
+              "text": "yin",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "rûam",
+              "tone": "falling"
+            },
+            {
+              "text": "ngaan",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m07",
+      "module_id": "m07",
+      "type": "flow_song",
+      "title": "LESSON 7 · CLIENT DINING",
+      "anchor_thai": "ชนแก้วครับ",
+      "anchor_rom": "chon kâew khráp",
+      "anchor_en": "GRACIOUS HOSTING",
+      "pattern_formula": "เชิญ...เลยครับ / มื้อนี้ผมเลี้ยงเองครับ = Thai Partner Hosting",
+      "tagline": "Host clients gracefully, toast, split bills & grab tax receipts at 102 BPM.",
+      "accent": "#FBBF24",
+      "audio_url": "./audio/songs/flow/m07_song.mp3",
+      "duration_ms": 85473,
+      "bpm": 102,
+      "style_label": "Warm Jazz-Hop / Rhodes Groove",
+      "lines": [
+        {
+          "id": "flow_m07_l01",
+          "phrase_id": "m07_p01",
+          "section": "[Verse 1]",
+          "en": "I have a reservation for four.",
+          "thai": "ผมจองโต๊ะไว้สี่ที่ครับ",
+          "rom": "phǒm jawng tó wái sìi thîi khráp",
+          "lyric_hook": "River view glowing, walk right through the door — ผมจองโต๊ะไว้สี่ที่ครับ — table booked for four!",
+          "start_ms": 8920,
+          "end_ms": 13860,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "jawng",
+              "tone": "mid"
+            },
+            {
+              "text": "tó",
+              "tone": "high"
+            },
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "sìi",
+              "tone": "low"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l02",
+          "phrase_id": "m07_p02",
+          "section": "[Verse 1]",
+          "en": "Please sit wherever you're comfortable.",
+          "thai": "เชิญนั่งตามสบายเลยครับ",
+          "rom": "choen nâng taam sà-baai loei khráp",
+          "lyric_hook": "Welcome your guests with genuine Bangkok grace — เชิญนั่งตามสบายเลยครับ — sit easy in this place!",
+          "start_ms": 13860,
+          "end_ms": 18560,
+          "syllables": [
+            {
+              "text": "choen",
+              "tone": "mid"
+            },
+            {
+              "text": "nâng",
+              "tone": "falling"
+            },
+            {
+              "text": "taam",
+              "tone": "mid"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "baai",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l03",
+          "phrase_id": "m07_p03",
+          "section": "[Verse 1]",
+          "en": "What do you recommend here?",
+          "thai": "ร้านนี้มีอะไรแนะนำไหมครับ",
+          "rom": "ráan níi mii à-rai náe-nam mái khráp",
+          "lyric_hook": "Ask the host what's famous when you scan the list — ร้านนี้มีอะไรแนะนำไหมครับ — signature dish not to miss?",
+          "start_ms": 18560,
+          "end_ms": 23540,
+          "syllables": [
+            {
+              "text": "ráan",
+              "tone": "high"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "náe",
+              "tone": "high"
+            },
+            {
+              "text": "nam",
+              "tone": "mid"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l04",
+          "phrase_id": "m07_p04",
+          "section": "[Verse 1]",
+          "en": "Feel free to order whatever you like.",
+          "thai": "สั่งได้เต็มที่เลยนะครับ",
+          "rom": "sàng dâi tem-thîi loei ná khráp",
+          "lyric_hook": "Open up the spread, make your partners feel grand — สั่งได้เต็มที่เลยนะครับ — order all across the land!",
+          "start_ms": 23540,
+          "end_ms": 28180,
+          "syllables": [
+            {
+              "text": "sàng",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "tem",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l05",
+          "phrase_id": "m07_p05",
+          "section": "[Chorus]",
+          "en": "Do you have any dietary restrictions?",
+          "thai": "มีอะไรที่ไม่ทานไหมครับ",
+          "rom": "mii à-rai thîi mâi thaan mái khráp",
+          "lyric_hook": "Check before you order so everybody's fine — มีอะไรที่ไม่ทานไหมครับ — any food to decline?",
+          "start_ms": 28180,
+          "end_ms": 31680,
+          "syllables": [
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "thaan",
+              "tone": "mid"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l06",
+          "phrase_id": "m07_p06",
+          "section": "[Chorus]",
+          "en": "Cheers!",
+          "thai": "ชนแก้วครับ",
+          "rom": "chon kâew khráp",
+          "lyric_hook": "Glasses in the air when the partnership clicks — ชนแก้วครับ — cheers, clink the glass in the mix!",
+          "start_ms": 33760,
+          "end_ms": 37360,
+          "syllables": [
+            {
+              "text": "chon",
+              "tone": "mid"
+            },
+            {
+              "text": "kâew",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l07",
+          "phrase_id": "m07_p07",
+          "section": "[Chorus]",
+          "en": "Tonight is on me.",
+          "thai": "มื้อนี้ผมเลี้ยงเองครับ",
+          "rom": "múe níi phǒm líang eng khráp",
+          "lyric_hook": "Step up like a host when the evening glows — มื้อนี้ผมเลี้ยงเองครับ — tonight's on me, let it flow!",
+          "start_ms": 38480,
+          "end_ms": 42240,
+          "syllables": [
+            {
+              "text": "múe",
+              "tone": "high"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "líang",
+              "tone": "high"
+            },
+            {
+              "text": "eng",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l08",
+          "phrase_id": "m07_p08",
+          "section": "[Chorus]",
+          "en": "May I get a separate bill?",
+          "thai": "ขอแยกบิลได้ไหมครับ",
+          "rom": "khǎw yâek bin dâi mái khráp",
+          "lyric_hook": "Splitting with the team? Ask calm on the beat — ขอแยกบิลได้ไหมครับ — separate bill, nice and neat?",
+          "start_ms": 43180,
+          "end_ms": 46720,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "yâek",
+              "tone": "falling"
+            },
+            {
+              "text": "bin",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l09",
+          "phrase_id": "m07_p09",
+          "section": "[Verse 2]",
+          "en": "May I have a tax receipt for the company?",
+          "thai": "ขอใบกำกับภาษีด้วยครับ",
+          "rom": "khǎw bai-kam-kàp phaa-sǐi dûai khráp",
+          "lyric_hook": "Expense report ready for the company file — ขอใบกำกับภาษีด้วยครับ — tax receipt with a smile!",
+          "start_ms": 46720,
+          "end_ms": 51420,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "bai",
+              "tone": "mid"
+            },
+            {
+              "text": "kam",
+              "tone": "mid"
+            },
+            {
+              "text": "kàp",
+              "tone": "low"
+            },
+            {
+              "text": "phaa",
+              "tone": "mid"
+            },
+            {
+              "text": "sǐi",
+              "tone": "rising"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l10",
+          "phrase_id": "m07_p10",
+          "section": "[Verse 2]",
+          "en": "How has business been lately?",
+          "thai": "ช่วงนี้ธุรกิจเป็นยังไงบ้างครับ",
+          "rom": "chûang níi thú-rá-kìt pen yang-ngai bâang khráp",
+          "lyric_hook": "Easy warm small talk over jasmine tea — ช่วงนี้ธุรกิจเป็นยังไงบ้างครับ — how's business, tell me!",
+          "start_ms": 51420,
+          "end_ms": 55200,
+          "syllables": [
+            {
+              "text": "chûang",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "thú",
+              "tone": "high"
+            },
+            {
+              "text": "rá",
+              "tone": "high"
+            },
+            {
+              "text": "kìt",
+              "tone": "low"
+            },
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "yang",
+              "tone": "mid"
+            },
+            {
+              "text": "ngai",
+              "tone": "mid"
+            },
+            {
+              "text": "bâang",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l11",
+          "phrase_id": "m07_p11",
+          "section": "[Verse 2]",
+          "en": "Do you come around this area often?",
+          "thai": "มาแถวนี้บ่อยไหมครับ",
+          "rom": "maa thǎeo níi bòi mái khráp",
+          "lyric_hook": "Keep the convo flowing in this neighborhood spot — มาแถวนี้บ่อยไหมครับ — come around here a lot?",
+          "start_ms": 56380,
+          "end_ms": 60860,
+          "syllables": [
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "thǎeo",
+              "tone": "rising"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "bòi",
+              "tone": "low"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l12",
+          "phrase_id": "m07_p12",
+          "section": "[Verse 2]",
+          "en": "The food here is really impressive.",
+          "thai": "อาหารร้านนี้อร่อยมากเลยครับ",
+          "rom": "aa-hǎan ráan níi à-ròi mâak loei khráp",
+          "lyric_hook": "Praise the chef's craft when every dish hits right — อาหารร้านนี้อร่อยมากเลยครับ — food's amazing tonight!",
+          "start_ms": 60860,
+          "end_ms": 65620,
+          "syllables": [
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "hǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "ráan",
+              "tone": "high"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "ròi",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l13",
+          "phrase_id": "m07_p13",
+          "section": "[Outro]",
+          "en": "Thank you for hosting me tonight.",
+          "thai": "ขอบคุณที่เลี้ยงข้าวคืนนี้นะครับ",
+          "rom": "khàwp-khun thîi líang khâao khuen níi ná khráp",
+          "lyric_hook": "When they picked up the tab, thank them warm and bright — ขอบคุณที่เลี้ยงข้าวคืนนี้นะครับ — thanks for hosting tonight!",
+          "start_ms": 65620,
+          "end_ms": 69420,
+          "syllables": [
+            {
+              "text": "khàwp",
+              "tone": "low"
+            },
+            {
+              "text": "khun",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "líang",
+              "tone": "high"
+            },
+            {
+              "text": "khâao",
+              "tone": "falling"
+            },
+            {
+              "text": "khuen",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l14",
+          "phrase_id": "m07_p14",
+          "section": "[Outro]",
+          "en": "Let's stay in touch.",
+          "thai": "ไว้ติดต่อกันเรื่อยๆ นะครับ",
+          "rom": "wái tìt-tàw kan rûeai-rûeai ná khráp",
+          "lyric_hook": "Build the bond long after dessert is through — ไว้ติดต่อกันเรื่อยๆ นะครับ — stay in touch, true!",
+          "start_ms": 70580,
+          "end_ms": 75260,
+          "syllables": [
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "tìt",
+              "tone": "low"
+            },
+            {
+              "text": "tàw",
+              "tone": "low"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "rûeai",
+              "tone": "falling"
+            },
+            {
+              "text": "rûeai",
+              "tone": "falling"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m07_l15",
+          "phrase_id": "m07_p15",
+          "section": "[Outro]",
+          "en": "Have a safe trip back.",
+          "thai": "เดินทางปลอดภัยนะครับ",
+          "rom": "doen-thaang plàwt-phai ná khráp",
+          "lyric_hook": "Wave by the car as they roll down the lane — เดินทางปลอดภัยนะครับ — safe trip back again!",
+          "start_ms": 75260,
+          "end_ms": 80300,
+          "syllables": [
+            {
+              "text": "doen",
+              "tone": "mid"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "plàwt",
+              "tone": "low"
+            },
+            {
+              "text": "phai",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m08",
+      "module_id": "m08",
+      "type": "flow_song",
+      "title": "LESSON 8 · SOCIALIZING & FRIENDS",
+      "anchor_thai": "เป็นยังไงบ้าง",
+      "anchor_rom": "pen yang-ngai bâang",
+      "anchor_en": "MAKING LOCAL FRIENDS",
+      "pattern_formula": "ผมชอบ...มากครับ / ไป...ด้วยกันไหมครับ = Warm Social Thai",
+      "tagline": "Easy Bangkok small talk, food invites & fun Thai replies at 116 BPM.",
+      "accent": "#2DD4BF",
+      "audio_url": "./audio/songs/flow/m08_song.mp3",
+      "duration_ms": 85603,
+      "bpm": 116,
+      "style_label": "Feel-Good Electro-Pop / Indie Bounce",
+      "lines": [
+        {
+          "id": "flow_m08_l01",
+          "phrase_id": "m08_p01",
+          "section": "[Verse 1]",
+          "en": "How's it going?",
+          "thai": "เป็นยังไงบ้างครับ",
+          "rom": "pen yang-ngai bâang khráp",
+          "lyric_hook": "Meet a new crew at a rooftop Bangkok spot — เป็นยังไงบ้างครับ — how's it going, what's hot?",
+          "start_ms": 8420,
+          "end_ms": 12980,
+          "syllables": [
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "yang",
+              "tone": "mid"
+            },
+            {
+              "text": "ngai",
+              "tone": "mid"
+            },
+            {
+              "text": "bâang",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l02",
+          "phrase_id": "m08_p02",
+          "section": "[Verse 1]",
+          "en": "I'm from abroad.",
+          "thai": "ผมมาจากต่างประเทศครับ",
+          "rom": "phǒm maa jàak tàang-prà-thêet khráp",
+          "lyric_hook": "Tell them where you flew from with an easy grin — ผมมาจากต่างประเทศครับ — from abroad, tuning in!",
+          "start_ms": 13080,
+          "end_ms": 16340,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "jàak",
+              "tone": "low"
+            },
+            {
+              "text": "tàang",
+              "tone": "low"
+            },
+            {
+              "text": "prà",
+              "tone": "low"
+            },
+            {
+              "text": "thêet",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l03",
+          "phrase_id": "m08_p03",
+          "section": "[Verse 1]",
+          "en": "I'm learning Thai.",
+          "thai": "ผมกำลังเรียนภาษาไทยครับ",
+          "rom": "phǒm kam-lang rian phaa-sǎa thai khráp",
+          "lyric_hook": "Drop a Thai line and watch their faces light — ผมกำลังเรียนภาษาไทยครับ — learning Thai day and night!",
+          "start_ms": 16340,
+          "end_ms": 20540,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "kam",
+              "tone": "mid"
+            },
+            {
+              "text": "lang",
+              "tone": "mid"
+            },
+            {
+              "text": "rian",
+              "tone": "mid"
+            },
+            {
+              "text": "phaa",
+              "tone": "mid"
+            },
+            {
+              "text": "sǎa",
+              "tone": "rising"
+            },
+            {
+              "text": "thai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l04",
+          "phrase_id": "m08_p04",
+          "section": "[Verse 1]",
+          "en": "I can speak a little Thai.",
+          "thai": "ผมพูดไทยได้นิดหน่อยครับ",
+          "rom": "phǒm phûut thai dâi nít-nòi khráp",
+          "lyric_hook": "Keep it humble and smooth, win the whole table fast — ผมพูดไทยได้นิดหน่อยครับ — speak a little, having a blast!",
+          "start_ms": 20540,
+          "end_ms": 24680,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "phûut",
+              "tone": "falling"
+            },
+            {
+              "text": "thai",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "nít",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l05",
+          "phrase_id": "m08_p05",
+          "section": "[Chorus]",
+          "en": "What's your name?",
+          "thai": "คุณชื่ออะไรครับ",
+          "rom": "khun chûe à-rai khráp",
+          "lyric_hook": "Break the ice quick, keep it friendly in the game — คุณชื่ออะไรครับ — hey, what's your name?",
+          "start_ms": 26500,
+          "end_ms": 29720,
+          "syllables": [
+            {
+              "text": "khun",
+              "tone": "mid"
+            },
+            {
+              "text": "chûe",
+              "tone": "falling"
+            },
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l06",
+          "phrase_id": "m08_p06",
+          "section": "[Chorus]",
+          "en": "Today is really hot.",
+          "thai": "วันนี้ร้อนมากเลยครับ",
+          "rom": "wan níi ráwn mâak loei khráp",
+          "lyric_hook": "Step outside at noon, feel that tropical blaze — วันนี้ร้อนมากเลยครับ — super hot these days!",
+          "start_ms": 30660,
+          "end_ms": 33980,
+          "syllables": [
+            {
+              "text": "wan",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "ráwn",
+              "tone": "high"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l07",
+          "phrase_id": "m08_p07",
+          "section": "[Chorus]",
+          "en": "It looks like it's about to rain.",
+          "thai": "ฝนกำลังจะตกครับ",
+          "rom": "fǒn kam-lang jà tòk khráp",
+          "lyric_hook": "Dark clouds rolling in over the Bangkok sky — ฝนกำลังจะตกครับ — looks like rain rolling by!",
+          "start_ms": 33980,
+          "end_ms": 41900,
+          "syllables": [
+            {
+              "text": "fǒn",
+              "tone": "rising"
+            },
+            {
+              "text": "kam",
+              "tone": "mid"
+            },
+            {
+              "text": "lang",
+              "tone": "mid"
+            },
+            {
+              "text": "jà",
+              "tone": "low"
+            },
+            {
+              "text": "tòk",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l08",
+          "phrase_id": "m08_p08",
+          "section": "[Chorus]",
+          "en": "I really love Thailand.",
+          "thai": "ผมชอบเมืองไทยมากครับ",
+          "rom": "phǒm châwp mueang-thai mâak khráp",
+          "lyric_hook": "Say it from the heart, watch every local smile — ผมชอบเมืองไทยมากครับ — love Thailand by a mile!",
+          "start_ms": 42360,
+          "end_ms": 48100,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "châwp",
+              "tone": "falling"
+            },
+            {
+              "text": "mueang",
+              "tone": "mid"
+            },
+            {
+              "text": "thai",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l09",
+          "phrase_id": "m08_p09",
+          "section": "[Verse 2]",
+          "en": "I really love Thai food.",
+          "thai": "ผมชอบอาหารไทยมากครับ",
+          "rom": "phǒm châwp aa-hǎan thai mâak khráp",
+          "lyric_hook": "Mango sticky rice, boat noodles, som tam fire — ผมชอบอาหารไทยมากครับ — Thai food takes me higher!",
+          "start_ms": 50160,
+          "end_ms": 54180,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "châwp",
+              "tone": "falling"
+            },
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "hǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "thai",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l10",
+          "phrase_id": "m08_p10",
+          "section": "[Verse 2]",
+          "en": "Have you been busy lately?",
+          "thai": "ช่วงนี้ยุ่งไหมครับ",
+          "rom": "chûang níi yûng mái khráp",
+          "lyric_hook": "Check in on a friend when the work week flies — ช่วงนี้ยุ่งไหมครับ — been busy? Tell me why!",
+          "start_ms": 54920,
+          "end_ms": 58120,
+          "syllables": [
+            {
+              "text": "chûang",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "yûng",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l11",
+          "phrase_id": "m08_p11",
+          "section": "[Verse 2]",
+          "en": "Want to go grab a meal together?",
+          "thai": "ไปกินข้าวด้วยกันไหมครับ",
+          "rom": "pai kin-khâao dûai-kan mái khráp",
+          "lyric_hook": "Best way to bond in Thailand, never eat alone — ไปกินข้าวด้วยกันไหมครับ — grab a meal, set the tone?",
+          "start_ms": 60060,
+          "end_ms": 63080,
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "kin",
+              "tone": "mid"
+            },
+            {
+              "text": "khâao",
+              "tone": "falling"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l12",
+          "phrase_id": "m08_p12",
+          "section": "[Verse 2]",
+          "en": "Let me know whenever you're free.",
+          "thai": "ว่างเมื่อไหร่บอกผมนะครับ",
+          "rom": "wâang mûea-rài bàwk phǒm ná khráp",
+          "lyric_hook": "Keep plans relaxed, open door any day — ว่างเมื่อไหร่บอกผมนะครับ — tell me when you're free to play!",
+          "start_ms": 64080,
+          "end_ms": 67380,
+          "syllables": [
+            {
+              "text": "wâang",
+              "tone": "falling"
+            },
+            {
+              "text": "mûea",
+              "tone": "falling"
+            },
+            {
+              "text": "rài",
+              "tone": "low"
+            },
+            {
+              "text": "bàwk",
+              "tone": "low"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l13",
+          "phrase_id": "m08_p13",
+          "section": "[Outro]",
+          "en": "I'll message you shortly.",
+          "thai": "เดี๋ยวผมทักไปนะครับ",
+          "rom": "dǐao phǒm thák pai ná khráp",
+          "lyric_hook": "Swapped contacts fast, keep the chat alive — เดี๋ยวผมทักไปนะครับ — I'll message you, high five!",
+          "start_ms": 68900,
+          "end_ms": 74020,
+          "syllables": [
+            {
+              "text": "dǐao",
+              "tone": "rising"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "thák",
+              "tone": "high"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l14",
+          "phrase_id": "m08_p14",
+          "section": "[Outro]",
+          "en": "Thai is really fun.",
+          "thai": "ภาษาไทยสนุกมากครับ",
+          "rom": "phaa-sǎa thai sà-nùk mâak khráp",
+          "lyric_hook": "Every tone clicks in, yeah the rhythm's won — ภาษาไทยสนุกมากครับ — Thai is really fun!",
+          "start_ms": 75200,
+          "end_ms": 78980,
+          "syllables": [
+            {
+              "text": "phaa",
+              "tone": "mid"
+            },
+            {
+              "text": "sǎa",
+              "tone": "rising"
+            },
+            {
+              "text": "thai",
+              "tone": "mid"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "nùk",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m08_l15",
+          "phrase_id": "m08_p15",
+          "section": "[Outro]",
+          "en": "See you again next time.",
+          "thai": "ไว้เจอกันใหม่นะครับ",
+          "rom": "wái joe-kan mài ná khráp",
+          "lyric_hook": "Fist bump at the door as the neon glows — ไว้เจอกันใหม่นะครับ — see you next time, bro!",
+          "start_ms": 80820,
+          "end_ms": 84000,
+          "syllables": [
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "joe",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "mài",
+              "tone": "low"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m09",
+      "module_id": "m09",
+      "type": "flow_song",
+      "title": "LESSON 9 · FIXING PROBLEMS & RX",
+      "anchor_thai": "ช่วยเช็กให้หน่อย",
+      "anchor_rom": "chûai chék hâi nòi",
+      "anchor_en": "CALM PROBLEM SOLVING",
+      "pattern_formula": "ผมแพ้... / ผมปวด... / ช่วย...หน่อยได้ไหมครับ = Calm Thai Fixes",
+      "tagline": "Resolve bill mix-ups, AC/Wi-Fi issues, allergies & pharmacy runs at 106 BPM.",
+      "accent": "#FB7185",
+      "audio_url": "./audio/songs/flow/m09_song.mp3",
+      "duration_ms": 84872,
+      "bpm": 106,
+      "style_label": "Steady Pop-Rap / Clear Cadence",
+      "lines": [
+        {
+          "id": "flow_m09_l01",
+          "phrase_id": "m09_p01",
+          "section": "[Verse 1]",
+          "en": "Excuse me, there's a small mistake.",
+          "thai": "ขอโทษครับ อันนี้น่าจะผิดนิดหน่อยครับ",
+          "rom": "khǎw-thôot khráp an níi nâa jà phìt nít-nòi khráp",
+          "lyric_hook": "Stay cool when something's off, keep your voice light — ขอโทษครับ อันนี้น่าจะผิดนิดหน่อยครับ — small mix-up, set it right!",
+          "start_ms": 7980,
+          "end_ms": 12940,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "thôot",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "nâa",
+              "tone": "falling"
+            },
+            {
+              "text": "jà",
+              "tone": "low"
+            },
+            {
+              "text": "phìt",
+              "tone": "low"
+            },
+            {
+              "text": "nít",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l02",
+          "phrase_id": "m09_p02",
+          "section": "[Verse 1]",
+          "en": "I didn't order this item.",
+          "thai": "อันนี้ผมไม่ได้สั่งครับ",
+          "rom": "an níi phǒm mâi dâi sàng khráp",
+          "lyric_hook": "Extra dish landed on your table out of the blue — อันนี้ผมไม่ได้สั่งครับ — didn't order this one, true!",
+          "start_ms": 12940,
+          "end_ms": 17460,
+          "syllables": [
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "sàng",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l03",
+          "phrase_id": "m09_p03",
+          "section": "[Verse 1]",
+          "en": "Could you check the bill again?",
+          "thai": "ช่วยเช็กบิลให้อีกทีได้ไหมครับ",
+          "rom": "chûai chék bin hâi ìik thii dâi mái khráp",
+          "lyric_hook": "Numbers look off? Smile calm and stay zen — ช่วยเช็กบิลให้อีกทีได้ไหมครับ — check the bill again?",
+          "start_ms": 18440,
+          "end_ms": 22000,
+          "syllables": [
+            {
+              "text": "chûai",
+              "tone": "falling"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "bin",
+              "tone": "mid"
+            },
+            {
+              "text": "hâi",
+              "tone": "falling"
+            },
+            {
+              "text": "ìik",
+              "tone": "low"
+            },
+            {
+              "text": "thii",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l04",
+          "phrase_id": "m09_p04",
+          "section": "[Verse 1]",
+          "en": "May I have a receipt, please?",
+          "thai": "ขอใบเสร็จด้วยครับ",
+          "rom": "khǎw bai-sèt dûai khráp",
+          "lyric_hook": "Paid up clean, grab the paper before you leave — ขอใบเสร็จด้วยครับ — receipt for my sleeve!",
+          "start_ms": 22000,
+          "end_ms": 26500,
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "bai",
+              "tone": "mid"
+            },
+            {
+              "text": "sèt",
+              "tone": "low"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l05",
+          "phrase_id": "m09_p05",
+          "section": "[Chorus]",
+          "en": "The air conditioner isn't cold.",
+          "thai": "แอร์ไม่เย็นเลยครับ",
+          "rom": "ae mâi yen loei khráp",
+          "lyric_hook": "Hotel room feeling warm in the Bangkok night? — แอร์ไม่เย็นเลยครับ — AC's not cold alright!",
+          "start_ms": 27060,
+          "end_ms": 30620,
+          "syllables": [
+            {
+              "text": "ae",
+              "tone": "mid"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "yen",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l06",
+          "phrase_id": "m09_p06",
+          "section": "[Chorus]",
+          "en": "The Wi-Fi isn't working.",
+          "thai": "ไวไฟใช้ไม่ได้ครับ",
+          "rom": "wai-fai chái mâi dâi khráp",
+          "lyric_hook": "Laptop won't load, signal dropped out flat — ไวไฟใช้ไม่ได้ครับ — Wi-Fi's down, fix that!",
+          "start_ms": 31540,
+          "end_ms": 35640,
+          "syllables": [
+            {
+              "text": "wai",
+              "tone": "mid"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "chái",
+              "tone": "high"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l07",
+          "phrase_id": "m09_p07",
+          "section": "[Chorus]",
+          "en": "I left my bag behind.",
+          "thai": "ผมลืมกระเป๋าไว้ครับ",
+          "rom": "phǒm luem krà-pǎo wái khráp",
+          "lyric_hook": "Check the back seat quick! Keep calm, don't flag — ผมลืมกระเป๋าไว้ครับ — I left behind my bag!",
+          "start_ms": 35640,
+          "end_ms": 40100,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "luem",
+              "tone": "mid"
+            },
+            {
+              "text": "krà",
+              "tone": "low"
+            },
+            {
+              "text": "pǎo",
+              "tone": "rising"
+            },
+            {
+              "text": "wái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l08",
+          "phrase_id": "m09_p08",
+          "section": "[Chorus]",
+          "en": "I have a headache.",
+          "thai": "ผมปวดหัวครับ",
+          "rom": "phǒm pùat hǔa khráp",
+          "lyric_hook": "Head pounding hard after a long flight through? — ผมปวดหัวครับ — got a headache too!",
+          "start_ms": 40100,
+          "end_ms": 44360,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "pùat",
+              "tone": "low"
+            },
+            {
+              "text": "hǔa",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l09",
+          "phrase_id": "m09_p09",
+          "section": "[Verse 2]",
+          "en": "I have an upset stomach.",
+          "thai": "ผมปวดท้องครับ",
+          "rom": "phǒm pùat tháwng khráp",
+          "lyric_hook": "Street spice hit hard? Tell the pharmacist clear — ผมปวดท้องครับ — upset stomach right here!",
+          "start_ms": 45220,
+          "end_ms": 49200,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "pùat",
+              "tone": "low"
+            },
+            {
+              "text": "tháwng",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l10",
+          "phrase_id": "m09_p10",
+          "section": "[Verse 2]",
+          "en": "Do you have medicine for a cold?",
+          "thai": "มียาแก้หวัดไหมครับ",
+          "rom": "mii yaa kâe wàt mái khráp",
+          "lyric_hook": "Sniffles kicking in? Ask straight at the counter — มียาแก้หวัดไหมครับ — cold medicine to counter?",
+          "start_ms": 50040,
+          "end_ms": 53720,
+          "syllables": [
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "yaa",
+              "tone": "mid"
+            },
+            {
+              "text": "kâe",
+              "tone": "falling"
+            },
+            {
+              "text": "wàt",
+              "tone": "low"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l11",
+          "phrase_id": "m09_p11",
+          "section": "[Verse 2]",
+          "en": "I'm allergic to peanuts.",
+          "thai": "ผมแพ้ถั่วลิสงครับ",
+          "rom": "phǒm pháe thùa-lí-sǒng khráp",
+          "lyric_hook": "Important food check before you take a bite — ผมแพ้ถั่วลิสงครับ — peanut allergy, keep it tight!",
+          "start_ms": 54680,
+          "end_ms": 58200,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "pháe",
+              "tone": "high"
+            },
+            {
+              "text": "thùa",
+              "tone": "low"
+            },
+            {
+              "text": "lí",
+              "tone": "high"
+            },
+            {
+              "text": "sǒng",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l12",
+          "phrase_id": "m09_p12",
+          "section": "[Verse 2]",
+          "en": "I'm allergic to seafood.",
+          "thai": "ผมแพ้อาหารทะเลครับ",
+          "rom": "phǒm pháe aa-hǎan thá-lee khráp",
+          "lyric_hook": "Same for shrimp and crab, say it crystal clear — ผมแพ้อาหารทะเลครับ — no seafood near!",
+          "start_ms": 59060,
+          "end_ms": 62780,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "pháe",
+              "tone": "high"
+            },
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "hǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "thá",
+              "tone": "high"
+            },
+            {
+              "text": "lee",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l13",
+          "phrase_id": "m09_p13",
+          "section": "[Outro]",
+          "en": "Where is the nearest pharmacy?",
+          "thai": "ร้านขายยาที่ใกล้ที่สุดอยู่ไหนครับ",
+          "rom": "ráan khǎai-yaa thîi klâi thîi-sùt yùu nǎi khráp",
+          "lyric_hook": "Need a green cross sign right down the block? — ร้านขายยาที่ใกล้ที่สุดอยู่ไหนครับ — nearest pharmacy walk?",
+          "start_ms": 62780,
+          "end_ms": 67380,
+          "syllables": [
+            {
+              "text": "ráan",
+              "tone": "high"
+            },
+            {
+              "text": "khǎai",
+              "tone": "rising"
+            },
+            {
+              "text": "yaa",
+              "tone": "mid"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "klâi",
+              "tone": "falling"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "sùt",
+              "tone": "low"
+            },
+            {
+              "text": "yùu",
+              "tone": "low"
+            },
+            {
+              "text": "nǎi",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l14",
+          "phrase_id": "m09_p14",
+          "section": "[Outro]",
+          "en": "Could you help translate this?",
+          "thai": "ช่วยแปลอันนี้ให้หน่อยได้ไหมครับ",
+          "rom": "chûai plae an níi hâi nòi dâi mái khráp",
+          "lyric_hook": "Label all in Thai? Ask a local with ease — ช่วยแปลอันนี้ให้หน่อยได้ไหมครับ — translate this, please?",
+          "start_ms": 68340,
+          "end_ms": 71920,
+          "syllables": [
+            {
+              "text": "chûai",
+              "tone": "falling"
+            },
+            {
+              "text": "plae",
+              "tone": "mid"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "hâi",
+              "tone": "falling"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m09_l15",
+          "phrase_id": "m09_p15",
+          "section": "[Outro]",
+          "en": "No worries, take your time.",
+          "thai": "ไม่เป็นไรครับ ไม่ต้องรีบครับ",
+          "rom": "mâi pen rai khráp mâi tâwng rîip khráp",
+          "lyric_hook": "Thai cool heart wins every single time — ไม่เป็นไรครับ ไม่ต้องรีบครับ — no rush, feel fine!",
+          "start_ms": 72580,
+          "end_ms": 76580,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            },
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "tâwng",
+              "tone": "falling"
+            },
+            {
+              "text": "rîip",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m10",
+      "module_id": "m10",
+      "type": "flow_song",
+      "title": "LESSON 10 · EVENING WIND-DOWN",
+      "anchor_thai": "ฝันดีครับ",
+      "anchor_rom": "fǎn dii khráp",
+      "anchor_en": "NIGHT & SWEET DREAMS",
+      "pattern_formula": "...นะครับ / กลับบ้านดีๆ / ฝันดีครับ = Warm Late-Night Thai",
+      "tagline": "Relaxed late-evening Bangkok Thai, safe-home wishes & sweet dreams at 92 BPM.",
+      "accent": "#A78BFA",
+      "audio_url": "./audio/songs/flow/m10_song.mp3",
+      "duration_ms": 85473,
+      "bpm": 92,
+      "style_label": "Dreamy Bangkok Lo-Fi R&B",
+      "lines": [
+        {
+          "id": "flow_m10_l01",
+          "phrase_id": "m10_p01",
+          "section": "[Verse 1]",
+          "en": "Today was really tiring.",
+          "thai": "วันนี้เหนื่อยมากครับ",
+          "rom": "wan níi nùeai mâak khráp",
+          "lyric_hook": "City slows down after a long Bangkok day — วันนี้เหนื่อยมากครับ — tired in a good way!",
+          "start_ms": 5000,
+          "end_ms": 10380,
+          "syllables": [
+            {
+              "text": "wan",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "nùeai",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l02",
+          "phrase_id": "m10_p02",
+          "section": "[Verse 1]",
+          "en": "I'm starting to feel sleepy.",
+          "thai": "ผมเริ่มง่วงแล้วครับ",
+          "rom": "phǒm rôem ngûang láew khráp",
+          "lyric_hook": "Eyelids getting heavy as the midnight glows — ผมเริ่มง่วงแล้วครับ — sleepy vibe flows!",
+          "start_ms": 10380,
+          "end_ms": 15580,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "rôem",
+              "tone": "falling"
+            },
+            {
+              "text": "ngûang",
+              "tone": "falling"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l03",
+          "phrase_id": "m10_p03",
+          "section": "[Verse 1]",
+          "en": "I'm going to bed now.",
+          "thai": "ผมจะไปนอนแล้วครับ",
+          "rom": "phǒm jà pai nawn láew khráp",
+          "lyric_hook": "Plug the phone in, let the pillows call — ผมจะไปนอนแล้วครับ — off to bed, night all!",
+          "start_ms": 15580,
+          "end_ms": 20980,
+          "syllables": [
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "jà",
+              "tone": "low"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "nawn",
+              "tone": "mid"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l04",
+          "phrase_id": "m10_p04",
+          "section": "[Verse 1]",
+          "en": "It's very late already.",
+          "thai": "ดึกมากแล้วครับ",
+          "rom": "dùek mâak láew khráp",
+          "lyric_hook": "Clock ticks past twelve, skyline turning dim — ดึกมากแล้วครับ — super late, wind down slim!",
+          "start_ms": 20980,
+          "end_ms": 25920,
+          "syllables": [
+            {
+              "text": "dùek",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l05",
+          "phrase_id": "m10_p05",
+          "section": "[Chorus]",
+          "en": "Get plenty of rest.",
+          "thai": "พักผ่อนเยอะๆ นะครับ",
+          "rom": "phák-phàwn yóe-yóe ná khráp",
+          "lyric_hook": "Send warm care before the night wraps tight — พักผ่อนเยอะๆ นะครับ — get plenty rest tonight!",
+          "start_ms": 25920,
+          "end_ms": 31160,
+          "syllables": [
+            {
+              "text": "phák",
+              "tone": "high"
+            },
+            {
+              "text": "phàwn",
+              "tone": "low"
+            },
+            {
+              "text": "yóe",
+              "tone": "high"
+            },
+            {
+              "text": "yóe",
+              "tone": "high"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l06",
+          "phrase_id": "m10_p06",
+          "section": "[Chorus]",
+          "en": "Take good care of yourself.",
+          "thai": "ดูแลตัวเองดีๆ นะครับ",
+          "rom": "duu-lae tua-eng dii-dii ná khráp",
+          "lyric_hook": "Sincere male softness, gentle and true — ดูแลตัวเองดีๆ นะครับ — take good care of you!",
+          "start_ms": 31160,
+          "end_ms": 36420,
+          "syllables": [
+            {
+              "text": "duu",
+              "tone": "mid"
+            },
+            {
+              "text": "lae",
+              "tone": "mid"
+            },
+            {
+              "text": "tua",
+              "tone": "mid"
+            },
+            {
+              "text": "eng",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l07",
+          "phrase_id": "m10_p07",
+          "section": "[Chorus]",
+          "en": "Tonight it's raining softly.",
+          "thai": "คืนนี้ฝนตกเบาๆ ครับ",
+          "rom": "khuen níi fǒn tòk bao-bao khráp",
+          "lyric_hook": "Drops on the glass, mellow Bangkok sound — คืนนี้ฝนตกเบาๆ ครับ — soft rain all around!",
+          "start_ms": 36420,
+          "end_ms": 41480,
+          "syllables": [
+            {
+              "text": "khuen",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "fǒn",
+              "tone": "rising"
+            },
+            {
+              "text": "tòk",
+              "tone": "low"
+            },
+            {
+              "text": "bao",
+              "tone": "mid"
+            },
+            {
+              "text": "bao",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l08",
+          "phrase_id": "m10_p08",
+          "section": "[Chorus]",
+          "en": "It's so quiet and peaceful.",
+          "thai": "เงียบสงบดีมากครับ",
+          "rom": "ngîap sà-ngòp dii mâak khráp",
+          "lyric_hook": "Breathe deep and slow, let the rush fade away — เงียบสงบดีมากครับ — quiet peace to stay!",
+          "start_ms": 41480,
+          "end_ms": 46700,
+          "syllables": [
+            {
+              "text": "ngîap",
+              "tone": "falling"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "ngòp",
+              "tone": "low"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l09",
+          "phrase_id": "m10_p09",
+          "section": "[Verse 2]",
+          "en": "The air is cool and comfortable.",
+          "thai": "อากาศเย็นสบายครับ",
+          "rom": "aa-kàat yen sà-baai khráp",
+          "lyric_hook": "Balcony breeze after the rain rolls past — อากาศเย็นสบายครับ — cool air at last!",
+          "start_ms": 46700,
+          "end_ms": 52020,
+          "syllables": [
+            {
+              "text": "aa",
+              "tone": "mid"
+            },
+            {
+              "text": "kàat",
+              "tone": "low"
+            },
+            {
+              "text": "yen",
+              "tone": "mid"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "baai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l10",
+          "phrase_id": "m10_p10",
+          "section": "[Verse 2]",
+          "en": "Could you turn off the lights?",
+          "thai": "ปิดไฟได้ไหมครับ",
+          "rom": "pìt fai dâi mái khráp",
+          "lyric_hook": "Ready to drift off in the cozy dark? — ปิดไฟได้ไหมครับ — turn the lights off, no spark?",
+          "start_ms": 52020,
+          "end_ms": 57060,
+          "syllables": [
+            {
+              "text": "pìt",
+              "tone": "low"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l11",
+          "phrase_id": "m10_p11",
+          "section": "[Verse 2]",
+          "en": "Let's talk tomorrow.",
+          "thai": "ค่อยคุยกันพรุ่งนี้นะครับ",
+          "rom": "khôi khui-kan phrûng-níi ná khráp",
+          "lyric_hook": "Save the rest of the chat for a fresh bright dawn — ค่อยคุยกันพรุ่งนี้นะครับ — talk tomorrow, carry on!",
+          "start_ms": 57060,
+          "end_ms": 62360,
+          "syllables": [
+            {
+              "text": "khôi",
+              "tone": "falling"
+            },
+            {
+              "text": "khui",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "phrûng",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l12",
+          "phrase_id": "m10_p12",
+          "section": "[Verse 2]",
+          "en": "See you tomorrow.",
+          "thai": "พรุ่งนี้เจอกันนะครับ",
+          "rom": "phrûng-níi joe-kan ná khráp",
+          "lyric_hook": "Lock in the plan before you close your eyes — พรุ่งนี้เจอกันนะครับ — see you under morning skies!",
+          "start_ms": 62360,
+          "end_ms": 67240,
+          "syllables": [
+            {
+              "text": "phrûng",
+              "tone": "falling"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "joe",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l13",
+          "phrase_id": "m10_p13",
+          "section": "[Outro]",
+          "en": "Get home safely.",
+          "thai": "กลับบ้านดีๆ นะครับ",
+          "rom": "klàp bâan dii-dii ná khráp",
+          "lyric_hook": "Walk your friends to the cab in the soft street glow — กลับบ้านดีๆ นะครับ — get home safe, go slow!",
+          "start_ms": 67240,
+          "end_ms": 72600,
+          "syllables": [
+            {
+              "text": "klàp",
+              "tone": "low"
+            },
+            {
+              "text": "bâan",
+              "tone": "falling"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l14",
+          "phrase_id": "m10_p14",
+          "section": "[Outro]",
+          "en": "Let me know when you get home.",
+          "thai": "ถึงบ้านแล้วบอกผมนะครับ",
+          "rom": "thǔeng bâan láew bàwk phǒm ná khráp",
+          "lyric_hook": "Classic Thai care message on LINE tonight — ถึงบ้านแล้วบอกผมนะครับ — text me when you're home alright!",
+          "start_ms": 72600,
+          "end_ms": 77640,
+          "syllables": [
+            {
+              "text": "thǔeng",
+              "tone": "rising"
+            },
+            {
+              "text": "bâan",
+              "tone": "falling"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "bàwk",
+              "tone": "low"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m10_l15",
+          "phrase_id": "m10_p15",
+          "section": "[Outro]",
+          "en": "Sweet dreams.",
+          "thai": "ฝันดีครับ",
+          "rom": "fǎn dii khráp",
+          "lyric_hook": "Rest easy Bangkok, let the night drift free — ฝันดีครับ — sweet dreams, peacefully!",
+          "start_ms": 77640,
+          "end_ms": 82640,
+          "syllables": [
+            {
+              "text": "fǎn",
+              "tone": "rising"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m11",
+      "module_id": "m11",
+      "type": "flow_song",
+      "title": "LESSON 11 · NUMBERS, MONEY & TIME",
+      "anchor_thai": "กี่โมงแล้ว",
+      "anchor_rom": "kìi moong láew",
+      "anchor_en": "NUMBERS, BAHT & CLOCK",
+      "pattern_formula": "เอา...อัน / ...บาทครับ / เจอกัน...นะครับ = Money & Time Fluency",
+      "tagline": "Count real spoken numbers, baht notes, split bills & Thai 6-hour clock at 112 BPM.",
+      "accent": "#38BDF8",
+      "audio_url": "./audio/songs/flow/m11_song.mp3",
+      "duration_ms": 83644,
+      "bpm": 112,
+      "style_label": "Crisp Rhythmic Dance-Pop / Count Groove",
+      "lines": [
+        {
+          "id": "flow_m11_l01",
+          "phrase_id": "m11_p01",
+          "section": "[Verse 1]",
+          "en": "One of these, please.",
+          "thai": "เอาหนึ่งอันครับ",
+          "rom": "ao nùeng an khráp",
+          "lyric_hook": "Count it on the beat, start simple at one — เอาหนึ่งอันครับ — one of these, job done!",
+          "start_ms": 8580,
+          "end_ms": 12940,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l02",
+          "phrase_id": "m11_p02",
+          "section": "[Verse 1]",
+          "en": "Two portions, please.",
+          "thai": "เอาสองที่ครับ",
+          "rom": "ao sǎwng thîi khráp",
+          "lyric_hook": "Ordering dinner for two? Double up the plate — เอาสองที่ครับ — two portions, feels great!",
+          "start_ms": 12940,
+          "end_ms": 17320,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "sǎwng",
+              "tone": "rising"
+            },
+            {
+              "text": "thîi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l03",
+          "phrase_id": "m11_p03",
+          "section": "[Verse 1]",
+          "en": "Three people altogether.",
+          "thai": "มาสามคนครับ",
+          "rom": "maa sǎam khon khráp",
+          "lyric_hook": "Walking in the spot with the squad by your side — มาสามคนครับ — three people inside!",
+          "start_ms": 17320,
+          "end_ms": 21620,
+          "syllables": [
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "sǎam",
+              "tone": "rising"
+            },
+            {
+              "text": "khon",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l04",
+          "phrase_id": "m11_p04",
+          "section": "[Verse 1]",
+          "en": "Twenty baht.",
+          "thai": "ยี่สิบบาทครับ",
+          "rom": "yîi-sìp bàat khráp",
+          "lyric_hook": "Green note out for a street snack quick — ยี่สิบบาทครับ — twenty baht, slick!",
+          "start_ms": 21620,
+          "end_ms": 26060,
+          "syllables": [
+            {
+              "text": "yîi",
+              "tone": "falling"
+            },
+            {
+              "text": "sìp",
+              "tone": "low"
+            },
+            {
+              "text": "bàat",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l05",
+          "phrase_id": "m11_p05",
+          "section": "[Chorus]",
+          "en": "Fifty baht.",
+          "thai": "ห้าสิบบาทครับ",
+          "rom": "hâa-sìp bàat khráp",
+          "lyric_hook": "Blue note ready for the noodle bowl heat — ห้าสิบบาทครับ — fifty baht on the street!",
+          "start_ms": 26060,
+          "end_ms": 30360,
+          "syllables": [
+            {
+              "text": "hâa",
+              "tone": "falling"
+            },
+            {
+              "text": "sìp",
+              "tone": "low"
+            },
+            {
+              "text": "bàat",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l06",
+          "phrase_id": "m11_p06",
+          "section": "[Chorus]",
+          "en": "One hundred baht.",
+          "thai": "หนึ่งร้อยบาทครับ",
+          "rom": "nùeng-rói bàat khráp",
+          "lyric_hook": "Red note crisp in your Bangkok hand — หนึ่งร้อยบาทครับ — one hundred baht grand!",
+          "start_ms": 30360,
+          "end_ms": 34780,
+          "syllables": [
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "rói",
+              "tone": "high"
+            },
+            {
+              "text": "bàat",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l07",
+          "phrase_id": "m11_p07",
+          "section": "[Chorus]",
+          "en": "Five hundred baht.",
+          "thai": "ห้าร้อยบาทครับ",
+          "rom": "hâa-rói bàat khráp",
+          "lyric_hook": "Purple note shining when the dinner's fine — ห้าร้อยบาทครับ — five hundred baht on time!",
+          "start_ms": 34780,
+          "end_ms": 39140,
+          "syllables": [
+            {
+              "text": "hâa",
+              "tone": "falling"
+            },
+            {
+              "text": "rói",
+              "tone": "high"
+            },
+            {
+              "text": "bàat",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l08",
+          "phrase_id": "m11_p08",
+          "section": "[Chorus]",
+          "en": "Do you have change for a thousand-baht note?",
+          "thai": "มีทอนแบงก์พันไหมครับ",
+          "rom": "mii thawn báeng phan mái khráp",
+          "lyric_hook": "Big brown note? Ask smooth before you pay — มีทอนแบงก์พันไหมครับ — change for a thousand today?",
+          "start_ms": 39140,
+          "end_ms": 43360,
+          "syllables": [
+            {
+              "text": "mii",
+              "tone": "mid"
+            },
+            {
+              "text": "thawn",
+              "tone": "mid"
+            },
+            {
+              "text": "báeng",
+              "tone": "high"
+            },
+            {
+              "text": "phan",
+              "tone": "mid"
+            },
+            {
+              "text": "mái",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l09",
+          "phrase_id": "m11_p09",
+          "section": "[Verse 2]",
+          "en": "Let's split the bill evenly.",
+          "thai": "หารเท่ากันเลยครับ",
+          "rom": "hǎan thâo-kan loei khráp",
+          "lyric_hook": "Fair play with friends when the check arrives — หารเท่ากันเลยครับ — split it even, high fives!",
+          "start_ms": 43360,
+          "end_ms": 50200,
+          "syllables": [
+            {
+              "text": "hǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "thâo",
+              "tone": "falling"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l10",
+          "phrase_id": "m11_p10",
+          "section": "[Verse 2]",
+          "en": "What time is it right now?",
+          "thai": "ตอนนี้กี่โมงแล้วครับ",
+          "rom": "tawn níi kìi moong láew khráp",
+          "lyric_hook": "Glance at your wrist, check the Bangkok hour — ตอนนี้กี่โมงแล้วครับ — what time is it right now?",
+          "start_ms": 50200,
+          "end_ms": 54420,
+          "syllables": [
+            {
+              "text": "tawn",
+              "tone": "mid"
+            },
+            {
+              "text": "níi",
+              "tone": "high"
+            },
+            {
+              "text": "kìi",
+              "tone": "low"
+            },
+            {
+              "text": "moong",
+              "tone": "mid"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l11",
+          "phrase_id": "m11_p11",
+          "section": "[Verse 2]",
+          "en": "About ten to fifteen minutes.",
+          "thai": "ประมาณสิบถึงสิบห้านาทีครับ",
+          "rom": "prà-maan sìp thǔeng sìp-hâa naa-thii khráp",
+          "lyric_hook": "Grab's almost here, give a quick ETA — ประมาณสิบถึงสิบห้านาทีครับ — ten to fifteen away!",
+          "start_ms": 54420,
+          "end_ms": 60140,
+          "syllables": [
+            {
+              "text": "prà",
+              "tone": "low"
+            },
+            {
+              "text": "maan",
+              "tone": "mid"
+            },
+            {
+              "text": "sìp",
+              "tone": "low"
+            },
+            {
+              "text": "thǔeng",
+              "tone": "rising"
+            },
+            {
+              "text": "sìp",
+              "tone": "low"
+            },
+            {
+              "text": "hâa",
+              "tone": "falling"
+            },
+            {
+              "text": "naa",
+              "tone": "mid"
+            },
+            {
+              "text": "thii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l12",
+          "phrase_id": "m11_p12",
+          "section": "[Verse 2]",
+          "en": "Let's meet at two in the afternoon.",
+          "thai": "เจอกันบ่ายสองนะครับ",
+          "rom": "joe-kan bàai sǎwng ná khráp",
+          "lyric_hook": "Afternoon coffee? Lock the Thai clock right — เจอกันบ่ายสองนะครับ — meet at two in the light!",
+          "start_ms": 60740,
+          "end_ms": 64440,
+          "syllables": [
+            {
+              "text": "joe",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "bàai",
+              "tone": "low"
+            },
+            {
+              "text": "sǎwng",
+              "tone": "rising"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l13",
+          "phrase_id": "m11_p13",
+          "section": "[Outro]",
+          "en": "Let's meet at seven in the evening.",
+          "thai": "เจอกันหนึ่งทุ่มนะครับ",
+          "rom": "joe-kan nùeng thûm ná khráp",
+          "lyric_hook": "Evening time switches to ทุ่ม at night — เจอกันหนึ่งทุ่มนะครับ — seven PM, alright!",
+          "start_ms": 64440,
+          "end_ms": 69920,
+          "syllables": [
+            {
+              "text": "joe",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "thûm",
+              "tone": "falling"
+            },
+            {
+              "text": "ná",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l14",
+          "phrase_id": "m11_p14",
+          "section": "[Outro]",
+          "en": "Around half an hour.",
+          "thai": "ประมาณครึ่งชั่วโมงครับ",
+          "rom": "prà-maan khrûeng chûa-moong khráp",
+          "lyric_hook": "Need a quick estimate across the town? — ประมาณครึ่งชั่วโมงครับ — half an hour down!",
+          "start_ms": 69920,
+          "end_ms": 73080,
+          "syllables": [
+            {
+              "text": "prà",
+              "tone": "low"
+            },
+            {
+              "text": "maan",
+              "tone": "mid"
+            },
+            {
+              "text": "khrûeng",
+              "tone": "falling"
+            },
+            {
+              "text": "chûa",
+              "tone": "falling"
+            },
+            {
+              "text": "moong",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m11_l15",
+          "phrase_id": "m11_p15",
+          "section": "[Outro]",
+          "en": "How many people are coming?",
+          "thai": "มากันกี่คนครับ",
+          "rom": "maa kan kìi khon khráp",
+          "lyric_hook": "Hosting the table? Count the crew right in — มากันกี่คนครับ — how many coming in?",
+          "start_ms": 73080,
+          "end_ms": 79000,
+          "syllables": [
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "kìi",
+              "tone": "low"
+            },
+            {
+              "text": "khon",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow_m12",
+      "module_id": "m12",
+      "type": "flow_song",
+      "title": "LESSON 12 · SPOKEN GLUE & REACTIONS",
+      "anchor_thai": "ได้เลยครับ",
+      "anchor_rom": "dâi loei khráp",
+      "anchor_en": "NATURAL SPOKEN GLUE",
+      "pattern_formula": "...เลยครับ / เดี๋ยวผม... / เพราะว่า...ก็เลย... = Native Flow Glue",
+      "tagline": "Sound effortlessly natural with Bangkok connectors & quick reactions at 110 BPM.",
+      "accent": "#F59E0B",
+      "audio_url": "./audio/songs/flow/m12_song.mp3",
+      "duration_ms": 84428,
+      "bpm": 110,
+      "style_label": "Energetic Bangkok Street-Pop / Hip-Hop",
+      "lines": [
+        {
+          "id": "flow_m12_l01",
+          "phrase_id": "m12_p01",
+          "section": "[Verse 1]",
+          "en": "Just a second.",
+          "thai": "แป๊บหนึ่งครับ",
+          "rom": "páep nùeng khráp",
+          "lyric_hook": "Hold up quick, grab your keys, hit the beat — แป๊บหนึ่งครับ — just a second, sweet!",
+          "start_ms": 10740,
+          "end_ms": 15060,
+          "syllables": [
+            {
+              "text": "páep",
+              "tone": "high"
+            },
+            {
+              "text": "nùeng",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l02",
+          "phrase_id": "m12_p02",
+          "section": "[Verse 1]",
+          "en": "Sure, go right ahead.",
+          "thai": "ได้เลยครับ",
+          "rom": "dâi loei khráp",
+          "lyric_hook": "Ready to say yes like a true Bangkok local? — ได้เลยครับ — sure, go right ahead, vocal!",
+          "start_ms": 15160,
+          "end_ms": 19560,
+          "syllables": [
+            {
+              "text": "dâi",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l03",
+          "phrase_id": "m12_p03",
+          "section": "[Verse 1]",
+          "en": "Really?",
+          "thai": "จริงเหรอครับ",
+          "rom": "jing rǒe khráp",
+          "lyric_hook": "Friend drops wild news? React on the spot — จริงเหรอครับ — really? No way, hot!",
+          "start_ms": 19700,
+          "end_ms": 23900,
+          "syllables": [
+            {
+              "text": "jing",
+              "tone": "mid"
+            },
+            {
+              "text": "rǒe",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l04",
+          "phrase_id": "m12_p04",
+          "section": "[Verse 1]",
+          "en": "Sounds good to me.",
+          "thai": "ก็ดีครับ",
+          "rom": "kâw dii khráp",
+          "lyric_hook": "Chill agreement when a plan feels neat — ก็ดีครับ — sounds good to me on the beat!",
+          "start_ms": 24020,
+          "end_ms": 28080,
+          "syllables": [
+            {
+              "text": "kâw",
+              "tone": "falling"
+            },
+            {
+              "text": "dii",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l05",
+          "phrase_id": "m12_p05",
+          "section": "[Chorus]",
+          "en": "It's up to you.",
+          "thai": "แล้วแต่เลยครับ",
+          "rom": "láew-tàe loei khráp",
+          "lyric_hook": "Easygoing vibe, let your friend pick the place — แล้วแต่เลยครับ — up to you, own pace!",
+          "start_ms": 28080,
+          "end_ms": 32460,
+          "syllables": [
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "tàe",
+              "tone": "low"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l06",
+          "phrase_id": "m12_p06",
+          "section": "[Chorus]",
+          "en": "I ate already.",
+          "thai": "กินข้าวแล้วครับ",
+          "rom": "kin-khâao láew khráp",
+          "lyric_hook": "Classic Thai greeting: did you eat yet today? — กินข้าวแล้วครับ — ate already, okay!",
+          "start_ms": 32760,
+          "end_ms": 35580,
+          "syllables": [
+            {
+              "text": "kin",
+              "tone": "mid"
+            },
+            {
+              "text": "khâao",
+              "tone": "falling"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l07",
+          "phrase_id": "m12_p07",
+          "section": "[Chorus]",
+          "en": "Not yet.",
+          "thai": "ยังเลยครับ",
+          "rom": "yang loei khráp",
+          "lyric_hook": "Still haven't done it? Short, crisp, and clean — ยังเลยครับ — not yet, right on the scene!",
+          "start_ms": 35780,
+          "end_ms": 40060,
+          "syllables": [
+            {
+              "text": "yang",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l08",
+          "phrase_id": "m12_p08",
+          "section": "[Chorus]",
+          "en": "I'm not sure.",
+          "thai": "ไม่แน่ใจครับ",
+          "rom": "mâi nâe-jai khráp",
+          "lyric_hook": "Honest answer when you need to double-check — ไม่แน่ใจครับ — not sure yet, respect!",
+          "start_ms": 40140,
+          "end_ms": 45300,
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "nâe",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l09",
+          "phrase_id": "m12_p09",
+          "section": "[Verse 2]",
+          "en": "Just a tiny bit.",
+          "thai": "นิดเดียวครับ",
+          "rom": "nít diao khráp",
+          "lyric_hook": "How much chili or sugar? Keep it super light — นิดเดียวครับ — just a tiny bit, right!",
+          "start_ms": 45820,
+          "end_ms": 49880,
+          "syllables": [
+            {
+              "text": "nít",
+              "tone": "high"
+            },
+            {
+              "text": "diao",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l10",
+          "phrase_id": "m12_p10",
+          "section": "[Verse 2]",
+          "en": "I almost forgot.",
+          "thai": "เกือบลืมเลยครับ",
+          "rom": "kùeap luem loei khráp",
+          "lyric_hook": "Phone still on the table as you stand to go — เกือบลืมเลยครับ — almost forgot, whoa!",
+          "start_ms": 50200,
+          "end_ms": 53580,
+          "syllables": [
+            {
+              "text": "kùeap",
+              "tone": "low"
+            },
+            {
+              "text": "luem",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l11",
+          "phrase_id": "m12_p11",
+          "section": "[Verse 2]",
+          "en": "The same as usual.",
+          "thai": "เอาเหมือนเดิมครับ",
+          "rom": "ao mǔean-doem khráp",
+          "lyric_hook": "Walk in your favorite café like a regular star — เอาเหมือนเดิมครับ — same as usual at the bar!",
+          "start_ms": 54120,
+          "end_ms": 57480,
+          "syllables": [
+            {
+              "text": "ao",
+              "tone": "mid"
+            },
+            {
+              "text": "mǔean",
+              "tone": "rising"
+            },
+            {
+              "text": "doem",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l12",
+          "phrase_id": "m12_p12",
+          "section": "[Verse 2]",
+          "en": "I'll send it to you in a moment.",
+          "thai": "เดี๋ยวผมส่งให้ครับ",
+          "rom": "dǐao phǒm sòng hâi khráp",
+          "lyric_hook": "Snap a pic or link, drop it fast on the chat — เดี๋ยวผมส่งให้ครับ — send it right over like that!",
+          "start_ms": 57480,
+          "end_ms": 61800,
+          "syllables": [
+            {
+              "text": "dǐao",
+              "tone": "rising"
+            },
+            {
+              "text": "phǒm",
+              "tone": "rising"
+            },
+            {
+              "text": "sòng",
+              "tone": "low"
+            },
+            {
+              "text": "hâi",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l13",
+          "phrase_id": "m12_p13",
+          "section": "[Outro]",
+          "en": "I totally understand.",
+          "thai": "เข้าใจเลยครับ",
+          "rom": "khâo-jai loei khráp",
+          "lyric_hook": "Everything clicks in, feel the rhythm flow — เข้าใจเลยครับ — totally get it, let's glow!",
+          "start_ms": 61820,
+          "end_ms": 66100,
+          "syllables": [
+            {
+              "text": "khâo",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l14",
+          "phrase_id": "m12_p14",
+          "section": "[Outro]",
+          "en": "Because traffic was heavy, I arrived late.",
+          "thai": "เพราะว่ารถติด ก็เลยมาสายครับ",
+          "rom": "phráw-wâa rót tìt kâw loei maa sǎai khráp",
+          "lyric_hook": "Connect cause and effect like a native on the fly — เพราะว่ารถติด ก็เลยมาสายครับ — traffic made me late, why!",
+          "start_ms": 66200,
+          "end_ms": 72780,
+          "syllables": [
+            {
+              "text": "phráw",
+              "tone": "high"
+            },
+            {
+              "text": "wâa",
+              "tone": "falling"
+            },
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "tìt",
+              "tone": "low"
+            },
+            {
+              "text": "kâw",
+              "tone": "falling"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "maa",
+              "tone": "mid"
+            },
+            {
+              "text": "sǎai",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        },
+        {
+          "id": "flow_m12_l15",
+          "phrase_id": "m12_p15",
+          "section": "[Outro]",
+          "en": "Let's go!",
+          "thai": "ไปกันเลยครับ",
+          "rom": "pai kan loei khráp",
+          "lyric_hook": "All twelve modules locked, Bangkok street ready — ไปกันเลยครับ — let's go, smooth and steady!",
+          "start_ms": 73140,
+          "end_ms": 78700,
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

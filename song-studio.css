@@ -1,6 +1,6 @@
 /* ==========================================================================
    KhrapFlow — Thai Beats Song Studio Stylesheet (Scoped .ss-*)
-   Viral Dark Spotify-Lyrics Call-and-Response Karaoke Studio
+   100% Lessons-First Karaoke + Google Flow Song + Beat Call-Echo Studio
    Mobile-first (390x844, 0px overflow) + Desktop (1440x900 centered stage)
    Zero external dependencies.
    ========================================================================== */
@@ -23,6 +23,8 @@
   --ss-echo-rgb: 242, 184, 75;
   --ss-sing: #10B981;
   --ss-sing-rgb: 16, 185, 129;
+  --ss-flow: #A78BFA;
+  --ss-flow-rgb: 167, 139, 250;
   --ss-surface: rgba(18, 25, 42, 0.84);
   --ss-surface-solid: #111827;
   --ss-surface-2: #182236;
@@ -73,7 +75,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px 4px;
+  padding: 8px 14px 4px;
   flex-shrink: 0;
   min-width: 0;
 }
@@ -82,7 +84,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 40px;
+  min-height: 38px;
   flex: 1 1 auto;
   min-width: 0;
   padding: 6px 11px;
@@ -137,13 +139,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 36px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--ss-border);
   color: var(--text-secondary, #A6B2C6);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -160,8 +162,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--ss-border);
@@ -176,31 +178,189 @@
   color: #FFFFFF;
 }
 
-/* ---- Song Hero Header (Viral @utaitai_cn Aesthetic) ---- */
+/* ---- Prominent Horizontal Scrollable Lesson Chip Strip ---- */
+.ss-lesson-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  max-width: 100%;
+  padding: 5px 14px 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ss-lesson-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ss-lesson-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ss-border);
+  color: var(--text-secondary, #A6B2C6);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.ss-lesson-chip:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.ss-lesson-chip:active {
+  transform: scale(0.97);
+}
+
+.ss-lesson-code {
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #E2E8F0;
+}
+
+.ss-lesson-dot {
+  opacity: 0.45;
+}
+
+.ss-lesson-short {
+  font-weight: 700;
+}
+
+.ss-lesson-chip.has-flow {
+  border-color: rgba(167, 139, 250, 0.36);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(167, 139, 250, 0.12));
+}
+
+.ss-flow-sparkle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.30));
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  color: #E9D5FF;
+}
+
+.ss-lesson-chip.ss-chip-revision {
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #FCD34D;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.ss-lesson-chip.ss-chip-recent {
+  border-color: rgba(52, 211, 153, 0.30);
+  color: #6EE7B7;
+  background: rgba(52, 211, 153, 0.07);
+}
+
+.ss-lesson-chip.ss-chip-bonus {
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #CBD5E1;
+}
+
+.ss-lesson-chip.is-active {
+  background: var(--ss-accent);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: var(--ss-accent-ink);
+  box-shadow:
+    0 0 18px rgba(var(--ss-accent-rgb), 0.48),
+    0 2px 10px rgba(var(--ss-accent-rgb), 0.32);
+}
+
+.ss-lesson-chip.is-active .ss-lesson-code,
+.ss-lesson-chip.is-active .ss-lesson-short {
+  color: var(--ss-accent-ink);
+}
+
+.ss-lesson-chip.is-active .ss-flow-sparkle {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: rgba(0, 0, 0, 0.16);
+  color: var(--ss-accent-ink);
+}
+
+/* ---- Song Hero Header ---- */
 .ss-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 4px 16px 8px;
+  padding: 5px 16px 6px;
   gap: 4px;
   flex-shrink: 0;
+}
+
+.ss-hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .ss-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-secondary, #A6B2C6);
 }
 
+/* Mode Switcher: Flow Song vs Beat Call-Echo */
+.ss-engine-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ss-border-strong);
+  gap: 2px;
+}
+
+.ss-engine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #A6B2C6);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ss-engine-pill.is-active {
+  background: var(--ss-accent);
+  color: var(--ss-accent-ink);
+  box-shadow: 0 2px 10px rgba(var(--ss-accent-rgb), 0.35);
+}
+
 .ss-title {
   margin: 0;
-  font-size: clamp(20px, 5.4vw, 30px);
+  font-size: clamp(18px, 5vw, 27px);
   font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -216,13 +376,13 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 2px;
-  padding: 4px 12px;
+  margin-top: 1px;
+  padding: 3px 11px;
   border-radius: 999px;
   background: rgba(var(--ss-accent-rgb), 0.14);
   border: 1px solid rgba(var(--ss-accent-rgb), 0.40);
   color: var(--ss-accent);
-  font-size: clamp(13px, 3.6vw, 15.5px);
+  font-size: clamp(12.5px, 3.4vw, 14.5px);
   font-weight: 800;
   letter-spacing: 0.01em;
 }
@@ -247,8 +407,8 @@
   gap: 4px;
   width: 100%;
   max-width: 440px;
-  margin: 8px auto 0;
-  padding: 4px;
+  margin: 6px auto 0;
+  padding: 3px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--ss-border);
@@ -259,10 +419,10 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 36px;
-  padding: 6px 8px;
+  min-height: 34px;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--text-secondary, #A6B2C6);
   background: transparent;
@@ -407,6 +567,60 @@
   background: #022C22;
 }
 
+/* ---- 1-Tap Pure Thai Tone Reference Button ---- */
+.ss-pure-thai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #BAE6FD;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.12s ease, border-color 0.14s ease;
+}
+
+.ss-pure-thai-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+  color: #FFFFFF;
+}
+
+.ss-pure-thai-btn:active {
+  transform: scale(0.95);
+}
+
+.ss-pure-thai-btn.is-compact {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.ss-pure-thai-btn.is-playing {
+  background: #38BDF8;
+  border-color: #BAE6FD;
+  color: #04131E;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.ss-lyric-row.is-active .ss-pure-thai-btn {
+  background: rgba(0, 0, 0, 0.18);
+  border-color: rgba(0, 0, 0, 0.20);
+  color: inherit;
+}
+
+.ss-lyric-row.is-active .ss-pure-thai-btn.is-playing {
+  background: #070A12;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #38BDF8;
+}
+
 /* ---- Mode 1: OVERVIEW ---- */
 .ss-overview-scroll {
   flex: 1 1 auto;
@@ -432,13 +646,13 @@
 .ss-formula-label {
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ss-accent);
 }
 
 .ss-formula-text {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.35;
@@ -513,7 +727,7 @@
 .ss-ov-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   padding: 12px 14px;
   border-radius: 14px;
   background: var(--ss-surface);
@@ -539,15 +753,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ss-ov-left {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 7px 9px;
   min-width: 0;
   flex-wrap: wrap;
+}
+
+.ss-ov-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .ss-ov-num {
@@ -557,6 +778,27 @@
   color: var(--ss-accent);
   opacity: 0.85;
   flex-shrink: 0;
+}
+
+.ss-section-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  color: #DDD6FE;
+}
+
+.ss-ov-time {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary, #A6B2C6);
 }
 
 .ss-ov-en {
@@ -578,16 +820,24 @@
   color: var(--text-secondary, #A6B2C6);
 }
 
+.ss-ov-hook {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #E2E8F0;
+  opacity: 0.88;
+  font-style: italic;
+}
+
 .ss-ov-play {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.07);
   color: #FFFFFF;
-  font-size: 14px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
@@ -638,22 +888,24 @@
   gap: 8px;
   padding: 6px 14px;
   flex-shrink: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .ss-mic-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 5px 12px;
+  min-height: 34px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--ss-border-strong);
   color: var(--text-secondary, #A6B2C6);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -664,7 +916,7 @@
 }
 
 .ss-mic-meter {
-  width: 34px;
+  width: 30px;
   height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
@@ -683,19 +935,20 @@
 .ss-sing-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .ss-combo-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(251, 146, 60, 0.16);
   border: 1px solid rgba(251, 146, 60, 0.44);
   color: #FDBA74;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -714,17 +967,18 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.24);
   border: 1px solid rgba(52, 211, 153, 0.65);
   color: #6EE7B7;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
   opacity: 0;
   transform: translateY(4px) scale(0.92);
   transition: opacity 0.18s ease, transform 0.18s ease;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .ss-onbeat-toast.is-visible {
@@ -739,7 +993,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 24px 14px 48px;
+  padding: 20px 14px 48px;
   scroll-behavior: smooth;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 91%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 91%, transparent 100%);
@@ -751,7 +1005,27 @@
   gap: 10px;
   max-width: 680px;
   margin: 0 auto;
-  padding: 12px 0 24px;
+  padding: 10px 0 24px;
+}
+
+.ss-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 0;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ss-accent);
+  opacity: 0.8;
+}
+
+.ss-section-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(to right, rgba(var(--ss-accent-rgb), 0.35), transparent);
 }
 
 .ss-lyric-row {
@@ -780,7 +1054,7 @@
 }
 
 .ss-lyric-row.is-upcoming {
-  opacity: 0.60;
+  opacity: 0.62;
 }
 
 .ss-lyric-row:hover:not(.is-active) {
@@ -797,10 +1071,10 @@
     0 14px 38px rgba(var(--ss-accent-rgb), 0.36),
     0 0 0 1px rgba(var(--ss-accent-rgb), 0.55);
   transform: scale(1.015);
-  padding: 16px 18px;
+  padding: 15px 17px;
 }
 
-/* Sing Mode: Call = Cyan, Your Turn = Vibrant Emerald */
+/* Sing Mode: Call = Cyan, Your Turn / Flow Sing = Vibrant Emerald */
 .ss-lyric-row.is-active.phase-call-sing {
   background: linear-gradient(135deg, #22D3EE, #38BDF8);
   color: #041A24;
@@ -829,6 +1103,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .ss-lyric-row.is-active .ss-lyric-meta {
@@ -838,7 +1113,15 @@
 .ss-lyric-meta-left {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ss-lyric-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .ss-phase-badge {
@@ -847,7 +1130,7 @@
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -855,18 +1138,26 @@
   color: inherit;
 }
 
+.ss-section-inline {
+  font-size: 10.5px;
+  font-weight: 800;
+  opacity: 0.78;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 .ss-loop-inline-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-width: 34px;
-  height: 30px;
-  padding: 0 9px;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.15);
   color: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   border: 1px solid rgba(0, 0, 0, 0.14);
   cursor: pointer;
@@ -880,6 +1171,19 @@
 }
 
 .ss-lyric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss-lyric-hook {
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 800;
+  opacity: 0.85;
+  line-height: 1.25;
+}
+
+.ss-lyric-core {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -913,7 +1217,8 @@
 }
 
 .ss-lyric-row.is-active .ss-lyric-en,
-.ss-lyric-row.is-active .ss-lyric-thai {
+.ss-lyric-row.is-active .ss-lyric-thai,
+.ss-lyric-row.is-active .ss-lyric-hook {
   color: inherit;
 }
 
@@ -933,7 +1238,7 @@
   font-style: italic;
 }
 
-/* Smooth beat-progress sweep inside active Sing pill */
+/* Smooth beat-progress sweep inside active karaoke pill */
 .ss-turn-sweep {
   position: absolute;
   left: 0;
@@ -990,7 +1295,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
   max-width: 600px;
   padding: 18px 16px;
@@ -1029,6 +1334,20 @@
   border-color: rgba(var(--ss-echo-rgb), 0.45);
 }
 
+.ss-listen-phase.is-flow {
+  background: rgba(167, 139, 250, 0.22);
+  color: #DDD6FE;
+  border-color: rgba(167, 139, 250, 0.48);
+}
+
+.ss-listen-hook {
+  font-size: clamp(14px, 3.8vw, 17px);
+  font-weight: 700;
+  color: #E2E8F0;
+  font-style: italic;
+  margin: 0;
+}
+
 .ss-listen-thai {
   font-family: var(--font-thai, "Leelawadee UI", "Tahoma", sans-serif);
   font-size: clamp(28px, 8vw, 44px);
@@ -1064,7 +1383,7 @@
   display: none;
 }
 
-/* 12-Bar Audio-Reactive Beat Equalizer */
+/* 12-Bar Audio-Reactive Visualizer (Listen + Sing) */
 .ss-eq-wrap {
   display: flex;
   align-items: flex-end;
@@ -1076,6 +1395,14 @@
   padding: 6px 10px;
 }
 
+.ss-eq-wrap.is-compact {
+  height: 28px;
+  max-width: 140px;
+  gap: 3px;
+  padding: 2px 4px;
+  flex: 1 1 auto;
+}
+
 .ss-eq-bar {
   flex: 1 1 0;
   height: 100%;
@@ -1085,6 +1412,10 @@
   transform: scaleY(0.14);
   will-change: transform;
   opacity: 0.9;
+}
+
+.ss-eq-wrap.is-compact .ss-eq-bar {
+  background: linear-gradient(to top, rgba(16, 185, 129, 0.35), #34D399 70%, #A7F3D0);
 }
 
 .ss-listen-toggles {
@@ -1114,16 +1445,21 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2.5px;
+  height: 3px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
+}
+
+.ss-progress-track.is-seekable {
+  height: 5px;
+  cursor: pointer;
 }
 
 .ss-progress-fill {
   height: 100%;
   width: 0%;
   background: var(--ss-accent);
-  transition: width 0.25s ease;
+  transition: width 0.16s linear;
 }
 
 .ss-transport-main {
@@ -1169,8 +1505,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: var(--ss-accent);
   color: var(--ss-accent-ink);
@@ -1197,12 +1533,26 @@
   max-width: 100%;
 }
 
+.ss-time-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ss-border);
+  color: #E2E8F0;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .ss-chip-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 34px;
+  min-height: 32px;
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
@@ -1224,6 +1574,12 @@
   background: rgba(var(--ss-accent-rgb), 0.16);
   border-color: rgba(var(--ss-accent-rgb), 0.46);
   color: var(--ss-accent);
+}
+
+.ss-chip-btn.is-flow-chip {
+  background: rgba(167, 139, 250, 0.16);
+  border-color: rgba(167, 139, 250, 0.46);
+  color: #E9D5FF;
 }
 
 /* ---- Mixer Popover ---- */
@@ -1259,9 +1615,15 @@
   color: #FFFFFF;
 }
 
+.ss-mixer-switch-btn {
+  width: 100%;
+  min-height: 36px;
+  font-size: 12px;
+}
+
 .ss-slider-row {
   display: grid;
-  grid-template-columns: 78px 1fr 40px;
+  grid-template-columns: 82px 1fr 40px;
   align-items: center;
   gap: 10px;
   font-size: 12.5px;
@@ -1315,7 +1677,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Track & Remix Drawer ---- */
+/* ---- Track & Lesson Drawer ---- */
 .ss-drawer-backdrop {
   position: absolute;
   inset: 0;
@@ -1426,6 +1788,10 @@
   box-shadow: inset 3px 0 0 var(--card-accent, var(--ss-accent));
 }
 
+.ss-track-card.is-flow-card {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
 .ss-track-card-info {
   display: flex;
   flex-direction: column;
@@ -1434,7 +1800,7 @@
 }
 
 .ss-track-card-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   color: #FFFFFF;
   white-space: nowrap;
@@ -1464,6 +1830,12 @@
   font-weight: 800;
   color: var(--text-secondary, #A6B2C6);
   flex-shrink: 0;
+}
+
+.ss-track-card-badge.is-flow-badge {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(167, 139, 250, 0.28));
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  color: #E9D5FF;
 }
 
 /* ---- End-of-Track Celebration Modal ---- */
@@ -1571,15 +1943,19 @@
 /* ---- Desktop Refinements ---- */
 @media (min-width: 720px) {
   .ss-topbar {
-    padding: 14px 20px 6px;
+    padding: 12px 20px 6px;
+  }
+
+  .ss-lesson-strip {
+    padding: 6px 20px 8px;
   }
 
   .ss-hero {
-    padding: 6px 24px 10px;
+    padding: 6px 24px 8px;
   }
 
   .ss-lyrics-viewport {
-    padding: 28px 24px 56px;
+    padding: 24px 24px 56px;
   }
 
   .ss-lyric-row {
@@ -1605,7 +1981,7 @@
 /* ---- Small Mobile Safeguards (390px and narrow) ---- */
 @media (max-width: 420px) {
   .ss-mode-pill {
-    font-size: 12px;
+    font-size: 11.5px;
     padding: 5px 4px;
   }
 
@@ -1616,6 +1992,10 @@
 
   .ss-lyric-row.is-active {
     transform: scale(1.008);
+  }
+
+  .ss-eq-wrap.is-compact {
+    max-width: 96px;
   }
 }
 
@@ -1691,7 +2071,7 @@
 
 .ss-starter-note {
   margin: 0 14px 4px;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 12px;
   background: rgba(167, 139, 250, 0.12);
   border: 1px solid rgba(167, 139, 250, 0.34);
@@ -1713,13 +2093,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 36px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--ss-border);
   color: var(--text-secondary, #A6B2C6);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -1749,6 +2129,22 @@
 
 .song-studio-overlay.ss-sleep-mode::before {
   background: none;
+}
+
+.song-studio-overlay.ss-sleep-mode .ss-lesson-strip {
+  border-bottom-color: rgba(197, 148, 73, 0.14);
+}
+
+.song-studio-overlay.ss-sleep-mode .ss-lesson-chip {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(197, 148, 73, 0.18);
+  color: #8A7F6E;
+}
+
+.song-studio-overlay.ss-sleep-mode .ss-lesson-chip.is-active {
+  background: #8F6B33;
+  color: #050300;
+  box-shadow: none;
 }
 
 .song-studio-overlay.ss-sleep-mode .ss-title,
@@ -1825,4 +2221,3 @@
   background: #C59449;
   box-shadow: 0 0 6px rgba(197, 148, 73, 0.45);
 }
-
