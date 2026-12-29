@@ -541,6 +541,11 @@ button:focus-visible, input:focus-visible {
   border-color: var(--border-strong);
 }
 
+.pill-btn svg,
+.pill-btn > span:first-child {
+  flex-shrink: 0;
+}
+
 .pill-count {
   font-size: 11px;
   font-weight: 700;
@@ -548,6 +553,7 @@ button:focus-visible, input:focus-visible {
   border-radius: var(--radius-pill);
   background: var(--surface-3);
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .pill-count.has-weak {
@@ -562,6 +568,7 @@ button:focus-visible, input:focus-visible {
   border-radius: var(--radius-pill);
   background: var(--info-soft);
   color: var(--info);
+  flex-shrink: 0;
 }
 
 /* KPI Grid */
@@ -2541,6 +2548,96 @@ kbd {
   background: rgba(248, 113, 113, 0.18);
 }
 
+/* Sleep Night Mode / Bed Selector */
+.sleep-bed-selector {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 560px) {
+  .sleep-bed-selector {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sleep-bed-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.sleep-bed-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.sleep-bed-rain {
+  background: linear-gradient(155deg, rgba(167, 139, 250, 0.13) 0%, rgba(18, 25, 42, 0.92) 100%);
+  border-color: rgba(167, 139, 250, 0.36);
+}
+
+.sleep-bed-rain:hover {
+  border-color: rgba(167, 139, 250, 0.56);
+}
+
+.sleep-bed-lofi {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.14) 0%, rgba(242, 184, 75, 0.10) 100%);
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.sleep-bed-lofi:hover {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.20) 0%, rgba(242, 184, 75, 0.15) 100%);
+  border-color: rgba(56, 189, 248, 0.58);
+}
+
+.sleep-bed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.sleep-bed-title {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.sleep-bed-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--sleep-soft);
+  color: #DDD6FE;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  white-space: nowrap;
+}
+
+.sleep-bed-badge-lofi {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.sleep-bed-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
 /* Sleep Live Controls */
 .sleep-live-card {
   background: linear-gradient(165deg, #141B2D 0%, #0E1320 100%);
@@ -3444,17 +3541,40 @@ kbd {
   color: var(--success);
 }
 
-.quick-pills-4 .pill-btn-blitz {
-  grid-column: 1 / -1;
+.quick-pills-4 .pill-btn-beats {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14));
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #E0F2FE;
+}
+
+.quick-pills-4 .pill-btn-beats:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(167, 139, 250, 0.22));
+  border-color: rgba(56, 189, 248, 0.62);
+}
+
+.pill-tag-beats {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38BDF8;
+}
+
+.quick-pills-4 .pill-btn {
+  min-width: 0;
+  padding: 10px 9px;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+@media (max-width: 420px) {
+  .quick-pills-4 .pill-btn {
+    font-size: 12.5px;
+    padding: 9px 8px;
+    gap: 5px;
+  }
 }
 
 @media (min-width: 640px) {
   .quick-pills-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quick-pills-4 .pill-btn-blitz {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -3833,6 +3953,27 @@ kbd {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.btn-beats-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14));
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #E0F2FE;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 40px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-beats-chip:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(167, 139, 250, 0.22));
+  border-color: rgba(56, 189, 248, 0.62);
 }
 
 .btn-live-chip {
@@ -4258,6 +4399,33 @@ kbd {
   background: var(--success-soft);
   border-color: rgba(52, 211, 153, 0.36);
   color: var(--success);
+}
+
+.autoadvance-chip.active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #38BDF8;
+}
+
+@media (max-width: 480px) {
+  .session-topbar {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .session-progress-wrap {
+    min-width: 36px;
+  }
+
+  .autorec-chip {
+    font-size: 10.5px;
+    padding: 4px 7px;
+  }
+
+  .session-counter {
+    font-size: 12px;
+    min-width: 38px;
+  }
 }
 
 .stage-pill {

@@ -1,26 +1,29 @@
 /* KhrapFlow Service Worker — subpath-safe relative caching for GitHub Pages & local LAN.
    Caches static shell, curriculum JSON, and audio clips; bypasses /api/* and /nightly/*. */
 
-const SHELL_CACHE = 'khrapflow-shell-v24';
-const AUDIO_CACHE = 'khrapflow-audio-v12';
+const SHELL_CACHE = 'khrapflow-shell-v25';
+const AUDIO_CACHE = 'khrapflow-audio-v13';
 
 const RELATIVE_SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=24',
-  './pedagogy.css?v=24',
-  './gamify.css?v=24',
-  './ai-call-studio.css?v=24',
-  './firebase-sync.js?v=24',
-  './sfx.js?v=24',
-  './pedagogy-data.js?v=24',
-  './pedagogy.js?v=24',
-  './gamify.js?v=24',
-  './app.js?v=24',
-  './ai-call-studio.js?v=24',
+  './styles.css?v=25',
+  './pedagogy.css?v=25',
+  './gamify.css?v=25',
+  './ai-call-studio.css?v=25',
+  './song-studio.css?v=25',
+  './firebase-sync.js?v=25',
+  './sfx.js?v=25',
+  './pedagogy-data.js?v=25',
+  './pedagogy.js?v=25',
+  './gamify.js?v=25',
+  './app.js?v=25',
+  './ai-call-studio.js?v=25',
+  './song-studio.js?v=25',
   './manifest.json',
   './icon.svg',
   './data/curriculum.json',
+  './data/songs.json',
 ];
 
 function resolveScopedUrls(paths) {

@@ -1,0 +1,1767 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "trap_110",
+      "label": "🔥 Trap Bounce",
+      "bpm": 110,
+      "bars": 4,
+      "url": "./audio/songs/beats/trap_110.mp3"
+    },
+    {
+      "id": "boombap_104",
+      "label": "🥁 Boom-Bap",
+      "bpm": 104,
+      "bars": 4,
+      "url": "./audio/songs/beats/boombap_104.mp3"
+    },
+    {
+      "id": "lofi_96",
+      "label": "🎧 Bangkok Lo-Fi",
+      "bpm": 96,
+      "bars": 4,
+      "url": "./audio/songs/beats/lofi_96.mp3"
+    },
+    {
+      "id": "funk_116",
+      "label": "⚡ Street Funk",
+      "bpm": 116,
+      "bars": 4,
+      "url": "./audio/songs/beats/funk_116.mp3"
+    }
+  ],
+  "songs": [
+    {
+      "id": "dont_yaa",
+      "title": "DON'T DO IT IN THAI",
+      "anchor_thai": "อย่า",
+      "anchor_rom": "yàa",
+      "anchor_en": "DON'T",
+      "pattern_formula": "อย่า (yàa) + [verb] = Don't [verb]",
+      "tagline": "Stop, warn, or joke like a Bangkok local in 2 syllables.",
+      "accent": "#38BDF8",
+      "default_beat": "trap_110",
+      "beats_per_line": 4,
+      "intro_url": "./audio/songs/dont_yaa_intro.mp3",
+      "intro_text": "พร้อมไหมครับ? สาม สอง หนึ่ง ไป!",
+      "intro_rom": "phráwm mái khráp? sǎam sǎwng nèung pai!",
+      "intro_en": "Are you ready? 3, 2, 1, go!",
+      "lines": [
+        {
+          "id": "dont_01",
+          "en": "Don't go",
+          "thai": "อย่าไป",
+          "rom": "yàa pai",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_01_call.mp3",
+          "echo_url": "./audio/songs/dont_01_echo.mp3",
+          "call_ms": 691,
+          "echo_ms": 654
+        },
+        {
+          "id": "dont_02",
+          "en": "Don't look",
+          "thai": "อย่าดู",
+          "rom": "yàa duu",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "duu",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_02_call.mp3",
+          "echo_url": "./audio/songs/dont_02_echo.mp3",
+          "call_ms": 711,
+          "echo_ms": 1015
+        },
+        {
+          "id": "dont_03",
+          "en": "Don't listen",
+          "thai": "อย่าฟัง",
+          "rom": "yàa fang",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "fang",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_03_call.mp3",
+          "echo_url": "./audio/songs/dont_03_echo.mp3",
+          "call_ms": 696,
+          "echo_ms": 1054
+        },
+        {
+          "id": "dont_04",
+          "en": "Don't eat",
+          "thai": "อย่ากิน",
+          "rom": "yàa kin",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "kin",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_04_call.mp3",
+          "echo_url": "./audio/songs/dont_04_echo.mp3",
+          "call_ms": 647,
+          "echo_ms": 1029
+        },
+        {
+          "id": "dont_05",
+          "en": "Don't sleep",
+          "thai": "อย่านอน",
+          "rom": "yàa nawn",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "nawn",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_05_call.mp3",
+          "echo_url": "./audio/songs/dont_05_echo.mp3",
+          "call_ms": 691,
+          "echo_ms": 1100
+        },
+        {
+          "id": "dont_06",
+          "en": "Don't laugh",
+          "thai": "อย่าขำ",
+          "rom": "yàa khǎm",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "khǎm",
+              "tone": "rising"
+            }
+          ],
+          "call_url": "./audio/songs/dont_06_call.mp3",
+          "echo_url": "./audio/songs/dont_06_echo.mp3",
+          "call_ms": 686,
+          "echo_ms": 992
+        },
+        {
+          "id": "dont_07",
+          "en": "Don't think",
+          "thai": "อย่าคิด",
+          "rom": "yàa khít",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "khít",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/dont_07_call.mp3",
+          "echo_url": "./audio/songs/dont_07_echo.mp3",
+          "call_ms": 491,
+          "echo_ms": 626
+        },
+        {
+          "id": "dont_08",
+          "en": "Don't forget",
+          "thai": "อย่าลืม",
+          "rom": "yàa leum",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "leum",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_08_call.mp3",
+          "echo_url": "./audio/songs/dont_08_echo.mp3",
+          "call_ms": 674,
+          "echo_ms": 783
+        },
+        {
+          "id": "dont_09",
+          "en": "Don't talk",
+          "thai": "อย่าพูด",
+          "rom": "yàa phûut",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "phûut",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/dont_09_call.mp3",
+          "echo_url": "./audio/songs/dont_09_echo.mp3",
+          "call_ms": 585,
+          "echo_ms": 990
+        },
+        {
+          "id": "dont_10",
+          "en": "Don't wait",
+          "thai": "อย่ารอ",
+          "rom": "yàa raw",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "raw",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_10_call.mp3",
+          "echo_url": "./audio/songs/dont_10_echo.mp3",
+          "call_ms": 698,
+          "echo_ms": 1010
+        },
+        {
+          "id": "dont_11",
+          "en": "Don't run",
+          "thai": "อย่าวิ่ง",
+          "rom": "yàa wîng",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "wîng",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/dont_11_call.mp3",
+          "echo_url": "./audio/songs/dont_11_echo.mp3",
+          "call_ms": 602,
+          "echo_ms": 549
+        },
+        {
+          "id": "dont_12",
+          "en": "Don't be scared",
+          "thai": "อย่ากลัว",
+          "rom": "yàa klua",
+          "syllables": [
+            {
+              "text": "yàa",
+              "tone": "low"
+            },
+            {
+              "text": "klua",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/dont_12_call.mp3",
+          "echo_url": "./audio/songs/dont_12_echo.mp3",
+          "call_ms": 620,
+          "echo_ms": 1027
+        }
+      ]
+    },
+    {
+      "id": "not_mai",
+      "title": "NOT / NO IN THAI",
+      "anchor_thai": "ไม่",
+      "anchor_rom": "mâi",
+      "anchor_en": "NOT",
+      "pattern_formula": "ไม่ (mâi) + [word] = Not / Don't [word]",
+      "tagline": "Turn down spice, sugar, or high prices with one crisp syllable.",
+      "accent": "#F472B6",
+      "default_beat": "boombap_104",
+      "beats_per_line": 4,
+      "intro_url": "./audio/songs/not_mai_intro.mp3",
+      "intro_text": "มาเลยครับ! สาม สอง หนึ่ง ลุย!",
+      "intro_rom": "maa loei khráp! sǎam sǎwng nèung lui!",
+      "intro_en": "Come on! 3, 2, 1, let's roll!",
+      "lines": [
+        {
+          "id": "not_01",
+          "en": "Not spicy",
+          "thai": "ไม่เผ็ด",
+          "rom": "mâi phèt",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "phèt",
+              "tone": "low"
+            }
+          ],
+          "call_url": "./audio/songs/not_01_call.mp3",
+          "echo_url": "./audio/songs/not_01_echo.mp3",
+          "call_ms": 498,
+          "echo_ms": 698
+        },
+        {
+          "id": "not_02",
+          "en": "Not sweet",
+          "thai": "ไม่หวาน",
+          "rom": "mâi wǎan",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "wǎan",
+              "tone": "rising"
+            }
+          ],
+          "call_url": "./audio/songs/not_02_call.mp3",
+          "echo_url": "./audio/songs/not_02_echo.mp3",
+          "call_ms": 681,
+          "echo_ms": 749
+        },
+        {
+          "id": "not_03",
+          "en": "Not hot",
+          "thai": "ไม่ร้อน",
+          "rom": "mâi ráwn",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "ráwn",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/not_03_call.mp3",
+          "echo_url": "./audio/songs/not_03_echo.mp3",
+          "call_ms": 722,
+          "echo_ms": 758
+        },
+        {
+          "id": "not_04",
+          "en": "Not far",
+          "thai": "ไม่ไกล",
+          "rom": "mâi klai",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "klai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_04_call.mp3",
+          "echo_url": "./audio/songs/not_04_echo.mp3",
+          "call_ms": 667,
+          "echo_ms": 1113
+        },
+        {
+          "id": "not_05",
+          "en": "Not expensive",
+          "thai": "ไม่แพง",
+          "rom": "mâi phaeng",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "phaeng",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_05_call.mp3",
+          "echo_url": "./audio/songs/not_05_echo.mp3",
+          "call_ms": 655,
+          "echo_ms": 831
+        },
+        {
+          "id": "not_06",
+          "en": "Don't want",
+          "thai": "ไม่เอา",
+          "rom": "mâi ao",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "ao",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_06_call.mp3",
+          "echo_url": "./audio/songs/not_06_echo.mp3",
+          "call_ms": 508,
+          "echo_ms": 687
+        },
+        {
+          "id": "not_07",
+          "en": "Don't know",
+          "thai": "ไม่รู้",
+          "rom": "mâi rúu",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "rúu",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/not_07_call.mp3",
+          "echo_url": "./audio/songs/not_07_echo.mp3",
+          "call_ms": 754,
+          "echo_ms": 616
+        },
+        {
+          "id": "not_08",
+          "en": "Don't have",
+          "thai": "ไม่มี",
+          "rom": "mâi mii",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mii",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_08_call.mp3",
+          "echo_url": "./audio/songs/not_08_echo.mp3",
+          "call_ms": 651,
+          "echo_ms": 574
+        },
+        {
+          "id": "not_09",
+          "en": "Not sure",
+          "thai": "ไม่แน่ใจ",
+          "rom": "mâi nâe-jai",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "nâe",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_09_call.mp3",
+          "echo_url": "./audio/songs/not_09_echo.mp3",
+          "call_ms": 756,
+          "echo_ms": 773
+        },
+        {
+          "id": "not_10",
+          "en": "Not busy",
+          "thai": "ไม่ยุ่ง",
+          "rom": "mâi yûng",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "yûng",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/not_10_call.mp3",
+          "echo_url": "./audio/songs/not_10_echo.mp3",
+          "call_ms": 554,
+          "echo_ms": 602
+        },
+        {
+          "id": "not_11",
+          "en": "No problem",
+          "thai": "ไม่เป็นไร",
+          "rom": "mâi pen rai",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_11_call.mp3",
+          "echo_url": "./audio/songs/not_11_echo.mp3",
+          "call_ms": 643,
+          "echo_ms": 714
+        },
+        {
+          "id": "not_12",
+          "en": "Not bad",
+          "thai": "ไม่เลว",
+          "rom": "mâi leo",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "leo",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/not_12_call.mp3",
+          "echo_url": "./audio/songs/not_12_echo.mp3",
+          "call_ms": 626,
+          "echo_ms": 602
+        }
+      ]
+    },
+    {
+      "id": "want_yaak",
+      "title": "I WANT TO… IN THAI",
+      "anchor_thai": "อยาก",
+      "anchor_rom": "yàak",
+      "anchor_en": "WANT TO",
+      "pattern_formula": "อยาก (yàak) + [verb] = Want to [verb]",
+      "tagline": "Express cravings, plans, and curiosity effortlessly on the beat.",
+      "accent": "#A78BFA",
+      "default_beat": "trap_110",
+      "beats_per_line": 4,
+      "intro_url": "./audio/songs/want_yaak_intro.mp3",
+      "intro_text": "จัดไปเลยครับ! สาม สอง หนึ่ง ไป!",
+      "intro_rom": "jàt pai loei khráp! sǎam sǎwng nèung pai!",
+      "intro_en": "Let's hit it! 3, 2, 1, go!",
+      "lines": [
+        {
+          "id": "want_01",
+          "en": "Want to eat",
+          "thai": "อยากกิน",
+          "rom": "yàak kin",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "kin",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_01_call.mp3",
+          "echo_url": "./audio/songs/want_01_echo.mp3",
+          "call_ms": 746,
+          "echo_ms": 914
+        },
+        {
+          "id": "want_02",
+          "en": "Want to drink",
+          "thai": "อยากดื่ม",
+          "rom": "yàak dèum",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "dèum",
+              "tone": "low"
+            }
+          ],
+          "call_url": "./audio/songs/want_02_call.mp3",
+          "echo_url": "./audio/songs/want_02_echo.mp3",
+          "call_ms": 746,
+          "echo_ms": 921
+        },
+        {
+          "id": "want_03",
+          "en": "Want to go",
+          "thai": "อยากไป",
+          "rom": "yàak pai",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_03_call.mp3",
+          "echo_url": "./audio/songs/want_03_echo.mp3",
+          "call_ms": 727,
+          "echo_ms": 949
+        },
+        {
+          "id": "want_04",
+          "en": "Want to sleep",
+          "thai": "อยากนอน",
+          "rom": "yàak nawn",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "nawn",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_04_call.mp3",
+          "echo_url": "./audio/songs/want_04_echo.mp3",
+          "call_ms": 1000,
+          "echo_ms": 1060
+        },
+        {
+          "id": "want_05",
+          "en": "Want to watch",
+          "thai": "อยากดู",
+          "rom": "yàak duu",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "duu",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_05_call.mp3",
+          "echo_url": "./audio/songs/want_05_echo.mp3",
+          "call_ms": 740,
+          "echo_ms": 933
+        },
+        {
+          "id": "want_06",
+          "en": "Want to buy",
+          "thai": "อยากซื้อ",
+          "rom": "yàak súe",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "súe",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/want_06_call.mp3",
+          "echo_url": "./audio/songs/want_06_echo.mp3",
+          "call_ms": 860,
+          "echo_ms": 957
+        },
+        {
+          "id": "want_07",
+          "en": "Want to try",
+          "thai": "อยากลอง",
+          "rom": "yàak lawng",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "lawng",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_07_call.mp3",
+          "echo_url": "./audio/songs/want_07_echo.mp3",
+          "call_ms": 725,
+          "echo_ms": 976
+        },
+        {
+          "id": "want_08",
+          "en": "Want to know",
+          "thai": "อยากรู้",
+          "rom": "yàak rúu",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "rúu",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/want_08_call.mp3",
+          "echo_url": "./audio/songs/want_08_echo.mp3",
+          "call_ms": 806,
+          "echo_ms": 860
+        },
+        {
+          "id": "want_09",
+          "en": "Want to rest",
+          "thai": "อยากพัก",
+          "rom": "yàak phák",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "phák",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/want_09_call.mp3",
+          "echo_url": "./audio/songs/want_09_echo.mp3",
+          "call_ms": 526,
+          "echo_ms": 695
+        },
+        {
+          "id": "want_10",
+          "en": "Want to learn",
+          "thai": "อยากเรียน",
+          "rom": "yàak rian",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "rian",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_10_call.mp3",
+          "echo_url": "./audio/songs/want_10_echo.mp3",
+          "call_ms": 722,
+          "echo_ms": 1036
+        },
+        {
+          "id": "want_11",
+          "en": "Want to meet",
+          "thai": "อยากเจอ",
+          "rom": "yàak joe",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "joe",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/want_11_call.mp3",
+          "echo_url": "./audio/songs/want_11_echo.mp3",
+          "call_ms": 730,
+          "echo_ms": 1034
+        },
+        {
+          "id": "want_12",
+          "en": "Want to go home",
+          "thai": "อยากกลับบ้าน",
+          "rom": "yàak klàp bâan",
+          "syllables": [
+            {
+              "text": "yàak",
+              "tone": "low"
+            },
+            {
+              "text": "klàp",
+              "tone": "low"
+            },
+            {
+              "text": "bâan",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/want_12_call.mp3",
+          "echo_url": "./audio/songs/want_12_echo.mp3",
+          "call_ms": 750,
+          "echo_ms": 852
+        }
+      ]
+    },
+    {
+      "id": "polite_khaw",
+      "title": "ASK POLITELY IN THAI",
+      "anchor_thai": "ขอ",
+      "anchor_rom": "khǎw",
+      "anchor_en": "MAY I HAVE",
+      "pattern_formula": "ขอ (khǎw) + [item] + ครับ = May I have [item], please",
+      "tagline": "Order cafés, street food, and favors like a smooth Bangkok gentleman.",
+      "accent": "#34D399",
+      "default_beat": "lofi_96",
+      "beats_per_line": 8,
+      "intro_url": "./audio/songs/polite_khaw_intro.mp3",
+      "intro_text": "ชิลล์ๆ เลยครับ สาม สอง หนึ่ง ไป!",
+      "intro_rom": "chiu-chiu loei khráp! sǎam sǎwng nèung pai!",
+      "intro_en": "Keep it chill! 3, 2, 1, go!",
+      "lines": [
+        {
+          "id": "khaw_01",
+          "en": "Menu please",
+          "thai": "ขอเมนูครับ",
+          "rom": "khǎw mee-nuu khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "mee",
+              "tone": "mid"
+            },
+            {
+              "text": "nuu",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_01_call.mp3",
+          "echo_url": "./audio/songs/khaw_01_echo.mp3",
+          "call_ms": 732,
+          "echo_ms": 952
+        },
+        {
+          "id": "khaw_02",
+          "en": "Water please",
+          "thai": "ขอน้ำครับ",
+          "rom": "khǎw náam khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "náam",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_02_call.mp3",
+          "echo_url": "./audio/songs/khaw_02_echo.mp3",
+          "call_ms": 695,
+          "echo_ms": 926
+        },
+        {
+          "id": "khaw_03",
+          "en": "Ice please",
+          "thai": "ขอน้ำแข็งครับ",
+          "rom": "khǎw náam-khǎeng khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "náam",
+              "tone": "high"
+            },
+            {
+              "text": "khǎeng",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_03_call.mp3",
+          "echo_url": "./audio/songs/khaw_03_echo.mp3",
+          "call_ms": 832,
+          "echo_ms": 999
+        },
+        {
+          "id": "khaw_04",
+          "en": "Bill please",
+          "thai": "ขอเช็คบิลครับ",
+          "rom": "khǎw chék-bin khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "chék",
+              "tone": "high"
+            },
+            {
+              "text": "bin",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_04_call.mp3",
+          "echo_url": "./audio/songs/khaw_04_echo.mp3",
+          "call_ms": 1020,
+          "echo_ms": 1051
+        },
+        {
+          "id": "khaw_05",
+          "en": "Less spicy",
+          "thai": "ขอเผ็ดน้อยครับ",
+          "rom": "khǎw phèt nói khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "phèt",
+              "tone": "low"
+            },
+            {
+              "text": "nói",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_05_call.mp3",
+          "echo_url": "./audio/songs/khaw_05_echo.mp3",
+          "call_ms": 748,
+          "echo_ms": 1074
+        },
+        {
+          "id": "khaw_06",
+          "en": "Less sweet",
+          "thai": "ขอหวานน้อยครับ",
+          "rom": "khǎw wǎan nói khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "wǎan",
+              "tone": "rising"
+            },
+            {
+              "text": "nói",
+              "tone": "high"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_06_call.mp3",
+          "echo_url": "./audio/songs/khaw_06_echo.mp3",
+          "call_ms": 953,
+          "echo_ms": 1118
+        },
+        {
+          "id": "khaw_07",
+          "en": "One more",
+          "thai": "ขออีกอันครับ",
+          "rom": "khǎw ìik an khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "ìik",
+              "tone": "low"
+            },
+            {
+              "text": "an",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_07_call.mp3",
+          "echo_url": "./audio/songs/khaw_07_echo.mp3",
+          "call_ms": 800,
+          "echo_ms": 894
+        },
+        {
+          "id": "khaw_08",
+          "en": "Excuse me",
+          "thai": "ขอโทษครับ",
+          "rom": "khǎw-thôot khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "thôot",
+              "tone": "falling"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_08_call.mp3",
+          "echo_url": "./audio/songs/khaw_08_echo.mp3",
+          "call_ms": 816,
+          "echo_ms": 846
+        },
+        {
+          "id": "khaw_09",
+          "en": "Wi-Fi please",
+          "thai": "ขอไวไฟครับ",
+          "rom": "khǎw wai-fai khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "wai",
+              "tone": "mid"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_09_call.mp3",
+          "echo_url": "./audio/songs/khaw_09_echo.mp3",
+          "call_ms": 840,
+          "echo_ms": 1022
+        },
+        {
+          "id": "khaw_10",
+          "en": "Takeaway",
+          "thai": "ขอใส่ถุงครับ",
+          "rom": "khǎw sài thǔng khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "sài",
+              "tone": "low"
+            },
+            {
+              "text": "thǔng",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_10_call.mp3",
+          "echo_url": "./audio/songs/khaw_10_echo.mp3",
+          "call_ms": 1150,
+          "echo_ms": 1001
+        },
+        {
+          "id": "khaw_11",
+          "en": "Slower please",
+          "thai": "ขอช้าๆ หน่อยครับ",
+          "rom": "khǎw cháa-cháa nòi khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "cháa",
+              "tone": "high"
+            },
+            {
+              "text": "cháa",
+              "tone": "high"
+            },
+            {
+              "text": "nòi",
+              "tone": "low"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_11_call.mp3",
+          "echo_url": "./audio/songs/khaw_11_echo.mp3",
+          "call_ms": 1142,
+          "echo_ms": 1275
+        },
+        {
+          "id": "khaw_12",
+          "en": "Help please",
+          "thai": "ขอความช่วยเหลือครับ",
+          "rom": "khǎw khwaam-chûai-lǔea khráp",
+          "syllables": [
+            {
+              "text": "khǎw",
+              "tone": "rising"
+            },
+            {
+              "text": "khwaam",
+              "tone": "mid"
+            },
+            {
+              "text": "chûai",
+              "tone": "falling"
+            },
+            {
+              "text": "lǔea",
+              "tone": "rising"
+            },
+            {
+              "text": "khráp",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/khaw_12_call.mp3",
+          "echo_url": "./audio/songs/khaw_12_echo.mp3",
+          "call_ms": 1168,
+          "echo_ms": 1111
+        }
+      ]
+    },
+    {
+      "id": "go_pai",
+      "title": "LET'S GO IN THAI",
+      "anchor_thai": "ไป",
+      "anchor_rom": "pai",
+      "anchor_en": "GO",
+      "pattern_formula": "ไป (pai) + [place/action] = Go [there]",
+      "tagline": "Navigate Bangkok taxis, malls, beaches, and dinner plans on the groove.",
+      "accent": "#FBBF24",
+      "default_beat": "funk_116",
+      "beats_per_line": 4,
+      "intro_url": "./audio/songs/go_pai_intro.mp3",
+      "intro_text": "ไปด้วยกันเลยครับ! สาม สอง หนึ่ง ไป!",
+      "intro_rom": "pai dûai kan loei khráp! sǎam sǎwng nèung pai!",
+      "intro_en": "Let's go together! 3, 2, 1, go!",
+      "lines": [
+        {
+          "id": "go_01",
+          "en": "Go eat",
+          "thai": "ไปกินข้าว",
+          "rom": "pai kin khâao",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "kin",
+              "tone": "mid"
+            },
+            {
+              "text": "khâao",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/go_01_call.mp3",
+          "echo_url": "./audio/songs/go_01_echo.mp3",
+          "call_ms": 770,
+          "echo_ms": 1431
+        },
+        {
+          "id": "go_02",
+          "en": "Go for coffee",
+          "thai": "ไปกินกาแฟ",
+          "rom": "pai kin kaa-fae",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "kin",
+              "tone": "mid"
+            },
+            {
+              "text": "kaa",
+              "tone": "mid"
+            },
+            {
+              "text": "fae",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/go_02_call.mp3",
+          "echo_url": "./audio/songs/go_02_echo.mp3",
+          "call_ms": 873,
+          "echo_ms": 1505
+        },
+        {
+          "id": "go_03",
+          "en": "Go home",
+          "thai": "ไปบ้าน",
+          "rom": "pai bâan",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "bâan",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/go_03_call.mp3",
+          "echo_url": "./audio/songs/go_03_echo.mp3",
+          "call_ms": 628,
+          "echo_ms": 1282
+        },
+        {
+          "id": "go_04",
+          "en": "Go to the mall",
+          "thai": "ไปห้าง",
+          "rom": "pai hâang",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "hâang",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/go_04_call.mp3",
+          "echo_url": "./audio/songs/go_04_echo.mp3",
+          "call_ms": 626,
+          "echo_ms": 897
+        },
+        {
+          "id": "go_05",
+          "en": "Go to the market",
+          "thai": "ไปตลาด",
+          "rom": "pai tà-làat",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "tà",
+              "tone": "low"
+            },
+            {
+              "text": "làat",
+              "tone": "low"
+            }
+          ],
+          "call_url": "./audio/songs/go_05_call.mp3",
+          "echo_url": "./audio/songs/go_05_echo.mp3",
+          "call_ms": 585,
+          "echo_ms": 811
+        },
+        {
+          "id": "go_06",
+          "en": "Go to the beach",
+          "thai": "ไปทะเล",
+          "rom": "pai thá-lee",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "thá",
+              "tone": "high"
+            },
+            {
+              "text": "lee",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/go_06_call.mp3",
+          "echo_url": "./audio/songs/go_06_echo.mp3",
+          "call_ms": 742,
+          "echo_ms": 956
+        },
+        {
+          "id": "go_07",
+          "en": "Go by skytrain",
+          "thai": "ไปรถไฟฟ้า",
+          "rom": "pai rót-fai-fáa",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "rót",
+              "tone": "high"
+            },
+            {
+              "text": "fai",
+              "tone": "mid"
+            },
+            {
+              "text": "fáa",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/go_07_call.mp3",
+          "echo_url": "./audio/songs/go_07_echo.mp3",
+          "call_ms": 949,
+          "echo_ms": 1151
+        },
+        {
+          "id": "go_08",
+          "en": "Go to the airport",
+          "thai": "ไปสนามบิน",
+          "rom": "pai sà-nǎam-bin",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "nǎam",
+              "tone": "rising"
+            },
+            {
+              "text": "bin",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/go_08_call.mp3",
+          "echo_url": "./audio/songs/go_08_echo.mp3",
+          "call_ms": 821,
+          "echo_ms": 995
+        },
+        {
+          "id": "go_09",
+          "en": "Go right",
+          "thai": "ไปทางขวา",
+          "rom": "pai thaang khwǎa",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "khwǎa",
+              "tone": "rising"
+            }
+          ],
+          "call_url": "./audio/songs/go_09_call.mp3",
+          "echo_url": "./audio/songs/go_09_echo.mp3",
+          "call_ms": 737,
+          "echo_ms": 825
+        },
+        {
+          "id": "go_10",
+          "en": "Go left",
+          "thai": "ไปทางซ้าย",
+          "rom": "pai thaang sáai",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "thaang",
+              "tone": "mid"
+            },
+            {
+              "text": "sáai",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/go_10_call.mp3",
+          "echo_url": "./audio/songs/go_10_echo.mp3",
+          "call_ms": 755,
+          "echo_ms": 958
+        },
+        {
+          "id": "go_11",
+          "en": "Go straight",
+          "thai": "ตรงไปเลย",
+          "rom": "trong pai loei",
+          "syllables": [
+            {
+              "text": "trong",
+              "tone": "mid"
+            },
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/go_11_call.mp3",
+          "echo_url": "./audio/songs/go_11_echo.mp3",
+          "call_ms": 687,
+          "echo_ms": 908
+        },
+        {
+          "id": "go_12",
+          "en": "Go together",
+          "thai": "ไปด้วยกัน",
+          "rom": "pai dûai kan",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "dûai",
+              "tone": "falling"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/go_12_call.mp3",
+          "echo_url": "./audio/songs/go_12_echo.mp3",
+          "call_ms": 658,
+          "echo_ms": 907
+        }
+      ]
+    },
+    {
+      "id": "bkk_vibes",
+      "title": "BANGKOK REACTIONS",
+      "anchor_thai": "มาก / เลย",
+      "anchor_rom": "mâak / loei",
+      "anchor_en": "SOUND LIKE A LOCAL",
+      "pattern_formula": "[reaction] + มาก (mâak) / เลย (loei) = Sound like a local",
+      "tagline": "Drop instant authentic Bangkok reactions with zero hesitation.",
+      "accent": "#FB7185",
+      "default_beat": "trap_110",
+      "beats_per_line": 4,
+      "intro_url": "./audio/songs/bkk_vibes_intro.mp3",
+      "intro_text": "สุดยอดเลยครับ! สาม สอง หนึ่ง ไป!",
+      "intro_rom": "sùt yâwt loei khráp! sǎam sǎwng nèung pai!",
+      "intro_en": "Awesome! 3, 2, 1, go!",
+      "lines": [
+        {
+          "id": "vibe_01",
+          "en": "So delicious",
+          "thai": "อร่อยมาก",
+          "rom": "à-ròi mâak",
+          "syllables": [
+            {
+              "text": "à",
+              "tone": "low"
+            },
+            {
+              "text": "ròi",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_01_call.mp3",
+          "echo_url": "./audio/songs/vibe_01_echo.mp3",
+          "call_ms": 613,
+          "echo_ms": 980
+        },
+        {
+          "id": "vibe_02",
+          "en": "Really?",
+          "thai": "จริงเหรอ",
+          "rom": "jing rǒe",
+          "syllables": [
+            {
+              "text": "jing",
+              "tone": "mid"
+            },
+            {
+              "text": "rǒe",
+              "tone": "rising"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_02_call.mp3",
+          "echo_url": "./audio/songs/vibe_02_echo.mp3",
+          "call_ms": 464,
+          "echo_ms": 929
+        },
+        {
+          "id": "vibe_03",
+          "en": "Super fun",
+          "thai": "สนุกมาก",
+          "rom": "sà-nùk mâak",
+          "syllables": [
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "nùk",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_03_call.mp3",
+          "echo_url": "./audio/songs/vibe_03_echo.mp3",
+          "call_ms": 668,
+          "echo_ms": 1346
+        },
+        {
+          "id": "vibe_04",
+          "en": "So cheap",
+          "thai": "ถูกมาก",
+          "rom": "thùuk mâak",
+          "syllables": [
+            {
+              "text": "thùuk",
+              "tone": "low"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_04_call.mp3",
+          "echo_url": "./audio/songs/vibe_04_echo.mp3",
+          "call_ms": 661,
+          "echo_ms": 1073
+        },
+        {
+          "id": "vibe_05",
+          "en": "So close",
+          "thai": "ใกล้มาก",
+          "rom": "klâi mâak",
+          "syllables": [
+            {
+              "text": "klâi",
+              "tone": "falling"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_05_call.mp3",
+          "echo_url": "./audio/songs/vibe_05_echo.mp3",
+          "call_ms": 626,
+          "echo_ms": 1100
+        },
+        {
+          "id": "vibe_06",
+          "en": "Awesome",
+          "thai": "สุดยอด",
+          "rom": "sùt yâwt",
+          "syllables": [
+            {
+              "text": "sùt",
+              "tone": "low"
+            },
+            {
+              "text": "yâwt",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_06_call.mp3",
+          "echo_url": "./audio/songs/vibe_06_echo.mp3",
+          "call_ms": 694,
+          "echo_ms": 1082
+        },
+        {
+          "id": "vibe_07",
+          "en": "No worries",
+          "thai": "ไม่เป็นไร",
+          "rom": "mâi pen rai",
+          "syllables": [
+            {
+              "text": "mâi",
+              "tone": "falling"
+            },
+            {
+              "text": "pen",
+              "tone": "mid"
+            },
+            {
+              "text": "rai",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_07_call.mp3",
+          "echo_url": "./audio/songs/vibe_07_echo.mp3",
+          "call_ms": 809,
+          "echo_ms": 986
+        },
+        {
+          "id": "vibe_08",
+          "en": "Wait a sec",
+          "thai": "รอแป๊บ",
+          "rom": "raw páep",
+          "syllables": [
+            {
+              "text": "raw",
+              "tone": "mid"
+            },
+            {
+              "text": "páep",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_08_call.mp3",
+          "echo_url": "./audio/songs/vibe_08_echo.mp3",
+          "call_ms": 442,
+          "echo_ms": 676
+        },
+        {
+          "id": "vibe_09",
+          "en": "Super easy",
+          "thai": "สบายมาก",
+          "rom": "sà-baai mâak",
+          "syllables": [
+            {
+              "text": "sà",
+              "tone": "low"
+            },
+            {
+              "text": "baai",
+              "tone": "mid"
+            },
+            {
+              "text": "mâak",
+              "tone": "falling"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_09_call.mp3",
+          "echo_url": "./audio/songs/vibe_09_echo.mp3",
+          "call_ms": 794,
+          "echo_ms": 950
+        },
+        {
+          "id": "vibe_10",
+          "en": "All ready",
+          "thai": "พร้อมแล้ว",
+          "rom": "phráwm láew",
+          "syllables": [
+            {
+              "text": "phráwm",
+              "tone": "high"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_10_call.mp3",
+          "echo_url": "./audio/songs/vibe_10_echo.mp3",
+          "call_ms": 618,
+          "echo_ms": 820
+        },
+        {
+          "id": "vibe_11",
+          "en": "Got it",
+          "thai": "เข้าใจแล้ว",
+          "rom": "khâo-jai láew",
+          "syllables": [
+            {
+              "text": "khâo",
+              "tone": "falling"
+            },
+            {
+              "text": "jai",
+              "tone": "mid"
+            },
+            {
+              "text": "láew",
+              "tone": "high"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_11_call.mp3",
+          "echo_url": "./audio/songs/vibe_11_echo.mp3",
+          "call_ms": 719,
+          "echo_ms": 1451
+        },
+        {
+          "id": "vibe_12",
+          "en": "Let's go!",
+          "thai": "ไปกันเลย",
+          "rom": "pai kan loei",
+          "syllables": [
+            {
+              "text": "pai",
+              "tone": "mid"
+            },
+            {
+              "text": "kan",
+              "tone": "mid"
+            },
+            {
+              "text": "loei",
+              "tone": "mid"
+            }
+          ],
+          "call_url": "./audio/songs/vibe_12_call.mp3",
+          "echo_url": "./audio/songs/vibe_12_echo.mp3",
+          "call_ms": 653,
+          "echo_ms": 688
+        }
+      ]
+    }
+  ]
+}

@@ -11,10 +11,11 @@
   <title>KhrapFlow — Conversational Thai</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=24">
-  <link rel="stylesheet" href="./pedagogy.css?v=24">
-  <link rel="stylesheet" href="./gamify.css?v=24">
-  <link rel="stylesheet" href="./ai-call-studio.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
+  <link rel="stylesheet" href="./pedagogy.css?v=25">
+  <link rel="stylesheet" href="./gamify.css?v=25">
+  <link rel="stylesheet" href="./ai-call-studio.css?v=25">
+  <link rel="stylesheet" href="./song-studio.css?v=25">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -106,6 +107,11 @@
               <span>Live Call</span>
               <span class="pill-tag pill-tag-live">Voice AI</span>
             </button>
+            <button type="button" id="btn-open-song-studio" class="pill-btn pill-btn-beats">
+              <span aria-hidden="true">🎵</span>
+              <span>Thai Beats</span>
+              <span class="pill-tag pill-tag-beats">Beats</span>
+            </button>
             <button type="button" id="btn-start-blitz" class="pill-btn pill-btn-blitz">
               <span aria-hidden="true">⚡</span>
               <span>60s Blitz</span>
@@ -173,6 +179,9 @@
             <p class="panel-subtitle">Drill the exact scenario right before your flight, Grab ride, or client dinner.</p>
           </div>
           <div class="header-action-chips">
+            <button type="button" id="btn-missions-song-studio" class="btn-beats-chip" title="Learn Thai With Songs &amp; remix any mission over beats">
+              <span>🎵 Thai Beats</span>
+            </button>
             <button type="button" id="btn-missions-live-call" class="btn-live-chip" title="Start live voice roleplay with Gemini Live">
               <span>📞 Live Call</span>
             </button>
@@ -200,8 +209,26 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Tonight's Sleep Recap</h2>
-            <p class="panel-subtitle">Live ultra-dim OLED sleep audio built strictly from what you already drilled — runs right on your phone.</p>
+            <p class="panel-subtitle">Choose your bedtime audio bed: ultra-dim OLED Rain Player or Lo-Fi Revision Beats.</p>
           </div>
+        </div>
+
+        <!-- Night Mode / Bed Selector -->
+        <div class="sleep-bed-selector" role="group" aria-label="Night Mode Audio Bed">
+          <button type="button" id="btn-sleep-rain-bed" class="sleep-bed-card sleep-bed-rain active">
+            <div class="sleep-bed-top">
+              <span class="sleep-bed-title">🌧️ Deep Sleep Rain</span>
+              <span id="sleep-rain-preview-badge" class="sleep-bed-badge">OLED Rain</span>
+            </div>
+            <span class="sleep-bed-sub">3-pass bedtime recall over steady warm rain · lock-screen controls</span>
+          </button>
+          <button type="button" id="btn-sleep-lofi-beats" class="sleep-bed-card sleep-bed-lofi">
+            <div class="sleep-bed-top">
+              <span class="sleep-bed-title">🎧 Lo-Fi Revision Beats</span>
+              <span id="sleep-lofi-preview-badge" class="sleep-bed-badge sleep-bed-badge-lofi">Lo-Fi 96 BPM</span>
+            </div>
+            <span id="sleep-lofi-preview-sub" class="sleep-bed-sub">OLED dark groove · EN cue + Thai Call &amp; Echo · smooth 12s fade-out</span>
+          </button>
         </div>
 
         <!-- Sleep Queue Policy Banner + Auto-Fill Toggle -->
@@ -358,7 +385,7 @@
           <label class="toggle-row">
             <div class="toggle-info">
               <span class="toggle-label">Auto-advance on pass</span>
-              <span class="toggle-desc">Immediately jump to the next card after a passing tone score (7+/10) or correct tap</span>
+              <span class="toggle-desc">Immediately jump to the next card after a passing tone score (6+/10) or correct tap</span>
             </div>
             <input type="checkbox" id="pref-autoadvance" class="switch-input" checked>
             <span class="switch-track" aria-hidden="true"></span>
@@ -588,6 +615,7 @@
           </div>
 
           <button type="button" id="btn-session-autorec" class="autorec-chip active" title="Toggle hands-free auto-record after audio">🎙️ Auto-Rec ON</button>
+          <button type="button" id="btn-session-autoadvance" class="autorec-chip autoadvance-chip active" title="Toggle automatic advance on passing cards">⏭ Auto-Next ON</button>
           <span id="session-combo-pill" class="combo-pill hidden"></span>
           <span id="session-counter" class="session-counter">1 / 12</span>
           <div id="xp-float-anchor"></div>
@@ -754,12 +782,18 @@
     <div id="toast-region" class="toast-region" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./firebase-sync.js?v=24"></script>
-  <script src="./sfx.js?v=24" defer></script>
-  <script src="./pedagogy-data.js?v=24" defer></script>
-  <script src="./pedagogy.js?v=24" defer></script>
-  <script src="./gamify.js?v=24" defer></script>
-  <script src="./app.js?v=24" defer></script>
-  <script src="./ai-call-studio.js?v=24" defer></script>
+  <!-- Full-Screen Thai Beats Song Studio Overlay -->
+  <div id="song-studio-overlay" class="song-studio-overlay hidden" role="dialog" aria-modal="true" aria-label="Thai Beats Song Studio">
+    <div id="song-studio-root" class="ss-root"></div>
+  </div>
+
+  <script type="module" src="./firebase-sync.js?v=25"></script>
+  <script src="./sfx.js?v=25" defer></script>
+  <script src="./pedagogy-data.js?v=25" defer></script>
+  <script src="./pedagogy.js?v=25" defer></script>
+  <script src="./gamify.js?v=25" defer></script>
+  <script src="./app.js?v=25" defer></script>
+  <script src="./ai-call-studio.js?v=25" defer></script>
+  <script src="./song-studio.js?v=25" defer></script>
 </body>
 </html>

@@ -341,6 +341,7 @@
     btnStartDialogue: $('#btn-start-dialogue'),
     btnOpenToneGym: $('#btn-open-tone-gym'),
     btnOpenLiveCall: $('#btn-open-live-call'),
+    btnOpenSongStudio: $('#btn-open-song-studio'),
     btnStartBlitz: $('#btn-start-blitz'),
     toneGymOverlay: $('#tone-gym-overlay'),
     btnCloseToneGym: $('#btn-close-tone-gym'),
@@ -360,10 +361,16 @@
 
     // Missions
     missionsList: $('#missions-list'),
+    btnMissionsSongStudio: $('#btn-missions-song-studio'),
     btnMissionsLiveCall: $('#btn-missions-live-call'),
     btnOpenCustomPack: $('#btn-open-custom-pack'),
 
     // Sleep Tab
+    btnSleepRainBed: $('#btn-sleep-rain-bed'),
+    btnSleepLofiBeats: $('#btn-sleep-lofi-beats'),
+    sleepRainPreviewBadge: $('#sleep-rain-preview-badge'),
+    sleepLofiPreviewBadge: $('#sleep-lofi-preview-badge'),
+    sleepLofiPreviewSub: $('#sleep-lofi-preview-sub'),
     sleepPolicyTitle: $('#sleep-policy-title'),
     sleepPolicyDesc: $('#sleep-policy-desc'),
     optSleepAutofill: $('#opt-sleep-autofill'),
@@ -456,6 +463,7 @@
     sessionOverlay: $('#session-overlay'),
     btnCloseSession: $('#btn-close-session'),
     btnSessionAutoRec: $('#btn-session-autorec'),
+    btnSessionAutoAdvance: $('#btn-session-autoadvance'),
     sessionProgressFill: $('#session-progress-fill'),
     sessionCounter: $('#session-counter'),
     sessionStage: $('#session-stage'),
@@ -2432,6 +2440,9 @@
 
   function sampleMicVoiceActivity() {
     if (Date.now() < recVadIgnoreUntilTs) return false;
+    if (recAudioCtx && recAudioCtx.state === 'suspended') {
+      recAudioCtx.resume().catch(() => {});
+    }
     if (!recAnalyser || !recPcmBuf || !recAudioCtx || recAudioCtx.state !== 'running') {
       return false;
     }
@@ -2453,16 +2464,18 @@
     if (rms > recPeakRms) recPeakRms = rms;
 
     const speechThresh = Math.max(0.0085, recNoiseFloor * 2.2);
-    const isSpeech = rms >= speechThresh || peak >= 0.045;
+    const peakThresh = Math.max(0.055, recNoiseFloor * 4.0);
+    const isSpeech = rms >= speechThresh || peak >= peakThresh;
     if (isSpeech) {
       recSpeechFrames += 1;
       recLastSpeechTs = Date.now();
-      if (recSpeechFrames >= 2 || peak >= 0.08) {
+      if (recSpeechFrames >= 2 || peak >= Math.max(0.08, recNoiseFloor * 5.0)) {
         recHadSpeech = true;
       }
-    } else if (rms > 0.0001 && rms < 0.018 && !recHadSpeech) {
-      // Gently adapt ambient floor during initial pre-speech quiet frames
-      recNoiseFloor = Math.max(0.0025, Math.min(0.016, recNoiseFloor * 0.85 + rms * 0.15));
+    } else if (rms > 0.0001 && rms < 0.018) {
+      // Gently adapt ambient noise floor during pre-speech and post-speech quiet troughs so AC/fan hum never blocks the 1.05s auto-stop
+      const alpha = recHadSpeech ? 0.08 : 0.15;
+      recNoiseFloor = Math.max(0.0025, Math.min(0.016, recNoiseFloor * (1 - alpha) + rms * alpha));
     }
     return isSpeech;
   }
@@ -2537,9 +2550,8 @@
   function isPassingGradeForAutoAdvance(cs, ratingInfo) {
     if (!cs || !ratingInfo || cs.overridden || cs.forgotClicked) return false;
     if (cs.aiToneScore !== null && cs.aiToneScore !== undefined) {
-      // Stage 1 (brand-new phrase): let 6+/10 flow smoothly with the 2.2s glance + Tone Watchlist; Stage 2/3 stay strict at 7+/10
-      const passThreshold = cs.stage === 1 ? 6 : 7;
-      return Number(cs.aiToneScore) >= passThreshold;
+      // Allow 6+/10 across Stage 1, 2, and 3 (6–8/10 with tone tips gets a 2.2s glance + Stay & Read Tip; <6/10 hard-holds for retry)
+      return Number(cs.aiToneScore) >= 6;
     }
     if (cs.speechVerdict) {
       return cs.speechVerdict === 'pass';
@@ -2555,13 +2567,35 @@
 
   function scheduleAutoAdvanceOnPass(cs, ratingInfo, delayMs = 450) {
     cancelAutoAdvance();
-    if (!prefs.autoAdvance || !session || !cs || cardState !== cs) return false;
-    if (!isPassingGradeForAutoAdvance(cs, ratingInfo)) return false;
+    if (!session || !cs || cardState !== cs) return false;
+
+    const hasAiScore = cs.aiToneScore !== null && cs.aiToneScore !== undefined;
+    const aiScoreNum = hasAiScore ? Number(cs.aiToneScore) : null;
+
+    if (!prefs.autoAdvance) {
+      if (hasAiScore && aiScoreNum < 6) {
+        cs.autoRecLabel = `🎯 Tone ${aiScoreNum}/10 — check tips & retry or tap Next →`;
+      } else {
+        cs.autoRecLabel = '⏸ Auto-Next OFF — tap Next Card →';
+      }
+      return false;
+    }
+
+    if (!isPassingGradeForAutoAdvance(cs, ratingInfo)) {
+      if (hasAiScore && aiScoreNum < 6) {
+        cs.autoRecLabel = `🎯 Tone ${aiScoreNum}/10 — check tips & retry or tap Next →`;
+      } else if (cs.forgotClicked) {
+        cs.autoRecLabel = '👀 Review phrase & tap Next Card →';
+      } else if (cs.drillType === 'listen_tap' && cs.stage > 1 && (!cs.listenCorrect || cs.wrongTaps > 0)) {
+        cs.autoRecLabel = '👂 Review the meaning & tap Next Card →';
+      } else if (cs.voiceDetected) {
+        cs.autoRecLabel = '🎯 Check tips & retry or tap Next Card →';
+      }
+      return false;
+    }
 
     const myToken = autoAdvanceToken;
     const isLast = session.index >= session.cards.length - 1;
-    const hasAiScore = cs.aiToneScore !== null && cs.aiToneScore !== undefined;
-    const aiScoreNum = hasAiScore ? Number(cs.aiToneScore) : null;
     const fixSyllables = (cs.aiCoachResult && Array.isArray(cs.aiCoachResult.syllables))
       ? cs.aiCoachResult.syllables.filter((s) => s && s.status === 'fix')
       : [];
@@ -2580,12 +2614,13 @@
     cs.autoAdvancing = true;
     cs.autoAdvanceHasTip = hasMinorToneTip;
     cs.autoRecState = 'passed';
-    if (hasMinorToneTip && quickFixText) {
+    if (hasMinorToneTip) {
       const verdictWord = (hasAiScore && aiScoreNum < 7) ? 'Close' : 'Pass';
+      const watchPart = quickFixText ? ` · Watch: ${quickFixText}` : '';
       cs.autoRecLabel = isLast
-        ? `✅ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText} · Finishing…`
-        : `✅ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText} · Next in 2s`;
-      showToast(`✓ ${scoreBadge} ${verdictWord} · Watch: ${quickFixText}`, 'success', 5400);
+        ? `✅ ${scoreBadge} ${verdictWord}${watchPart} · Finishing…`
+        : `✅ ${scoreBadge} ${verdictWord}${watchPart} · Next in 2s`;
+      showToast(`✓ ${scoreBadge} ${verdictWord}${watchPart}`, 'success', 5400);
     } else {
       cs.autoRecLabel = isLast
         ? `✅ ${scoreBadge} Clean! · Finishing sprint…`
@@ -2642,6 +2677,29 @@
     dom.btnSessionAutoRec.textContent = on ? '🎙️ Auto-Rec ON' : '🎙️ Auto-Rec OFF';
   }
 
+  function syncSessionAutoAdvanceChip() {
+    if (!dom.btnSessionAutoAdvance) return;
+    const on = Boolean(prefs.autoAdvance);
+    dom.btnSessionAutoAdvance.classList.toggle('active', on);
+    dom.btnSessionAutoAdvance.textContent = on ? '⏭ Auto-Next ON' : '⏭ Auto-Next OFF';
+  }
+
+  function openSongStudio(songIdOrOpts = null) {
+    if (window.KhrapFlowSongStudio && typeof window.KhrapFlowSongStudio.open === 'function') {
+      stopAudio();
+      window.KhrapFlowSongStudio.open(songIdOrOpts);
+    } else {
+      showToast('Song Studio is loading — try again in a moment.', 'info');
+    }
+  }
+
+  function getSleepBeatsTimerMinutes() {
+    if (prefs.sleepTimer === '15') return 15;
+    if (prefs.sleepTimer === '30') return 30;
+    if (prefs.sleepTimer === 'loop') return 0;
+    return 20;
+  }
+
   async function toggleVoiceRecording() {
     if (!cardState) return;
     warmMicAudioContext();
@@ -2669,6 +2727,7 @@
         if (!autoRecordBlockedSession) {
           autoRecordBlockedSession = true;
           syncSessionAutoRecChip();
+    syncSessionAutoAdvanceChip();
           showToast('Mic unavailable — Auto-Rec paused for this session.', 'info');
         }
         cardState.autoRecLabel = 'Auto-Rec unavailable — tap Done / Check when ready';
@@ -2863,6 +2922,7 @@
         if (!autoRecordBlockedSession) {
           autoRecordBlockedSession = true;
           syncSessionAutoRecChip();
+    syncSessionAutoAdvanceChip();
           showToast('Mic permission unavailable — Auto-Rec paused for this session.', 'info');
         }
         cardState.autoRecLabel = 'Mic unavailable — speak aloud & tap Check';
@@ -4328,8 +4388,9 @@
     $$('.tab-panel').forEach((el) => el.classList.toggle('active', el.id === `tab-${tabName}`));
     $$('.nav-btn, .bnav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tabName));
 
-    if (tabName === 'sleep' && backendMode === 'server') {
-      checkNightlyStatusOnce();
+    if (tabName === 'sleep') {
+      if (appState) renderSleepTab();
+      if (backendMode === 'server') checkNightlyStatusOnce();
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -4581,6 +4642,37 @@
     const plan = getEffectiveSleepPlan();
     const isReady = plan.totalCount > 0;
 
+    // Night Mode / Bed Selector live preview badges
+    if (dom.sleepRainPreviewBadge) {
+      dom.sleepRainPreviewBadge.textContent = isReady
+        ? `${plan.totalCount} phrases · OLED`
+        : 'OLED Rain';
+    }
+    if (dom.sleepLofiPreviewBadge || dom.sleepLofiPreviewSub) {
+      const revSummary = (window.KhrapFlowSongStudio && typeof window.KhrapFlowSongStudio.getRevisionMixSummary === 'function')
+        ? window.KhrapFlowSongStudio.getRevisionMixSummary()
+        : null;
+      if (revSummary) {
+        if (dom.sleepLofiPreviewBadge) {
+          if (revSummary.isStarterFallback) {
+            dom.sleepLofiPreviewBadge.textContent = `${revSummary.count || 8} Starter · Lo-Fi`;
+          } else {
+            const parts = [];
+            if (revSummary.dueCount > 0) parts.push(`${revSummary.dueCount} due`);
+            if (revSummary.weakCount > 0) parts.push(`${revSummary.weakCount} weak`);
+            dom.sleepLofiPreviewBadge.textContent = parts.length > 0
+              ? `${revSummary.count} phrases · ${parts.join(' · ')}`
+              : `${revSummary.count} covered · Lo-Fi`;
+          }
+        }
+        if (dom.sleepLofiPreviewSub) {
+          dom.sleepLofiPreviewSub.textContent = revSummary.isStarterFallback
+            ? 'Core Bangkok starter preview · OLED dark Lo-Fi 96 BPM · EN cue + Call & Echo'
+            : `My Revision Mix (${revSummary.coveredCount} covered) · OLED dark Lo-Fi 96 BPM · 12s fade-out`;
+        }
+      }
+    }
+
     // Auto-fill toggle & honest policy banner
     if (dom.optSleepAutofill) dom.optSleepAutofill.checked = Boolean(prefs.sleepAutoFill);
     if (dom.sleepPolicyTitle && dom.sleepPolicyDesc) {
@@ -4814,6 +4906,7 @@
       if (typeof window.KhrapFlowSFX.setHaptics === 'function') window.KhrapFlowSFX.setHaptics(prefs.hapticsEnabled !== false);
     }
     syncSessionAutoRecChip();
+    syncSessionAutoAdvanceChip();
 
     const isServer = backendMode === 'server';
     dom.runtimeModeBadge.textContent = isServer ? 'Local Server Connected' : 'Standalone Offline PWA';
@@ -4878,6 +4971,8 @@
       };
       dom.sessionOverlay.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      syncSessionAutoRecChip();
+      syncSessionAutoAdvanceChip();
       if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.onSessionStart === 'function') {
         window.KhrapFlowGamify.onSessionStart();
       }
@@ -4927,6 +5022,7 @@
     stopRecallTimer();
     stopMic();
     syncSessionAutoRecChip();
+    syncSessionAutoAdvanceChip();
 
     if (!session) return;
     const total = session.cards.length;
@@ -7290,6 +7386,8 @@
 
     if (dom.btnOpenLiveCall) dom.btnOpenLiveCall.addEventListener('click', () => openLiveCallSheet());
     if (dom.btnMissionsLiveCall) dom.btnMissionsLiveCall.addEventListener('click', () => openLiveCallSheet());
+    if (dom.btnOpenSongStudio) dom.btnOpenSongStudio.addEventListener('click', () => openSongStudio());
+    if (dom.btnMissionsSongStudio) dom.btnMissionsSongStudio.addEventListener('click', () => openSongStudio());
     if (dom.btnStartBlitz) {
       dom.btnStartBlitz.addEventListener('click', () => {
         if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.openBlitz === 'function') {
@@ -7358,6 +7456,29 @@
     // Sleep tab actions
     dom.btnSleepStartDrill.addEventListener('click', () => startSession('daily'));
     dom.btnStartLiveSleep.addEventListener('click', startLiveSleepSession);
+    if (dom.btnSleepRainBed) {
+      dom.btnSleepRainBed.addEventListener('click', () => {
+        const plan = getEffectiveSleepPlan();
+        if (plan.totalCount > 0) {
+          startLiveSleepSession();
+        } else if (dom.btnSleepStartDrill) {
+          dom.btnSleepStartDrill.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Complete 1 quick sprint first to unlock Deep Sleep Rain — or try Lo-Fi Revision Beats now!', 'info');
+        }
+      });
+    }
+    if (dom.btnSleepLofiBeats) {
+      dom.btnSleepLofiBeats.addEventListener('click', () => {
+        const timerMinutes = getSleepBeatsTimerMinutes();
+        openSongStudio({
+          songId: 'revision_mix',
+          sleepMode: true,
+          beatId: 'lofi_96',
+          timerMinutes,
+          includeEnCue: true,
+        });
+      });
+    }
 
     if (dom.optSleepAutofill) {
       dom.optSleepAutofill.addEventListener('change', () => {
@@ -7513,6 +7634,7 @@
         else autoRecordBlockedSession = false;
         savePrefs();
         syncSessionAutoRecChip();
+    syncSessionAutoAdvanceChip();
         scheduleGistAutoPush();
       });
     }
@@ -7521,6 +7643,7 @@
         prefs.autoAdvance = dom.prefAutoAdvance.checked;
         if (!prefs.autoAdvance) cancelAutoAdvance();
         savePrefs();
+        syncSessionAutoAdvanceChip();
         scheduleGistAutoPush();
       });
     }
@@ -7638,6 +7761,22 @@
         savePrefs();
         syncSettingsInputs();
         showToast(prefs.autoRecord ? 'Auto-Rec ON' : 'Auto-Rec OFF (quiet mode)', 'info');
+      });
+    }
+    if (dom.btnSessionAutoAdvance) {
+      dom.btnSessionAutoAdvance.addEventListener('click', () => {
+        prefs.autoAdvance = !prefs.autoAdvance;
+        if (!prefs.autoAdvance) {
+          cancelAutoAdvance();
+          if (cardState && cardState.revealed) {
+            cardState.autoRecLabel = '⏸ Auto-Next OFF — tap Next Card →';
+            renderCurrentCard();
+          }
+        }
+        savePrefs();
+        syncSettingsInputs();
+        scheduleGistAutoPush();
+        showToast(prefs.autoAdvance ? 'Auto-Next ON' : 'Auto-Next OFF', 'info');
       });
     }
 
@@ -7852,6 +7991,9 @@
         if (e.key === 'Escape') closeToneGym();
         return;
       }
+      if (window.KhrapFlowSongStudio && typeof window.KhrapFlowSongStudio.isOpen === 'function' && window.KhrapFlowSongStudio.isOpen()) {
+        return;
+      }
       if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.isOpen === 'function' && window.KhrapFlowCallStudio.isOpen()) {
         if (e.key === 'Escape') closeLiveCallSheet();
         return;
@@ -7956,7 +8098,12 @@
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController || swReloading) return;
         const callActive = Boolean(window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.isActive === 'function' && window.KhrapFlowCallStudio.isActive());
-        if (session || sleepCtx.active || callActive || toneGym.open) return;
+        const songActive = Boolean(
+          window.KhrapFlowSongStudio
+          && ((typeof window.KhrapFlowSongStudio.isOpen === 'function' && window.KhrapFlowSongStudio.isOpen())
+            || (typeof window.KhrapFlowSongStudio.isPlaying === 'function' && window.KhrapFlowSongStudio.isPlaying()))
+        );
+        if (session || sleepCtx.active || callActive || songActive || toneGym.open) return;
         swReloading = true;
         window.location.reload();
       });
@@ -8156,6 +8303,7 @@
     refreshState: (silent = true) => refreshState(Boolean(silent)),
     scheduleGistAutoPush: () => scheduleGistAutoPush(),
     openCallStudio: (scenarioIdOrOpts = null) => openLiveCallSheet(scenarioIdOrOpts),
+    openSongStudio: (songIdOrOpts = null) => openSongStudio(songIdOrOpts),
     openSettingsKeyFocus: () => {
       closeLiveCallSheet();
       setTab('settings');
