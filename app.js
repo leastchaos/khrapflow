@@ -38,7 +38,7 @@
   const AUDIO_FEMALE_PROMPT_VARIANTS = 3;  // 100% built: v1 27yo Bright, v2 34yo Polished, v3 Mature Host
   const AUDIO_MALE_PROMPT_VARIANTS = 1;    // Top up to 3 after daily TTS quota resets via --include-variants
   const AUDIO_SPEAKER_VARIANTS = AUDIO_REPLY_VARIANTS;
-  const AUDIO_ASSET_VERSION = 'g38v4';
+  const AUDIO_ASSET_VERSION = 'g38v5';
   let lastReplyVariant = 0;
   const lastQuickVariantByUrl = new Map();
   // Verified live Gemini 4 Live full-duplex WebSocket spec (#59)
@@ -379,6 +379,7 @@
     btnSleepStartDrill: $('#btn-sleep-start-drill'),
     sleepPhraseCount: $('#sleep-phrase-count'),
     sleepEstDuration: $('#sleep-est-duration'),
+    sleepMasteryNote: $('#sleep-mastery-note'),
     sleepTimerChips: $('#sleep-timer-chips'),
     btnStartLiveSleep: $('#btn-start-live-sleep'),
     localNightlyRenderBox: $('#local-nightly-render-box'),
@@ -872,6 +873,21 @@
     return prog.last_rating === 'again' || prog.last_rating === 'hard' || (prog.lapses || 0) > 0;
   }
 
+  function isCardMasteredForConversation(prog) {
+    if (!prog || !prog.covered) return false;
+    if (isCardWeak(prog)) return false;
+    if (prog.last_rating !== 'good' && prog.last_rating !== 'easy') return false;
+    if (prog.clean_recap_streak !== undefined && prog.clean_recap_streak !== null) {
+      return (Number(prog.clean_recap_streak) || 0) >= 1;
+    }
+    // Backward-compat fallback for pre-existing legacy cards never reviewed since this gate
+    return (
+      (Number(prog.reps) || 0) >= 3 &&
+      (Number(prog.lapses) || 0) === 0 &&
+      (Number(prog.hint_count) || 0) === 0
+    );
+  }
+
   function isCardDue(prog, nowMs = Date.now()) {
     if (!prog || !prog.covered) return false;
     if (!prog.due_at) return true;
@@ -936,10 +952,18 @@
     const todayBucket = todayItems.map((x) => x.summary);
     const reviewBucket = reviewItems.map((x) => x.summary);
     const totalSleepPhrases = weakBucket.length + todayBucket.length + reviewBucket.length;
+    let masteredDialogueCount = 0;
+    for (const p of phrases) {
+      const prog = cards[p.id];
+      if (prog && prog.covered && p.dialogue_prompt && isCardMasteredForConversation(prog)) {
+        masteredDialogueCount += 1;
+      }
+    }
 
-    // Estimate duration for 3 passes + 3m rain tail
+    // Estimate duration for Pass 1 (covered + weak 2nd) + Pass 2 (mastered dialogues only) + Pass 3 + 3m rain tail
+    const pass1Count = totalSleepPhrases + (weakBucket.length > 0 ? weakBucket.length : 0);
     const estMinutes = totalSleepPhrases > 0
-      ? Math.max(4, Math.round((totalSleepPhrases * 34 + weakBucket.length * 14 + 180) / 60))
+      ? Math.max(4, Math.round((pass1Count * 12 + masteredDialogueCount * 12 + totalSleepPhrases * 10 + 180) / 60))
       : 0;
 
     return {
@@ -954,6 +978,7 @@
       nightly_preview: {
         ready: totalSleepPhrases > 0,
         phrase_count: totalSleepPhrases,
+        mastered_dialogue_count: masteredDialogueCount,
         estimated_minutes: estMinutes,
         buckets: {
           weak: weakBucket,
@@ -1129,6 +1154,8 @@
       auto_rated: true,
       last_auto_reason: '',
       last_ai_tone_score: null,
+      clean_recap_streak: 0,
+      last_recap_clean: false,
     };
 
     let reps = existing.reps || 0;
@@ -1179,6 +1206,30 @@
       ? Number(telemetry.last_ai_tone_score)
       : (existing.last_ai_tone_score ?? null);
 
+    // Strict Zero-Hint Mastery Gate for Sleep Pass 2 Conversations:
+    // Stage 1 (Learn & Echo) NEVER unlocks conversations.
+    // Stage 2/3 cold recap unlocks ONLY with 'good'/'easy' and ZERO hints/peeks/wrong taps/forgot/slow crutch.
+    const priorReps = existing.covered ? (Number(existing.reps) || 0) : 0;
+    const effectiveStage = Number.isFinite(Number(telemetry.stage)) && Number(telemetry.stage) >= 1
+      ? Number(telemetry.stage)
+      : ((!existing.covered || priorReps === 0) ? 1 : (priorReps <= 2 ? 2 : 3));
+    const priorCleanStreak = Math.max(0, Number(existing.clean_recap_streak) || 0);
+    let cleanRecapStreak = 0;
+    let lastRecapClean = false;
+    if (effectiveStage >= 2) {
+      const isCleanRecap =
+        (rating === 'good' || rating === 'easy') &&
+        !Boolean(telemetry.hint_used) &&
+        !Boolean(telemetry.peeked_first_block) &&
+        !Boolean(telemetry.forgot_clicked) &&
+        (Number(telemetry.wrong_taps) || 0) === 0 &&
+        !Boolean(telemetry.used_slow);
+      if (isCleanRecap) {
+        cleanRecapStreak = priorCleanStreak + 1;
+        lastRecapClean = true;
+      }
+    }
+
     const updated = {
       ...existing,
       covered: true,
@@ -1200,6 +1251,8 @@
       auto_rated: telemetry.auto_rated !== undefined ? Boolean(telemetry.auto_rated) : true,
       last_auto_reason: String(telemetry.last_auto_reason || ''),
       last_ai_tone_score: aiScore,
+      clean_recap_streak: cleanRecapStreak,
+      last_recap_clean: lastRecapClean,
     };
 
     prog.cards[phraseId] = updated;
@@ -1286,7 +1339,7 @@
         const earliestCovered = (a.covered_at && b.covered_at)
           ? (parseIsoMs(a.covered_at) <= parseIsoMs(b.covered_at) ? a.covered_at : b.covered_at)
           : (a.covered_at || b.covered_at || null);
-        mergedCards[id] = {
+        const mergedCard = {
           ...loser,
           ...winner,
           covered: Boolean(a.covered || b.covered),
@@ -1294,6 +1347,14 @@
           hint_count: Math.max(Number(a.hint_count) || 0, Number(b.hint_count) || 0),
           replay_count: Math.max(Number(a.replay_count) || 0, Number(b.replay_count) || 0),
         };
+        if (winner.clean_recap_streak !== undefined && winner.clean_recap_streak !== null) {
+          mergedCard.clean_recap_streak = Math.max(0, Number(winner.clean_recap_streak) || 0);
+          mergedCard.last_recap_clean = Boolean(winner.last_recap_clean);
+        } else if (loser.clean_recap_streak !== undefined && loser.clean_recap_streak !== null) {
+          mergedCard.clean_recap_streak = Math.max(0, Number(loser.clean_recap_streak) || 0);
+          mergedCard.last_recap_clean = Boolean(loser.last_recap_clean);
+        }
+        mergedCards[id] = mergedCard;
       }
     }
 
@@ -3564,7 +3625,21 @@
 
   function getEffectiveSleepPlan() {
     if (!appState) {
-      return { weak: [], today: [], review: [], preview: [], coveredCount: 0, totalCount: 0, estimatedMinutes: 0 };
+      return {
+        weak: [],
+        today: [],
+        review: [],
+        preview: [],
+        uniqueCovered: [],
+        masteredIds: new Set(),
+        masteredCount: 0,
+        masteredDialogue: [],
+        masteredDialogueCount: 0,
+        coveredCount: 0,
+        previewCount: 0,
+        totalCount: 0,
+        estimatedMinutes: 0,
+      };
     }
     const buckets = (appState.nightly_preview && appState.nightly_preview.buckets) || {};
     const cards = (appState.progress && appState.progress.cards) || {};
@@ -3595,6 +3670,17 @@
       }
     }
 
+    // Strict Zero-Hint Mastery Gate for Pass 2 Conversations:
+    // ONLY non-weak covered phrases passing isCardMasteredForConversation enter Pass 2 (NEVER preview/weak/hinted).
+    const masteredIds = new Set();
+    const masteredDialogue = [];
+    for (const p of uniqueCovered) {
+      if (isCardMasteredForConversation(cards[p.id])) {
+        masteredIds.add(p.id);
+        if (p.dialogue_prompt) masteredDialogue.push(p);
+      }
+    }
+
     // Optional Auto-fill from next chapter (min 12 phrases, default ON; covered phrases ALWAYS first!)
     const preview = [];
     if (prefs.sleepAutoFill && uniqueCovered.length < SLEEP_MIN_TOPUP_PHRASES) {
@@ -3616,8 +3702,9 @@
     }
 
     const totalCount = uniqueCovered.length + preview.length;
+    const pass1Count = totalCount + (weak.length > 0 ? weak.length : 0);
     const estMinutes = totalCount > 0
-      ? Math.max(4, Math.round((totalCount * 34 + weak.length * 14 + 180) / 60))
+      ? Math.max(4, Math.round((pass1Count * 12 + masteredDialogue.length * 12 + totalCount * 10 + 180) / 60))
       : 0;
 
     return {
@@ -3626,6 +3713,10 @@
       review,
       preview,
       uniqueCovered,
+      masteredIds,
+      masteredCount: masteredIds.size,
+      masteredDialogue,
+      masteredDialogueCount: masteredDialogue.length,
       coveredCount: uniqueCovered.length,
       previewCount: preview.length,
       totalCount,
@@ -3652,14 +3743,13 @@
       seq.push({ pass: 1, passTitle: 'Pass 1 · Next Chapter Preview', kind: 'standard', isPreview: true, phrase });
     }
 
-    // Pass 2: 2-Turn Bangkok Dialogues (covered first, then preview)
-    for (const phrase of allOrdered.filter((p) => Boolean(p.dialogue_prompt))) {
-      const isPreview = plan.preview.some((x) => x.id === phrase.id);
+    // Pass 2: 2-Turn Bangkok Dialogues (STRICTLY zero-hint mastered covered phrases only — never preview/weak/hinted)
+    for (const phrase of plan.masteredDialogue) {
       seq.push({
         pass: 2,
-        passTitle: isPreview ? 'Pass 2 · Preview Dialogue' : 'Pass 2 · 2-Turn Bangkok Dialogues',
+        passTitle: 'Pass 2 · 2-Turn Bangkok Dialogues',
         kind: 'dialogue',
-        isPreview,
+        isPreview: false,
         phrase,
       });
     }
@@ -4190,9 +4280,12 @@
     dom.sleepOledContent.style.opacity = String(Math.max(0.2, prefs.oledDim / 100));
     dom.iconOledPause.classList.remove('hidden');
     dom.iconOledPlay.classList.add('hidden');
-    dom.oledCoveredBadge.textContent = plan.previewCount > 0
+    const covLabel = plan.previewCount > 0
       ? `${plan.coveredCount} covered + ${plan.previewCount} preview`
-      : `${plan.coveredCount} covered only`;
+      : `${plan.coveredCount} covered`;
+    dom.oledCoveredBadge.textContent = plan.masteredDialogueCount > 0
+      ? `${covLabel} · 💬 ${plan.masteredDialogueCount} Pass 2`
+      : `${covLabel} · Pass 2 locked`;
     applySleepTimerSelection(prefs.sleepTimer);
 
     updateOledVisuals(seq[0], 'Starting warm rain...');
@@ -4712,6 +4805,17 @@
       const mins = Math.max(1, Math.round(plan.estimatedMinutes || 0));
       dom.sleepEstDuration.textContent = `~${mins} min recap`;
 
+      if (dom.sleepMasteryNote) {
+        if (plan.masteredDialogueCount > 0) {
+          dom.sleepMasteryNote.classList.add('is-unlocked');
+          dom.sleepMasteryNote.textContent = `💬 Pass 2 Conversations: ${plan.masteredDialogueCount} mastered (zero-hint recap)`;
+        } else {
+          dom.sleepMasteryNote.classList.remove('is-unlocked');
+          dom.sleepMasteryNote.textContent = '💬 Pass 2 Conversations unlock once you complete a recap with zero hints';
+        }
+      }
+
+      const masteredDialogueIdSet = new Set((plan.masteredDialogue || []).map((x) => x.id));
       const sections = [
         { key: 'weak', title: 'Weak Spots · 2× Graduated Recall', items: plan.weak, cls: 'bucket-weak' },
         { key: 'today', title: 'Learned Today', items: plan.today, cls: 'bucket-today' },
@@ -4726,9 +4830,16 @@
             .filter(Boolean)
             .map((p) => {
               const quickAudio = p.is_custom ? '' : `./audio/${p.id}_nat.mp3`;
+              const inPass2 = sec.key !== 'preview' && masteredDialogueIdSet.has(p.id);
+              const isMasteredNoDlg = sec.key !== 'preview' && !inPass2 && plan.masteredIds && plan.masteredIds.has(p.id);
+              const masteredTagHtml = inPass2
+                ? '<span class="bucket-mastered-tag" title="Mastered via zero-hint recap — included in Pass 2 Conversations tonight">💬 Mastered</span>'
+                : (isMasteredNoDlg
+                  ? '<span class="bucket-mastered-tag is-plain" title="Mastered via zero-hint recap">✓ Mastered</span>'
+                  : '');
               return `<div class="bucket-item">
                 <div>
-                  <div class="bucket-item-rom">${esc(p.romanization)}</div>
+                  <div class="bucket-item-rom"><span>${esc(p.romanization)}</span>${masteredTagHtml}</div>
                   <div class="bucket-item-en">${esc(p.english)}</div>
                   ${prefs.showThai && p.thai ? `<div class="bucket-item-thai">${esc(p.thai)}</div>` : ''}
                 </div>
@@ -5831,8 +5942,13 @@
     else targetSession.results.push(entry);
 
     const telemetry = {
+      stage: Number(cs.stage) || 1,
       last_response_ms: cs.responseMs,
       hint_used: Boolean(cs.hintUsed),
+      peeked_first_block: Boolean(cs.peekedFirstBlock),
+      forgot_clicked: Boolean(cs.forgotClicked),
+      wrong_taps: Number(cs.wrongTaps) || 0,
+      used_slow: Boolean(cs.usedSlow),
       replay_count_delta: cs.replays,
       auto_rated: Boolean(ratingInfo.autoRated),
       last_auto_reason: ratingInfo.reason,
@@ -5849,8 +5965,14 @@
             rating: ratingInfo.rating,
             drill_type: drillType,
             spoke_aloud: Boolean(spokeAloud),
+            stage: telemetry.stage,
             last_response_ms: telemetry.last_response_ms,
+            hint_used: telemetry.hint_used,
             hint_count: telemetry.hint_used ? 1 : 0,
+            peeked_first_block: telemetry.peeked_first_block,
+            forgot_clicked: telemetry.forgot_clicked,
+            wrong_taps: telemetry.wrong_taps,
+            used_slow: telemetry.used_slow,
             replay_count: telemetry.replay_count_delta,
             auto_rated: telemetry.auto_rated,
             last_auto_reason: telemetry.last_auto_reason,
@@ -7791,6 +7913,7 @@
           onUiHintDuringRec: guardRecordingForUiHint,
           onPeekFirstBlock: () => {
             guardRecordingForUiHint(550);
+            if (cardState) cardState.peekedFirstBlock = true;
             renderCurrentCard();
           },
           onReRender: renderCurrentCard,

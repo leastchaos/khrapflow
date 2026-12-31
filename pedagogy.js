@@ -903,7 +903,7 @@
         <button type="button" class="ped-mini-tone-pill tone-${first.primaryTone}" data-syllable-tone="${first.primaryTone}" aria-label="Hear first block tone">🎵</button>
       </div>`;
     }
-    return `<button type="button" class="ped-peek-first-btn" data-peek-first-block="true">👁 Peek 1st Block (no penalty)</button>`;
+    return `<button type="button" class="ped-peek-first-btn" data-peek-first-block="true">👁 Peek 1st Block (hint)</button>`;
   }
 
   // ========================================================================
@@ -1751,7 +1751,7 @@
       return true;
     }
 
-    // 7. Progressive Stage 2/3 "Peek 1st Block" (soft hint — zero penalty)
+    // 7. Progressive Stage 2/3 "Peek 1st Block" (counts as hint for zero-hint Sleep Pass 2 gate)
     if (target.closest('[data-peek-first-block]')) {
       if (isRec) guardRec(550);
       if (ctx.cardState) ctx.cardState.peekedFirstBlock = true;

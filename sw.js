@@ -1,25 +1,25 @@
 /* KhrapFlow Service Worker — subpath-safe relative caching for GitHub Pages & local LAN.
    Caches static shell, curriculum JSON, and audio clips; bypasses /api/* and /nightly/*. */
 
-const SHELL_CACHE = 'khrapflow-shell-v26';
-const AUDIO_CACHE = 'khrapflow-audio-v14';
+const SHELL_CACHE = 'khrapflow-shell-v27';
+const AUDIO_CACHE = 'khrapflow-audio-v15';
 
 const RELATIVE_SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=26',
-  './pedagogy.css?v=26',
-  './gamify.css?v=26',
-  './ai-call-studio.css?v=26',
-  './song-studio.css?v=26',
-  './firebase-sync.js?v=26',
-  './sfx.js?v=26',
-  './pedagogy-data.js?v=26',
-  './pedagogy.js?v=26',
-  './gamify.js?v=26',
-  './app.js?v=26',
-  './ai-call-studio.js?v=26',
-  './song-studio.js?v=26',
+  './styles.css?v=27',
+  './pedagogy.css?v=27',
+  './gamify.css?v=27',
+  './ai-call-studio.css?v=27',
+  './song-studio.css?v=27',
+  './firebase-sync.js?v=27',
+  './sfx.js?v=27',
+  './pedagogy-data.js?v=27',
+  './pedagogy.js?v=27',
+  './gamify.js?v=27',
+  './app.js?v=27',
+  './ai-call-studio.js?v=27',
+  './song-studio.js?v=27',
   './manifest.json',
   './icon.svg',
   './data/curriculum.json',

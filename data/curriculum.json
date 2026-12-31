@@ -16,7 +16,7 @@
       "order": 2,
       "track": "leisure",
       "title": "Airport, Immigration & Hotel Check-In",
-      "subtitle": "Breeze through Suvarnabhumi, SIM cards, luggage & front desks",
+      "subtitle": "Breeze through airports, immigration, SIM cards, luggage & front desks",
       "icon": "✈️"
     },
     {
@@ -24,7 +24,7 @@
       "order": 3,
       "track": "leisure",
       "title": "Grab, Taxi & Bangkok Navigation",
-      "subtitle": "Meters, expressways, turns, drop-offs & BTS Skytrain cues",
+      "subtitle": "Grab rides, walking directions, restrooms, exits, airports & BTS cues",
       "icon": "🚕"
     },
     {
@@ -740,9 +740,9 @@
       "module_id": "m02",
       "track": "leisure",
       "difficulty": 1,
-      "english": "I'm staying at a hotel in Sukhumvit.",
-      "thai": "ผมพักที่โรงแรมแถวสุขุมวิทครับ",
-      "romanization": "phǒm phák thîi roong-raem thǎeo sù-khǔm-wít khráp",
+      "english": "I'm staying at this hotel.",
+      "thai": "ผมพักที่โรงแรมนี้ครับ",
+      "romanization": "phǒm phák thîi roong-raem níi khráp",
       "syllables": [
         {
           "text": "phǒm",
@@ -765,19 +765,7 @@
           "tone": "mid"
         },
         {
-          "text": "thǎeo",
-          "tone": "rising"
-        },
-        {
-          "text": "sù",
-          "tone": "low"
-        },
-        {
-          "text": "khǔm",
-          "tone": "rising"
-        },
-        {
-          "text": "wít",
+          "text": "níi",
           "tone": "high"
         },
         {
@@ -785,12 +773,12 @@
           "tone": "high"
         }
       ],
-      "literal_gloss": "I[m] · stay · at · hotel · area · Sukhumvit · [polite-m]",
-      "usage_tip": "Swap สุขุมวิท for Silom (สีลม) or Sathorn (สาทร) as needed.",
+      "literal_gloss": "I[m] · stay · at · hotel · this · [polite-m]",
+      "usage_tip": "Show your hotel booking screen or point to the lobby — works at any hotel across Thailand.",
       "distractors_en": [
         "I'm heading to the airport.",
-        "My hotel is near the beach.",
-        "I haven't booked a room."
+        "I haven't booked a room yet.",
+        "Where is the hotel lobby?"
       ],
       "dialogue_prompt": {
         "speaker_gender": "male",
@@ -1536,44 +1524,44 @@
       "module_id": "m03",
       "track": "leisure",
       "difficulty": 1,
-      "english": "Go ahead and take the expressway.",
-      "thai": "ขึ้นทางด่วนเลยครับ",
-      "romanization": "khûen thaang-dùan loei khráp",
+      "english": "Where is the restroom?",
+      "thai": "ห้องน้ำอยู่ไหนครับ",
+      "romanization": "hâwng-náam yùu nǎi khráp",
       "syllables": [
         {
-          "text": "khûen",
+          "text": "hâwng",
           "tone": "falling"
         },
         {
-          "text": "thaang",
-          "tone": "mid"
+          "text": "náam",
+          "tone": "high"
         },
         {
-          "text": "dùan",
+          "text": "yùu",
           "tone": "low"
         },
         {
-          "text": "loei",
-          "tone": "mid"
+          "text": "nǎi",
+          "tone": "rising"
         },
         {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "go-up · expressway · right-ahead · [polite-m]",
-      "usage_tip": "เลย gives a friendly, decisive go-right-ahead feel.",
+      "literal_gloss": "restroom · located · where · [polite-m]",
+      "usage_tip": "Literally \"water room\" — an everyday survival line for every mall, café, and airport.",
       "distractors_en": [
-        "No need for the expressway.",
-        "How much is the toll?",
-        "Take the side road instead."
+        "Where is the exit?",
+        "Where is the elevator?",
+        "Where is the taxi stand?"
       ],
       "dialogue_prompt": {
-        "speaker_gender": "male",
-        "role": "Taxi Driver",
-        "thai": "ขึ้นทางด่วนไหมครับ",
-        "romanization": "khûen thaang-dùan mái khráp",
-        "english": "Would you like to take the expressway?"
+        "speaker_gender": "female",
+        "role": "Mall Staff",
+        "thai": "มีอะไรให้ช่วยไหมคะ",
+        "romanization": "mii à-rai hâi chûai mái khá",
+        "english": "Is there anything I can help you with?"
       }
     },
     {
@@ -1581,48 +1569,44 @@
       "module_id": "m03",
       "track": "leisure",
       "difficulty": 1,
-      "english": "No need to take the expressway.",
-      "thai": "ไม่ต้องขึ้นทางด่วนครับ",
-      "romanization": "mâi tâwng khûen thaang-dùan khráp",
+      "english": "Where is the exit?",
+      "thai": "ทางออกอยู่ไหนครับ",
+      "romanization": "thaang-àwk yùu nǎi khráp",
       "syllables": [
-        {
-          "text": "mâi",
-          "tone": "falling"
-        },
-        {
-          "text": "tâwng",
-          "tone": "falling"
-        },
-        {
-          "text": "khûen",
-          "tone": "falling"
-        },
         {
           "text": "thaang",
           "tone": "mid"
         },
         {
-          "text": "dùan",
+          "text": "àwk",
           "tone": "low"
+        },
+        {
+          "text": "yùu",
+          "tone": "low"
+        },
+        {
+          "text": "nǎi",
+          "tone": "rising"
         },
         {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "not · must · go-up · expressway · [polite-m]",
-      "usage_tip": "ไม่ต้อง (mâi tâwng = no need) is one of Thailand's most reusable chunks.",
+      "literal_gloss": "exit · located · where · [polite-m]",
+      "usage_tip": "Swap ทางออก (exit) with any place + อยู่ไหนครับ to ask where anything is in Bangkok.",
       "distractors_en": [
-        "Take the fastest toll road.",
-        "We missed the exit.",
-        "Turn around at the bridge."
+        "Where is the entrance?",
+        "Where is the restroom?",
+        "Where is the ticket counter?"
       ],
       "dialogue_prompt": {
         "speaker_gender": "male",
-        "role": "Grab Driver",
-        "thai": "รถไม่ค่อยติด ขึ้นทางด่วนไหมครับ",
-        "romanization": "rót mâi khôi tìt khûen thaang-dùan mái khráp",
-        "english": "Traffic isn't bad — still want the expressway?"
+        "role": "BTS Station Staff",
+        "thai": "หาอะไรอยู่ครับ",
+        "romanization": "hǎa à-rai yùu khráp",
+        "english": "What are you looking for?"
       }
     },
     {
@@ -1750,40 +1734,46 @@
       "id": "m03_p08",
       "module_id": "m03",
       "track": "leisure",
-      "difficulty": 2,
-      "english": "Make a U-turn ahead.",
-      "thai": "กลับรถข้างหน้าครับ",
-      "romanization": "klàp rót khâang-nâa khráp",
+      "difficulty": 1,
+      "english": "Can I walk there?",
+      "thai": "เดินไปได้ไหมครับ",
+      "romanization": "doen pai dâi mái khráp",
       "syllables": [
         {
-          "text": "klàp",
-          "tone": "low"
+          "text": "doen",
+          "tone": "mid"
         },
         {
-          "text": "rót",
+          "text": "pai",
+          "tone": "mid"
+        },
+        {
+          "text": "dâi",
+          "tone": "falling"
+        },
+        {
+          "text": "mái",
           "tone": "high"
-        },
-        {
-          "text": "khâang",
-          "tone": "falling"
-        },
-        {
-          "text": "nâa",
-          "tone": "falling"
         },
         {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "return · vehicle · side-front · [polite-m]",
-      "usage_tip": "Bangkok avenues are divided, so U-turns happen constantly.",
+      "literal_gloss": "walk · go · can · [question] · [polite-m]",
+      "usage_tip": "Perfect at hotel desks or BTS exits before deciding whether to walk or book a Grab.",
       "distractors_en": [
-        "Go over the flyover.",
-        "Keep in the right lane.",
-        "Drop me at the corner."
+        "How far is it by taxi?",
+        "Should I take the Skytrain?",
+        "Please wait for me here."
       ],
-      "dialogue_prompt": null
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Hotel Concierge",
+        "thai": "อยู่ไม่ไกลจากที่นี่ค่ะ",
+        "romanization": "yùu mâi klai jàak thîi-nîi khâ",
+        "english": "It's not far from here."
+      }
     },
     {
       "id": "m03_p09",
@@ -2028,10 +2018,10 @@
       "id": "m03_p14",
       "module_id": "m03",
       "track": "leisure",
-      "difficulty": 2,
-      "english": "To Suvarnabhumi Airport, please.",
-      "thai": "ไปสนามบินสุวรรณภูมิครับ",
-      "romanization": "pai sà-nǎam-bin sù-wan-ná-phuum khráp",
+      "difficulty": 1,
+      "english": "To the airport, please.",
+      "thai": "ไปสนามบินครับ",
+      "romanization": "pai sà-nǎam-bin khráp",
       "syllables": [
         {
           "text": "pai",
@@ -2050,39 +2040,23 @@
           "tone": "mid"
         },
         {
-          "text": "sù",
-          "tone": "low"
-        },
-        {
-          "text": "wan",
-          "tone": "mid"
-        },
-        {
-          "text": "ná",
-          "tone": "high"
-        },
-        {
-          "text": "phuum",
-          "tone": "mid"
-        },
-        {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "go · airport · Suvarnabhumi · [polite-m]",
-      "usage_tip": "Nail the four-syllable rhythm: sù-wan-ná-phuum.",
+      "literal_gloss": "go · airport · [polite-m]",
+      "usage_tip": "Works for every airport in Thailand — BKK, Don Mueang, Phuket, or Chiang Mai.",
       "distractors_en": [
-        "To Don Mueang Airport, please.",
-        "To the central train station.",
+        "To the train station, please.",
+        "To the hotel, please.",
         "To the riverside pier."
       ],
       "dialogue_prompt": {
         "speaker_gender": "male",
         "role": "Taxi Driver",
-        "thai": "วันนี้ไปสนามบินไหนครับ",
-        "romanization": "wan níi pai sà-nǎam-bin nǎi khráp",
-        "english": "Which airport are you heading to today?"
+        "thai": "วันนี้ไปไหนครับ",
+        "romanization": "wan níi pai nǎi khráp",
+        "english": "Where are you heading today?"
       }
     },
     {
@@ -2310,29 +2284,41 @@
       "id": "m04_p05",
       "module_id": "m04",
       "track": "leisure",
-      "difficulty": 2,
-      "english": "No MSG, please.",
-      "thai": "ไม่ใส่ผงชูรสครับ",
-      "romanization": "mâi sài phǒng-chuu-rót khráp",
+      "difficulty": 1,
+      "english": "Does this have seafood?",
+      "thai": "อันนี้มีอาหารทะเลไหมครับ",
+      "romanization": "an níi mii aa-hǎan thá-lee mái khráp",
       "syllables": [
         {
-          "text": "mâi",
-          "tone": "falling"
-        },
-        {
-          "text": "sài",
-          "tone": "low"
-        },
-        {
-          "text": "phǒng",
-          "tone": "rising"
-        },
-        {
-          "text": "chuu",
+          "text": "an",
           "tone": "mid"
         },
         {
-          "text": "rót",
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "mii",
+          "tone": "mid"
+        },
+        {
+          "text": "aa",
+          "tone": "mid"
+        },
+        {
+          "text": "hǎan",
+          "tone": "rising"
+        },
+        {
+          "text": "thá",
+          "tone": "high"
+        },
+        {
+          "text": "lee",
+          "tone": "mid"
+        },
+        {
+          "text": "mái",
           "tone": "high"
         },
         {
@@ -2340,14 +2326,20 @@
           "tone": "high"
         }
       ],
-      "literal_gloss": "not · put-in · MSG · [polite-m]",
-      "usage_tip": "ไม่ใส่ + [ingredient] lets you customize any dish cleanly.",
+      "literal_gloss": "piece · this · have · food · sea · [question] · [polite-m]",
+      "usage_tip": "Point at any dish or menu photo — swap อาหารทะเล for any ingredient you want to check.",
       "distractors_en": [
-        "No garlic, please.",
-        "No fish sauce, please.",
-        "No peanuts, please."
+        "Is this dish spicy?",
+        "Does this have peanuts?",
+        "Is this vegetarian?"
       ],
-      "dialogue_prompt": null
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Restaurant Server",
+        "thai": "สนใจจานไหนถามได้เลยนะคะ",
+        "romanization": "sǒn-jai jaan nǎi thǎam dâi loei ná khá",
+        "english": "Feel free to ask about any dish you're interested in."
+      }
     },
     {
       "id": "m04_p06",
@@ -2442,64 +2434,44 @@
       "module_id": "m04",
       "track": "leisure",
       "difficulty": 1,
-      "english": "May I have one iced Americano?",
-      "thai": "ขออเมริกาโน่เย็นแก้วหนึ่งครับ",
-      "romanization": "khǎw à-mee-rí-kaa-nôo yen kâew nùeng khráp",
+      "english": "Is this spicy?",
+      "thai": "อันนี้เผ็ดไหมครับ",
+      "romanization": "an níi phèt mái khráp",
       "syllables": [
         {
-          "text": "khǎw",
-          "tone": "rising"
-        },
-        {
-          "text": "à",
-          "tone": "low"
-        },
-        {
-          "text": "mee",
+          "text": "an",
           "tone": "mid"
         },
         {
-          "text": "rí",
+          "text": "níi",
           "tone": "high"
         },
         {
-          "text": "kaa",
-          "tone": "mid"
-        },
-        {
-          "text": "nôo",
-          "tone": "falling"
-        },
-        {
-          "text": "yen",
-          "tone": "mid"
-        },
-        {
-          "text": "kâew",
-          "tone": "falling"
-        },
-        {
-          "text": "nùeng",
+          "text": "phèt",
           "tone": "low"
+        },
+        {
+          "text": "mái",
+          "tone": "high"
         },
         {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "ask-for · Americano · iced · cup · one · [polite-m]",
-      "usage_tip": "Bangkok has a huge specialty coffee scene — แก้ว is the cup classifier.",
+      "literal_gloss": "piece · this · spicy · [question] · [polite-m]",
+      "usage_tip": "Point to a curry, salad, or dipping sauce before ordering — Thai dishes can look mild and still pack heat.",
       "distractors_en": [
-        "One hot latte, please.",
-        "One Thai iced tea, please.",
-        "Two espressos, please."
+        "Is this sweet?",
+        "Is this freshly made?",
+        "Does this have pork?"
       ],
       "dialogue_prompt": {
         "speaker_gender": "female",
-        "role": "Café Barista",
-        "thai": "สวัสดีค่ะ รับเครื่องดื่มอะไรดีคะ",
-        "romanization": "sà-wàt-dii khâ ráp khrûeang-dùem à-rai dii khá",
-        "english": "Hello! What drink can I make for you?"
+        "role": "Street Food Vendor",
+        "thai": "จานนี้ขายดีมากเลยค่ะ",
+        "romanization": "jaan níi khǎai dii mâak loei khâ",
+        "english": "This dish is our bestseller!"
       }
     },
     {
@@ -2547,25 +2519,25 @@
       "id": "m04_p10",
       "module_id": "m04",
       "track": "leisure",
-      "difficulty": 2,
-      "english": "No sugar, please.",
-      "thai": "ไม่ใส่น้ำตาลครับ",
-      "romanization": "mâi sài náam-taan khráp",
+      "difficulty": 1,
+      "english": "What is this?",
+      "thai": "อันนี้อะไรครับ",
+      "romanization": "an níi à-rai khráp",
       "syllables": [
         {
-          "text": "mâi",
-          "tone": "falling"
+          "text": "an",
+          "tone": "mid"
         },
         {
-          "text": "sài",
-          "tone": "low"
-        },
-        {
-          "text": "náam",
+          "text": "níi",
           "tone": "high"
         },
         {
-          "text": "taan",
+          "text": "à",
+          "tone": "low"
+        },
+        {
+          "text": "rai",
           "tone": "mid"
         },
         {
@@ -2573,65 +2545,69 @@
           "tone": "high"
         }
       ],
-      "literal_gloss": "not · put-in · sugar · [polite-m]",
-      "usage_tip": "Zero syrup/sugar for clean iced coffee or tea.",
+      "literal_gloss": "piece · this · what · [polite-m]",
+      "usage_tip": "Your #1 night-market and street-stall discovery phrase — works on snacks, fruits, sauces, and souvenirs.",
       "distractors_en": [
-        "Add condensed milk.",
-        "Just a little honey.",
-        "Oat milk instead, please."
+        "How much is this?",
+        "May I try this?",
+        "I'll take this one."
       ],
-      "dialogue_prompt": null
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Night Market Vendor",
+        "thai": "เชิญดูได้เลยค่ะ สดใหม่ทุกอย่างเลยค่ะ",
+        "romanization": "choen duu dâi loei khâ sòt mài thúk yàang loei khâ",
+        "english": "Feel free to take a look — everything is freshly made!"
+      }
     },
     {
       "id": "m04_p11",
       "module_id": "m04",
       "track": "leisure",
-      "difficulty": 2,
-      "english": "May I have one plate of stir-fried basil pork?",
-      "thai": "ขอกะเพราหมูสับจานหนึ่งครับ",
-      "romanization": "khǎw kà-phrao mǔu-sàp jaan nùeng khráp",
+      "difficulty": 1,
+      "english": "Is this chicken or pork?",
+      "thai": "อันนี้ไก่หรือหมูครับ",
+      "romanization": "an níi kài rǔe mǔu khráp",
       "syllables": [
         {
-          "text": "khǎw",
-          "tone": "rising"
+          "text": "an",
+          "tone": "mid"
         },
         {
-          "text": "kà",
+          "text": "níi",
+          "tone": "high"
+        },
+        {
+          "text": "kài",
           "tone": "low"
         },
         {
-          "text": "phrao",
-          "tone": "mid"
+          "text": "rǔe",
+          "tone": "rising"
         },
         {
           "text": "mǔu",
           "tone": "rising"
         },
         {
-          "text": "sàp",
-          "tone": "low"
-        },
-        {
-          "text": "jaan",
-          "tone": "mid"
-        },
-        {
-          "text": "nùeng",
-          "tone": "low"
-        },
-        {
           "text": "khráp",
           "tone": "high"
         }
       ],
-      "literal_gloss": "ask-for · holy-basil · minced-pork · plate · one · [polite-m]",
-      "usage_tip": "Pad Krapao Moo Sap — Thailand's #1 everyday comfort dish.",
+      "literal_gloss": "piece · this · chicken · or · pork · [polite-m]",
+      "usage_tip": "Reuse [A] หรือ [B] (or) anywhere — hot or iced, here or to go, chicken or pork.",
       "distractors_en": [
-        "One pork fried rice, please.",
-        "One chicken noodle soup.",
-        "One plate of crispy pork."
+        "Is this beef or seafood?",
+        "Is this spicy or mild?",
+        "May I have extra rice?"
       ],
-      "dialogue_prompt": null
+      "dialogue_prompt": {
+        "speaker_gender": "female",
+        "role": "Street Food Vendor",
+        "thai": "รับไม้ไหนดีคะ เพิ่งย่างเสร็จเลยค่ะ",
+        "romanization": "ráp mái nǎi dii khá phôeng yâang sèt loei khâ",
+        "english": "Which skewer would you like? Fresh off the grill!"
+      }
     },
     {
       "id": "m04_p12",
