@@ -21,13 +21,16 @@
   const CUP_W = 380;          // inner cup width (world units)
   const CUP_H = 470;          // inner cup height (rim y=0 -> floor y=CUP_H)
   const CORNER_R = 46;        // rounded bottom corners
-  const TOP_H = 164;          // space above the rim (craving strip + dropper)
+  const TOP_H = 206;          // space above the rim (craving strip + meaning pill + dropper)
   const SIDE_PAD = 24;
   const BOTTOM_PAD = 26;
-  const HOLD_Y = -62;         // dropper orb centre
-  const RAIL_Y = -118;
-  const STRIP_Y = -158;       // top of the craving / next strip
+  const HOLD_Y = -60;         // dropper orb centre
+  const RAIL_Y = -110;
+  const STRIP_Y = -200;       // top of the craving / next strip
   const STRIP_H = 34;
+  const MEAN_Y = -146;        // Meaning Pill (held orb / last merge → Thai · rom = English)
+  const MEAN_H = 30;
+  const MEANING_HOLD = 4, MEANING_FADE = 0.45;
   const DANGER_Y = 46;        // overflow line inside the cup
 
   const SUBSTEPS = 6;
@@ -57,39 +60,39 @@
   // ------------------------------------------------------------------------
   // 10 Bangkok progression tiers — every audio file verified on disk
   // (thai_app/audio/songs/*_call.mp3 and thai_app/audio/*_nat.mp3).
-  // `say` / `sayRom` = exactly what the MP3 speaks (male speaker).
+  // `say` / `sayRom` = exactly what the MP3 speaks (male speaker); `sayEn` = its English meaning.
   // ------------------------------------------------------------------------
   const TIERS = [
     { r: 20, emoji: '💧', thai: 'น้ำ', rom: 'náam', en: 'Water',
       c: ['#ecfeff', '#22d3ee', '#0e7490'], glow: '#22d3ee',
-      audio: './audio/songs/khaw_02_call.mp3', say: 'ขอน้ำครับ', sayRom: 'khǎw náam khráp' },
+      audio: './audio/songs/khaw_02_call.mp3', say: 'ขอน้ำครับ', sayRom: 'khǎw náam khráp', sayEn: 'Water, please' },
     { r: 26, emoji: '🧊', thai: 'น้ำแข็ง', rom: 'náam-khǎeng', en: 'Ice',
       c: ['#f0f9ff', '#7dd3fc', '#0369a1'], glow: '#7dd3fc',
-      audio: './audio/songs/khaw_03_call.mp3', say: 'ขอน้ำแข็งครับ', sayRom: 'khǎw náam-khǎeng khráp' },
+      audio: './audio/songs/khaw_03_call.mp3', say: 'ขอน้ำแข็งครับ', sayRom: 'khǎw náam-khǎeng khráp', sayEn: 'Ice, please' },
     { r: 33, emoji: '☕', thai: 'กาแฟ', rom: 'kaa-fae', en: 'Coffee',
       c: ['#fffbeb', '#fbbf24', '#b45309'], glow: '#fbbf24',
-      audio: './audio/songs/go_02_call.mp3', say: 'ไปกินกาแฟ', sayRom: 'pai kin kaa-fae' },
-    { r: 40, emoji: '🌶️', thai: 'ไม่เผ็ด', rom: 'mâi phèt', en: 'Not Spicy',
+      audio: './audio/songs/go_02_call.mp3', say: 'ไปกินกาแฟ', sayRom: 'pai kin kaa-fae', sayEn: "Let's go get coffee" },
+    { r: 40, emoji: '🌶️', thai: 'ไม่เผ็ด', rom: 'mâi phèt', en: 'Not spicy',
       c: ['#fff7ed', '#fb923c', '#c2410c'], glow: '#fb923c',
-      audio: './audio/songs/not_01_call.mp3', say: 'ไม่เผ็ด', sayRom: 'mâi phèt' },
-    { r: 48, emoji: '🍬', thai: 'หวานน้อย', rom: 'wǎan nói', en: 'Less Sweet',
+      audio: './audio/songs/not_01_call.mp3', say: 'ไม่เผ็ด', sayRom: 'mâi phèt', sayEn: 'Not spicy' },
+    { r: 48, emoji: '🍬', thai: 'หวานน้อย', rom: 'wǎan nói', en: 'Less sweet',
       c: ['#fff1f2', '#fb7185', '#be123c'], glow: '#fb7185',
-      audio: './audio/songs/khaw_06_call.mp3', say: 'ขอหวานน้อยครับ', sayRom: 'khǎw wǎan nói khráp' },
+      audio: './audio/songs/khaw_06_call.mp3', say: 'ขอหวานน้อยครับ', sayRom: 'khǎw wǎan nói khráp', sayEn: 'Less sweet, please' },
     { r: 57, emoji: '🍜', thai: 'อร่อย', rom: 'à-ròi', en: 'Delicious',
       c: ['#ecfdf5', '#34d399', '#047857'], glow: '#34d399',
-      audio: './audio/songs/vibe_01_call.mp3', say: 'อร่อยมาก', sayRom: 'à-ròi mâak' },
-    { r: 67, emoji: '🚕', thai: 'ไปกันเลย', rom: 'pai kan loei', en: "Let's Go",
+      audio: './audio/songs/vibe_01_call.mp3', say: 'อร่อยมาก', sayRom: 'à-ròi mâak', sayEn: 'Very delicious!' },
+    { r: 67, emoji: '🚕', thai: 'ไปกันเลย', rom: 'pai kan loei', en: "Let's go!",
       c: ['#fefce8', '#facc15', '#a16207'], glow: '#facc15',
-      audio: './audio/songs/vibe_12_call.mp3', say: 'ไปกันเลย', sayRom: 'pai kan loei' },
+      audio: './audio/songs/vibe_12_call.mp3', say: 'ไปกันเลย', sayRom: 'pai kan loei', sayEn: "Let's go!" },
     { r: 78, emoji: '🏷️', thai: 'ลดหน่อย', rom: 'lót nòi', en: 'Discount',
       c: ['#fdf4ff', '#e879f9', '#a21caf'], glow: '#e879f9',
-      audio: './audio/m05_p03_nat.mp3', say: 'ลดหน่อยได้ไหมครับ', sayRom: 'lót nòi dâi mái khráp' },
-    { r: 90, emoji: '🙏', thai: 'ขอบคุณ', rom: 'khàwp-khun', en: 'Thank You',
+      audio: './audio/m05_p03_nat.mp3', say: 'ลดหน่อยได้ไหมครับ', sayRom: 'lót nòi dâi mái khráp', sayEn: 'Can you give a discount?' },
+    { r: 90, emoji: '🙏', thai: 'ขอบคุณ', rom: 'khàwp-khun', en: 'Thank you',
       c: ['#f5f3ff', '#a78bfa', '#6d28d9'], glow: '#a78bfa',
-      audio: './audio/m01_p02_nat.mp3', say: 'ขอบคุณมากครับ', sayRom: 'khàwp-khun mâak khráp' },
+      audio: './audio/m01_p02_nat.mp3', say: 'ขอบคุณมากครับ', sayRom: 'khàwp-khun mâak khráp', sayEn: 'Thank you very much' },
     { r: 104, emoji: '👑', thai: 'สุดยอด', rom: 'sùt yâwt', en: 'Awesome!',
       c: ['#fffbeb', '#fcd34d', '#d97706'], glow: '#fde047', rainbow: true,
-      audio: './audio/songs/vibe_06_call.mp3', say: 'สุดยอด', sayRom: 'sùt yâwt' }
+      audio: './audio/songs/vibe_06_call.mp3', say: 'สุดยอด', sayRom: 'sùt yâwt', sayEn: 'Awesome! / The best!' }
   ];
   const MAX_TIER = TIERS.length - 1;
 
@@ -371,6 +374,8 @@
         floaters: [],
         rings: [],
         callout: null,
+        meaning: null,      // { tier, t } → Meaning Pill shows the last merge for MEANING_HOLD s
+        meanKey: '', meanKeyT: 0,
         craving: null,
         cravingNextAt: 9,
         cravingSince: 0,
@@ -761,8 +766,9 @@
           o.vx += (dx / d) * k;
           o.vy += (dy / d) * k - 120;
         }
-        floater(mx, my - 30, '👑 SUPERNOVA! +' + pts, 'สุดยอด · sùt yâwt · +฿' + SUPERNOVA_BAHT, '#fde047', 30, 2.0);
+        floater(mx, my - 30, '👑 Awesome! +' + pts, 'สุดยอด · sùt yâwt · SUPERNOVA +฿' + SUPERNOVA_BAHT, '#fde047', 30, 2.0);
         st.callout = { tier: MAX_TIER, t: 0, life: 2.0, mega: true };
+        st.meaning = { tier: MAX_TIER, t: 0 };
         sfx('win');
         speak(MAX_TIER);
         st.dangerGraceUntil = t + 1.2;
@@ -785,11 +791,12 @@
       st.rings.push({ x: nx, y: ny, t: 0, life: 0.45, color: T.glow, maxR: T.r * 1.7 });
       if (tier >= 5) shakeScreen(2 + tier * 0.9, 0.18 + tier * 0.02);
 
-      floater(nx, ny - T.r * 0.4, T.emoji + ' ' + T.thai + '! +' + pts, T.rom, T.c[0], 17 + tier * 1.6, 1.15);
+      floater(nx, ny - T.r * 0.4, T.emoji + ' ' + T.en.replace(/!$/, '') + '! +' + pts, T.thai + ' · ' + T.rom, T.c[0], 17 + tier * 1.6, 1.15);
       if (st.combo >= 2) {
         floater(nx, ny - T.r * 0.4 - 34 - tier, '🔥 ' + st.combo + 'x CHAIN!', '', '#fb923c', 18 + Math.min(10, st.combo * 1.5), 1.0);
       }
-      st.callout = { tier, t: 0, life: 1.7 };
+      // The top Meaning Pill now teaches every merge (no in-cup callout colliding with the popups).
+      st.meaning = { tier, t: 0 };
       sfx('pass', st.combo);
       speak(tier);
 
@@ -799,7 +806,7 @@
           st.milestoneTiers[tier] = true;
           const bonus = (tier - 4) * 5;
           awardBaht(bonus);
-          floater(CUP_W / 2, 150, '✨ NEW: ' + T.emoji + ' ' + T.en + '! +฿' + bonus, T.thai + ' · ' + T.rom, '#fde047', 20, 1.8);
+          floater(CUP_W / 2, 150, '✨ NEW: ' + T.emoji + ' ' + T.en.replace(/!$/, '') + '! +฿' + bonus, T.thai + ' · ' + T.rom, '#fde047', 20, 1.8);
           sfx('milestone');
         }
       }
@@ -988,6 +995,8 @@
       st.floaters = st.floaters.filter((f) => (f.t += dt) < f.life);
       st.rings = st.rings.filter((r) => (r.t += dt) < r.life);
       if (st.callout) { st.callout.t += dt; if (st.callout.t > st.callout.life) st.callout = null; }
+      if (st.meaning) { st.meaning.t += dt; if (st.meaning.t > MEANING_HOLD + MEANING_FADE) st.meaning = null; }
+      st.meanKeyT += dt;
 
       pushHud(false);
     }
@@ -1073,7 +1082,7 @@
       const cyy = STRIP_Y + STRIP_H / 2 + 1;
       if (cv) {
         const T = TIERS[cv.tier];
-        const txt = '🎯 Merge a ' + T.emoji + ' ' + T.thai + ' for +฿' + cv.reward + '!';
+        const txt = '🎯 Merge ' + T.emoji + ' ' + T.thai + ' (' + T.en.replace(/!$/, '') + ') → +฿' + cv.reward;
         fitFont(ctx, txt, '800', UI_FONT, 15, pillW - 22);
         ctx.fillStyle = '#fef9c3';
         ctx.fillText(txt, 12, cyy);
@@ -1102,10 +1111,80 @@
           const size = sp.half * 2 * k;
           ctx.drawImage(sp.canvas, bx + 46 - size / 2, STRIP_Y + 18 - size / 2, size, size);
         }
-        ctx.font = '700 11px ' + THAI_FONT;
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.fillText(TIERS[st.next.tier].thai, bx + 38, STRIP_Y + STRIP_H + 7);
+        const nt = TIERS[st.next.tier].en;
+        fitFont(ctx, nt, '800', UI_FONT, 11, 68);
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillText(nt, bx + 38, STRIP_Y + STRIP_H + 7);
       }
+      drawMeaningPill();
+    }
+
+    // Meaning Pill: last merge (4s, glowing) → otherwise the orb you are holding.
+    function drawMeaningPill() {
+      let T = null, tag = '', isMerge = false, thai = '', rom = '', en = '';
+      let ka = 0;
+      if (st.meaning) {
+        ka = st.meaning.t < MEANING_HOLD ? 1 : clamp(1 - (st.meaning.t - MEANING_HOLD) / MEANING_FADE, 0, 1);
+      }
+      if (st.meaning && ka > 0.5) {
+        T = TIERS[st.meaning.tier]; isMerge = true; tag = 'MERGED';
+        thai = T.say; rom = T.sayRom; en = T.sayEn;
+      } else {
+        const h = st.held || st.next;
+        if (h) {
+          T = TIERS[h.tier]; tag = st.held ? 'HOLDING' : 'NEXT';
+          thai = T.thai; rom = T.rom; en = T.en;
+        }
+      }
+      const key = T ? tag + T.emoji : '';
+      if (key !== st.meanKey) { st.meanKey = key; st.meanKeyT = 0; }
+      const inK = easeOutCubic(clamp(st.meanKeyT / 0.25, 0, 1));
+      const x0 = 0, w = CUP_W, y0 = MEAN_Y, h = MEAN_H;
+      const accent = T ? T.glow : '#a78bfa';
+      const glowA = isMerge ? 0.55 + 0.3 * Math.sin(st.t * 5) : 0.35;
+      ctx.save();
+      roundRect(ctx, x0, y0, w, h, h / 2);
+      ctx.fillStyle = 'rgba(15,10,40,0.86)';
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = (isMerge ? 14 : 6) * dpr;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = isMerge ? 2 : 1.3;
+      ctx.strokeStyle = hexA(accent, glowA);
+      ctx.stroke();
+      if (!T) { ctx.restore(); return; }
+      ctx.globalAlpha = inK;
+      const cy = y0 + h / 2 + 1 + (1 - inK) * 4;
+      // tag chip
+      ctx.font = '900 10px ' + UI_FONT;
+      const tagW = ctx.measureText(tag).width + 14;
+      roundRect(ctx, x0 + 6, y0 + 6, tagW, h - 12, (h - 12) / 2);
+      ctx.fillStyle = isMerge ? hexA(accent, 0.9) : 'rgba(167,139,250,0.28)';
+      ctx.fill();
+      ctx.fillStyle = isMerge ? '#1a1033' : '#ddd6fe';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tag, x0 + 6 + tagW / 2, y0 + h / 2 + 0.5);
+      // segments: emoji · Thai · rom = English (shrink together to fit)
+      const segs = [
+        { t: T.emoji + ' ', f: EMOJI_FONT, w8: '', size: 15, color: '#ffffff' },
+        { t: thai, f: THAI_FONT, w8: '800 ', size: 16, color: '#ffffff' },
+        { t: ' · ' + rom, f: UI_FONT, w8: 'italic 700 ', size: 13, color: '#a5f3fc' },
+        { t: ' = ' + en, f: UI_FONT, w8: '900 ', size: 15, color: '#fde047' }
+      ];
+      const left = x0 + 6 + tagW + 8, maxW = w - (left - x0) - 12;
+      let total = 0;
+      for (const s of segs) { ctx.font = s.w8 + s.size + 'px ' + s.f; s.mw = ctx.measureText(s.t).width; total += s.mw; }
+      const k = Math.min(1, maxW / Math.max(1, total));
+      let xx = left;
+      ctx.textAlign = 'left';
+      for (const s of segs) {
+        ctx.font = s.w8 + (s.size * k).toFixed(2) + 'px ' + s.f;
+        ctx.fillStyle = s.color;
+        ctx.fillText(s.t, xx, cy);
+        xx += s.mw * k;
+      }
+      ctx.restore();
     }
 
     function drawCallout() {
@@ -1145,7 +1224,7 @@
       ctx.strokeText(T.say, -w / 2 + 64, -12);
       ctx.fillStyle = '#ffffff';
       ctx.fillText(T.say, -w / 2 + 64, -12);
-      const sub = T.sayRom + ' · ' + T.en;
+      const sub = T.sayRom + ' = ' + T.sayEn;
       fitFont(ctx, sub, '700 italic', UI_FONT, 14, w - 86);
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.fillText(sub, -w / 2 + 64, 19);
@@ -1448,7 +1527,9 @@
       getState() {
         return {
           score: st.score, highScore, combo: st.combo, merges: st.merges, maxTierReached: st.maxTier,
-          bahtEarned: st.bahtEarned, orbs: phys.orbs.length, over: st.over, dangerPct: st.dangerPct
+          bahtEarned: st.bahtEarned, orbs: phys.orbs.length, over: st.over, dangerPct: st.dangerPct,
+          heldTier: st.held ? st.held.tier : null,
+          meaning: st.meaning ? { tier: st.meaning.tier, thai: TIERS[st.meaning.tier].say, en: TIERS[st.meaning.tier].sayEn, t: st.meaning.t } : null
         };
       }
     };

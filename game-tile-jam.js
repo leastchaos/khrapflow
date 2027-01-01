@@ -23,26 +23,30 @@
   const TRAY_MAX = 7;
   const COST = { undo: 10, shuffle: 15, magnet: 25 };
   const BEST_KEY = 'khrapflow_tilejam_best_v1';
+  const LABEL_KEY = 'khrapflow_tilejam_label_v1'; // tile sub-label: 'en' (English) or 'rom' (romanization)
+  const BANNER_Y = 44, BANNER_H = 50;            // Meaning Banner sits under the HUD pills, above the pyramid
+  const MEANING_HOLD = 4, MEANING_FADE = 0.5;
   const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif';
   const THAI_FONT = '"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi","Tahoma",system-ui,sans-serif';
   const MIX_FONT = '"Inter","Segoe UI","Noto Sans Thai","Leelawadee UI","Sarabun",system-ui,-apple-system,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
   // ── Verified Bangkok tile deck (curriculum.json id → ./audio/{id}_nat.mp3) ──
+  // `en` = short 1-2 word tile label; `enFull` = fuller meaning shown in the top Meaning Banner.
   const TILE_TYPES = [
-    { emoji: '🙏', thai: 'สวัสดี', roman: 'sà-wàt-dii', en: 'Hello', id: 'm01_p01', color: '#FFB38A' },
-    { emoji: '💛', thai: 'ขอบคุณ', roman: 'khàwp-khun', en: 'Thank you', id: 'm01_p02', color: '#FFD84D' },
-    { emoji: '😌', thai: 'ไม่เป็นไร', roman: 'mâi pen rai', en: 'No problem', id: 'm01_p03', color: '#B5F2A8' },
-    { emoji: '🙇', thai: 'ขอโทษ', roman: 'khǎw-thôot', en: 'Sorry', id: 'm01_p04', color: '#C3A6FF' },
-    { emoji: '🚕', thai: 'ไปที่นี่', roman: 'pai thîi-nîi', en: 'Go here', id: 'm03_p01', color: '#5AC8FA' },
-    { emoji: '✈️', thai: 'สนามบิน', roman: 'sà-nǎam-bin', en: 'Airport', id: 'm03_p14', color: '#8FA8FF' },
-    { emoji: '🚻', thai: 'ห้องน้ำ', roman: 'hâwng-náam', en: 'Restroom', id: 'm03_p03', color: '#3FD6CF' },
-    { emoji: '🌶️', thai: 'ไม่เผ็ด', roman: 'mâi phèt', en: 'Not spicy', id: 'm04_p03', color: '#FF6B6B' },
-    { emoji: '🍬', thai: 'หวานน้อย', roman: 'wǎan nói', en: 'Less sweet', id: 'm04_p09', color: '#FF8FD0' },
-    { emoji: '🧊', thai: 'น้ำแข็ง', roman: 'náam-khǎeng', en: 'Ice', id: 'm04_p07', color: '#BDF4FF' },
-    { emoji: '🍜', thai: 'อร่อยมาก', roman: 'à-ròi mâak', en: 'Delicious', id: 'm04_p14', color: '#FF9F43' },
-    { emoji: '🧾', thai: 'เก็บเงิน', roman: 'kèp ngoen', en: 'Check please', id: 'm04_p15', color: '#D4F06B' },
-    { emoji: '💰', thai: 'เท่าไหร่', roman: 'thâo-rài', en: 'How much?', id: 'm05_p01', color: '#2ED39A' },
-    { emoji: '🏷️', thai: 'ลดหน่อย', roman: 'lót nòi', en: 'Discount', id: 'm05_p03', color: '#E27BFF' }
+    { emoji: '🙏', thai: 'สวัสดี', roman: 'sà-wàt-dii', en: 'Hello', enFull: 'Hello / Goodbye', id: 'm01_p01', color: '#FFB38A' },
+    { emoji: '💛', thai: 'ขอบคุณ', roman: 'khàwp-khun', en: 'Thank you', enFull: 'Thank you', id: 'm01_p02', color: '#FFD84D' },
+    { emoji: '😌', thai: 'ไม่เป็นไร', roman: 'mâi pen rai', en: 'No problem', enFull: "No problem / It's OK", id: 'm01_p03', color: '#B5F2A8' },
+    { emoji: '🙇', thai: 'ขอโทษ', roman: 'khǎw-thôot', en: 'Sorry', enFull: 'Sorry / Excuse me', id: 'm01_p04', color: '#C3A6FF' },
+    { emoji: '🚕', thai: 'ไปที่นี่', roman: 'pai thîi-nîi', en: 'Go here', enFull: 'Go here, please (to a taxi)', id: 'm03_p01', color: '#5AC8FA' },
+    { emoji: '✈️', thai: 'สนามบิน', roman: 'sà-nǎam-bin', en: 'Airport', enFull: 'Airport', id: 'm03_p14', color: '#8FA8FF' },
+    { emoji: '🚻', thai: 'ห้องน้ำ', roman: 'hâwng-náam', en: 'Restroom', enFull: 'Restroom / Toilet', id: 'm03_p03', color: '#3FD6CF' },
+    { emoji: '🌶️', thai: 'ไม่เผ็ด', roman: 'mâi phèt', en: 'Not spicy', enFull: 'Not spicy, please', id: 'm04_p03', color: '#FF6B6B' },
+    { emoji: '🍬', thai: 'หวานน้อย', roman: 'wǎan nói', en: 'Less sweet', enFull: 'Less sweet (less sugar)', id: 'm04_p09', color: '#FF8FD0' },
+    { emoji: '🧊', thai: 'น้ำแข็ง', roman: 'náam-khǎeng', en: 'Ice', enFull: 'Ice', id: 'm04_p07', color: '#BDF4FF' },
+    { emoji: '🍜', thai: 'อร่อยมาก', roman: 'à-ròi mâak', en: 'Delicious', enFull: 'Very delicious!', id: 'm04_p14', color: '#FF9F43' },
+    { emoji: '🧾', thai: 'เก็บเงิน', roman: 'kèp ngoen', en: 'Check please', enFull: 'Check, please (collect money)', id: 'm04_p15', color: '#D4F06B' },
+    { emoji: '💰', thai: 'เท่าไหร่', roman: 'thâo-rài', en: 'How much?', enFull: 'How much is it?', id: 'm05_p01', color: '#2ED39A' },
+    { emoji: '🏷️', thai: 'ลดหน่อย', roman: 'lót nòi', en: 'Discount', enFull: 'A little discount, please?', id: 'm05_p03', color: '#E27BFF' }
   ];
   TILE_TYPES.forEach(function (t) { t.audio = './audio/' + t.id + '_nat.mp3'; });
 
@@ -178,6 +182,12 @@
   function saveBest(v) {
     try { window.localStorage.setItem(BEST_KEY, String(v)); } catch (e) { /* ignore */ }
   }
+  function loadLabelMode() {
+    try { return window.localStorage.getItem(LABEL_KEY) === 'rom' ? 'rom' : 'en'; } catch (e) { return 'en'; }
+  }
+  function saveLabelMode(v) {
+    try { window.localStorage.setItem(LABEL_KEY, v); } catch (e) { /* ignore */ }
+  }
 
   // ══════════════════════════════════════════════════════════════════════
   function mount(canvas, callbacks) {
@@ -208,6 +218,8 @@
     let tiles = [], tray = [], history = [], matchGroups = [], magnet = null;
     let particles = [], floaters = [], bokeh = [], toast = null;
     let shake = 0, flash = 0, hover = null, freeDirty = true, nextId = 1;
+    let meaning = null;                // { ti, t, kind: 'tap' | 'peek' | 'match' } → top Meaning Banner
+    let labelMode = loadLabelMode();
     let geo = null, bgCanvas = null;
     const spriteCache = new Map();
     const glowCache = new Map();
@@ -217,7 +229,7 @@
 
     // ── Geometry ──
     function computeGeo() {
-      const top = 50;
+      const top = BANNER_Y + BANNER_H + 8;
       const slotW = Math.min(64, (W - 36) / TRAY_MAX);
       const tw = slotW - 7, th = Math.round(tw * 1.12), tlip = Math.max(4, Math.round(tw * 0.11));
       const trayPanelH = th + tlip + 30;
@@ -263,7 +275,7 @@
 
     // ── Sprites (pre-rendered, dpr-crisp) ──
     function tileSprite(ti, variant, w, h, lip) {
-      const key = ti + '|' + variant + '|' + w + '|' + h + '|' + dpr;
+      const key = ti + '|' + variant + '|' + w + '|' + h + '|' + dpr + '|' + labelMode;
       let sp = spriteCache.get(key);
       if (sp) return sp;
       const pad = 10;
@@ -327,9 +339,19 @@
       } else {
         fitFont(g, type.thai, w - 8, Math.round(w * 0.205), '700', THAI_FONT, 8);
         g.fillText(type.thai, x + w / 2, y + h * 0.69);
-        fitFont(g, type.roman, w - 8, Math.round(w * 0.145), '600', MIX_FONT, 6);
-        g.fillStyle = 'rgba(43,22,64,0.72)';
-        g.fillText(type.roman, x + w / 2, y + h * 0.875);
+        if (labelMode === 'en') {
+          // crisp English micro-label on a frosted capsule
+          const fs = fitFont(g, type.en, w - 10, Math.round(w * 0.15), '800', MIX_FONT, 6.5);
+          const lw = Math.min(w - 4, g.measureText(type.en).width + 7), lh = fs + 4;
+          rr(g, x + (w - lw) / 2, y + h * 0.875 - lh / 2, lw, lh, lh / 2);
+          g.fillStyle = 'rgba(255,255,255,0.62)'; g.fill();
+          g.fillStyle = '#2B1640';
+          g.fillText(type.en, x + w / 2, y + h * 0.875 + 0.5);
+        } else {
+          fitFont(g, type.roman, w - 8, Math.round(w * 0.145), '600', MIX_FONT, 6);
+          g.fillStyle = 'rgba(43,22,64,0.72)';
+          g.fillText(type.roman, x + w / 2, y + h * 0.875);
+        }
       }
       if (dim) {
         rr(g, x, y, w, h + lip, r);
@@ -433,7 +455,7 @@
         const cnt = Math.round(tiles.length * cfg.myst);
         shuffleArr(tiles.slice()).slice(0, cnt).forEach(function (t) { t.myst = true; });
       }
-      tray = []; history = []; matchGroups = []; magnet = null; hover = null;
+      tray = []; history = []; matchGroups = []; magnet = null; hover = null; meaning = null;
       particles = []; floaters = [];
       S.combo = 0; S.freeUndo = 1; S.levelBaht = 0; S.state = 'play'; S.stateT = 0; S.levelT = 0; S.endFired = false;
       S.introDur = tiles.reduce(function (m, t) { return Math.max(m, t.intro); }, 0) + 0.5;
@@ -494,8 +516,22 @@
     function tileCenter(t) { const p = tilePos(t); return { x: p.x + geo.w / 2, y: p.y + (geo.h + geo.lip) / 2 }; }
     function slotCenter(i) { const p = slotPos(i); return { x: p.x + geo.tw / 2, y: p.y + (geo.th + geo.tlip) / 2 }; }
 
+    function setMeaning(ti, kind) { meaning = { ti: ti, t: 0, kind: kind }; }
+    function toggleLabelMode() {
+      labelMode = labelMode === 'en' ? 'rom' : 'en';
+      saveLabelMode(labelMode);
+      spriteCache.clear();
+      sfx('tap');
+      showToast(labelMode === 'en' ? '📖 Tiles show English meanings' : '🔤 Tiles show romanization', 1.6);
+    }
+
     function tapTile(t) {
-      if (!t.free) { t.wiggle = 1; showToast('🔒 Covered — clear the tiles on top first'); return; }
+      if (!t.free) {
+        t.wiggle = 1;
+        if (!t.myst || t.revealed) setMeaning(t.t, 'peek');
+        showToast('🔒 Covered — clear the tiles on top first');
+        return;
+      }
       if (tray.length >= TRAY_MAX) { showToast('Tray is full!'); return; }
       const c = tileCenter(t);
       const wasMyst = t.myst && !t.revealed;
@@ -512,11 +548,12 @@
       freeDirty = true;
       if (hover === t) hover = null;
       const type = TILE_TYPES[t.t];
+      setMeaning(t.t, 'tap');
       speak(type.audio);
       sfx('tap');
       burst(c.x, c.y, type.color, 8, 160, 0.35);
-      if (wasMyst) addFloater('🎧 ' + type.thai, c.x, c.y - geo.h * 0.6, '#FFE08A', 18, 1.1);
-      else addFloater(type.thai, c.x, c.y - geo.h * 0.55, '#FFFFFF', 15, 0.8);
+      if (wasMyst) addFloater('🎧 ' + type.thai + ' · ' + type.en, c.x, c.y - geo.h * 0.6, '#FFE08A', 17, 1.2);
+      else addFloater(type.thai + ' · ' + type.en, c.x, c.y - geo.h * 0.55, '#FFFFFF', 15, 0.9);
       if (tray.length === TRAY_MAX - 1) showToast('⚠️ 6/7 — one slot left!');
       emitHud(0);
     }
@@ -572,12 +609,14 @@
       S.tilesCleared += 3;
       const baht = fromMagnet ? 0 : 5 * Math.min(S.combo, 5);
       S.bahtEarned += baht; S.levelBaht += baht;
-      const color = TILE_TYPES[ti].color;
+      const type = TILE_TYPES[ti];
+      const color = type.color;
       explode(x, y, color);
       shake = Math.max(shake, 6 + Math.min(S.combo, 6));
-      if (baht > 0) addFloater(S.combo >= 2 ? '+฿' + baht + ' · 🔥 ' + S.combo + 'x!' : '+฿' + baht, x, y - 34, '#FFE066', 22, 1.3);
-      else addFloater(S.combo >= 2 ? '🧲 ' + S.combo + 'x!' : '🧲 Pulled!', x, y - 34, '#9EF0FF', 22, 1.2);
-      addFloater('+' + pts, x, y - 6, '#FFFFFF', 16, 1.0);
+      // Match-3 burst teaches the meaning: "🧾 Check please! +฿15"
+      addFloater(type.emoji + ' ' + type.en + '!' + (baht > 0 ? ' +฿' + baht : ''), x, y - 42, baht > 0 ? '#FFE066' : '#9EF0FF', 21, 1.5);
+      addFloater((fromMagnet ? '🧲 ' : '') + (S.combo >= 2 ? '🔥 ' + S.combo + 'x · ' : '') + '+' + pts, x, y - 72, '#FFFFFF', 15, 1.1);
+      setMeaning(ti, 'match');
       sfx('pass', S.combo);
       if (S.combo === 3 || S.combo === 5 || S.combo === 8 || S.combo === 12) {
         sfx('milestone');
@@ -806,6 +845,10 @@
       if (e.cancelable) e.preventDefault();
       if (paused || !geo) return;
       const p = toLocal(e);
+      if (S.state === 'play') {
+        const tr = toggleRect();
+        if (p.x >= tr.x - 4 && p.x <= tr.x + tr.w + 4 && p.y >= tr.y - 6 && p.y <= tr.y + tr.h + 6) { toggleLabelMode(); return; }
+      }
       if (S.state === 'over') { if (S.stateT > 1.0) retry(); return; }
       if (S.state === 'cleared') { if (S.stateT > 1.3) nextLevel(); return; }
       const t = pickTile(p.x, p.y);
@@ -817,7 +860,9 @@
       const p = toLocal(e);
       const t = pickTile(p.x, p.y);
       hover = t && t.free ? t : null;
-      canvas.style.cursor = hover ? 'pointer' : 'default';
+      const tr = toggleRect();
+      const onToggle = p.x >= tr.x && p.x <= tr.x + tr.w && p.y >= tr.y && p.y <= tr.y + tr.h;
+      canvas.style.cursor = hover || onToggle ? 'pointer' : 'default';
     }
     function onLeave() { hover = null; }
 
@@ -923,6 +968,7 @@
       shake *= Math.exp(-dt * 9); if (shake < 0.2) shake = 0;
       flash = Math.max(0, flash - dt * 2.2);
       if (toast) { toast.t += dt; if (toast.t > toast.dur) toast = null; }
+      if (meaning) { meaning.t += dt; if (meaning.t > MEANING_HOLD + MEANING_FADE) meaning = null; }
     }
 
     // ── Draw ──
@@ -1158,10 +1204,101 @@
       ctx.fillText(text, px + w / 2, y + h / 2 + 0.5);
     }
 
+    // ── Meaning Banner (always on: idle hint ↔ tapped/matched word with fade) ──
+    function bannerRect() { return { x: 10, y: BANNER_Y, w: W - 20, h: BANNER_H }; }
+    function toggleRect() { const b = bannerRect(); return { x: b.x + b.w - 54, y: b.y + 7, w: 46, h: b.h - 14 }; }
+
+    function bannerText(text, x, y, size, weight, family, color, maxW, minSize) {
+      fitFont(ctx, text, maxW, size, weight, family, minSize);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+      return ctx.measureText(text).width;
+    }
+
+    function drawMeaningBanner() {
+      const b = bannerRect(), tr = toggleRect();
+      let ka = 0;
+      if (meaning) ka = meaning.t < MEANING_HOLD ? 1 : clamp(1 - (meaning.t - MEANING_HOLD) / MEANING_FADE, 0, 1);
+      const type = meaning ? TILE_TYPES[meaning.ti] : null;
+      const accent = type ? type.color : '#9B7BFF';
+      const inK = meaning ? easeOutCubic(clamp(meaning.t / 0.25, 0, 1)) : 1;
+      const textX = b.x + 52, textW = tr.x - 8 - textX;
+      const l1 = b.y + 17, l2 = b.y + 36;
+      ctx.save();
+      // panel + glow
+      ctx.shadowColor = ka > 0 ? rgba(accent, 0.35 + 0.45 * ka) : 'rgba(120,80,255,0.35)';
+      ctx.shadowBlur = 10 + 12 * ka;
+      rr(ctx, b.x, b.y, b.w, b.h, 16);
+      const pg = ctx.createLinearGradient(b.x, 0, b.x + b.w, 0);
+      pg.addColorStop(0, 'rgba(26,11,62,0.94)'); pg.addColorStop(1, 'rgba(46,17,90,0.94)');
+      ctx.fillStyle = pg; ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = ka > 0 ? rgba(accent, 0.35 + 0.6 * ka) : 'rgba(190,160,255,0.4)';
+      ctx.stroke();
+      // emoji medallion
+      const mx = b.x + 26, my = b.y + b.h / 2;
+      ctx.beginPath(); ctx.arc(mx, my, 18, 0, Math.PI * 2);
+      ctx.fillStyle = ka > 0 ? rgba(accent, 0.22 * ka + 0.06) : 'rgba(155,123,255,0.14)'; ctx.fill();
+      ctx.textBaseline = 'middle';
+
+      // idle hint (cross-fades out while a word is showing)
+      if (ka < 1) {
+        ctx.globalAlpha = 1 - ka;
+        ctx.textAlign = 'center';
+        ctx.font = '22px ' + EMOJI_FONT;
+        ctx.fillText('📖', mx, my + 1);
+        ctx.textAlign = 'left';
+        bannerText('Tap any tile to learn it', textX, l1, 15, '800', MIX_FONT, '#FFFFFF', textW, 10);
+        bannerText('Thai · sound · English meaning', textX, l2, 12.5, '700', MIX_FONT, '#BDEBFF', textW, 9);
+      }
+      // active word
+      if (ka > 0 && type) {
+        const dy = (1 - inK) * 6;
+        ctx.globalAlpha = ka * inK;
+        ctx.textAlign = 'center';
+        ctx.font = '23px ' + EMOJI_FONT;
+        ctx.fillText(type.emoji, mx, my + 1 + dy);
+        ctx.textAlign = 'left';
+        // line 1: Thai + (romanization) — shrink both together if needed
+        ctx.font = '800 18px ' + THAI_FONT;
+        const thW = ctx.measureText(type.thai).width;
+        const romTxt = '(' + type.roman + ')';
+        ctx.font = '700 13.5px ' + MIX_FONT;
+        const roW = ctx.measureText(romTxt).width;
+        const f = Math.min(1, textW / (thW + 8 + roW));
+        ctx.font = '800 ' + (18 * f).toFixed(1) + 'px ' + THAI_FONT;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(type.thai, textX, l1 + dy);
+        ctx.font = '700 ' + (13.5 * f).toFixed(1) + 'px ' + MIX_FONT;
+        ctx.fillStyle = '#BDEBFF';
+        ctx.fillText(romTxt, textX + thW * f + 8 * f, l1 + 1 + dy);
+        // line 2: English meaning
+        const lead = meaning.kind === 'match' ? '✅ ' : '= ';
+        bannerText(lead + type.enFull, textX, l2 + dy, 15, '800', MIX_FONT, '#FFE066', textW, 10);
+      }
+      ctx.globalAlpha = 1;
+
+      // EN / ROM tile-label toggle
+      const on = labelMode === 'en';
+      rr(ctx, tr.x, tr.y, tr.w, tr.h, 10);
+      ctx.fillStyle = on ? 'rgba(255,224,102,0.18)' : 'rgba(120,200,255,0.16)'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = on ? 'rgba(255,224,102,0.75)' : 'rgba(150,215,255,0.7)'; ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = '800 8px ' + MIX_FONT;
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.fillText('TILES', tr.x + tr.w / 2, tr.y + 10);
+      ctx.font = '900 13px ' + MIX_FONT;
+      ctx.fillStyle = on ? '#FFE066' : '#9EDCFF';
+      ctx.fillText(on ? 'EN' : 'ROM', tr.x + tr.w / 2, tr.y + tr.h - 10);
+      ctx.restore();
+    }
+
     function drawUi() {
       pill(12, 12, 'Lv ' + S.level + ' · ' + S.cfg.name, 'left', 'rgba(20,10,50,0.72)', '#FFE7A8');
       pill(W - 12, 12, '🀄 ' + tilesLeft() + ' left', 'right', 'rgba(20,10,50,0.72)', '#BDEBFF');
       if (S.combo >= 2) pill(W / 2, 12, '🔥 ' + S.combo + 'x', 'center', 'rgba(255,80,150,0.8)', '#FFFFFF');
+      drawMeaningBanner();
 
       // level banner
       if (S.levelT < 1.8 && S.state === 'play') {
@@ -1319,7 +1456,9 @@
       goToLevel: function (n) { S.score = 0; startLevel(Math.max(1, n | 0)); },
       _debugSnapshot: function () {
         return {
-          state: S.state, level: S.level, score: S.score, busy: busy(),
+          state: S.state, level: S.level, score: S.score, busy: busy(), labelMode: labelMode,
+          meaning: meaning ? { thai: TILE_TYPES[meaning.ti].thai, en: TILE_TYPES[meaning.ti].en, enFull: TILE_TYPES[meaning.ti].enFull, kind: meaning.kind, t: meaning.t } : null,
+          banner: bannerRect(), toggle: toggleRect(), boardTop: geo ? geo.boardTop : null,
           tray: tray.map(function (t) { return { t: t.t, state: t.state }; }),
           board: tiles.filter(function (t) { return t.state === 'board'; }).map(function (t) {
             const c = tileCenter(t); return { t: t.t, free: t.free, x: c.x, y: c.y, ready: introDone(t) };
