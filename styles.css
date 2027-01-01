@@ -3611,12 +3611,73 @@ kbd {
     font-size: 12.5px;
     padding: 9px 8px;
     gap: 5px;
+    min-height: 50px;
+    text-align: center;
   }
 }
 
 @media (min-width: 640px) {
   .quick-pills-4 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* v27 Khrap Connect — full-width neon yarn banner pill (7th pill: 2x3 + banner on mobile, 3x2 + banner on desktop) */
+.quick-pills-4 .pill-btn-connect {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  min-height: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(251, 113, 133, 0.22), transparent 55%),
+    linear-gradient(120deg, rgba(251, 113, 133, 0.16), rgba(167, 139, 250, 0.2) 55%, rgba(56, 189, 248, 0.12));
+  border-color: rgba(244, 114, 182, 0.5);
+  color: #FFE4EC;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.12) inset, 0 6px 22px -12px rgba(244, 114, 182, 0.65);
+}
+
+.quick-pills-4 .pill-btn-connect::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(251, 113, 133, 0.75), rgba(167, 139, 250, 0.75), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.quick-pills-4 .pill-btn-connect > span:first-child {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.quick-pills-4 .pill-btn-connect:hover {
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(251, 113, 133, 0.3), transparent 55%),
+    linear-gradient(120deg, rgba(251, 113, 133, 0.24), rgba(167, 139, 250, 0.28) 55%, rgba(56, 189, 248, 0.18));
+  border-color: rgba(244, 114, 182, 0.72);
+}
+
+.quick-pills-4 .pill-btn-connect:focus-visible {
+  outline: 2px solid rgba(244, 114, 182, 0.85);
+  outline-offset: 2px;
+}
+
+.pill-tag-connect {
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.28), rgba(167, 139, 250, 0.28));
+  color: #FBCFE8;
+}
+
+@media (max-width: 420px) {
+  .quick-pills-4 .pill-btn-connect {
+    font-size: 13.5px;
+    padding: 10px 10px 11px;
   }
 }
 

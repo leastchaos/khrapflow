@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./gamify.css?v=27">
   <link rel="stylesheet" href="./ai-call-studio.css?v=27">
   <link rel="stylesheet" href="./song-studio.css?v=27">
+  <link rel="stylesheet" href="./khrap-connect.css?v=27">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -116,6 +117,11 @@
               <span aria-hidden="true">⚡</span>
               <span>60s Blitz</span>
               <span class="pill-tag pill-tag-blitz">Arcade</span>
+            </button>
+            <button type="button" id="btn-open-khrap-connect" class="pill-btn pill-btn-connect" aria-label="Open Shower Puzzle, one-thumb Thai puzzle arcade">
+              <span aria-hidden="true">🧶</span>
+              <span>Shower Puzzle</span>
+              <span class="pill-tag pill-tag-connect">1-Thumb</span>
             </button>
           </div>
         </div>
@@ -788,12 +794,16 @@
     <div id="song-studio-root" class="ss-root"></div>
   </div>
 
+  <!-- Full-Screen Khrap Connect Shower Puzzle Overlay (1-Thumb Thai Puzzle Arcade) -->
+  <div id="khrap-connect-overlay" class="kc-overlay hidden" role="dialog" aria-modal="true" aria-label="Khrap Connect"><div id="khrap-connect-root" class="kc-root"></div></div>
+
   <script type="module" src="./firebase-sync.js?v=27"></script>
   <script src="./sfx.js?v=27" defer></script>
   <script src="./pedagogy-data.js?v=27" defer></script>
   <script src="./pedagogy.js?v=27" defer></script>
   <script src="./gamify.js?v=27" defer></script>
   <script src="./app.js?v=27" defer></script>
+  <script src="./khrap-connect.js?v=27" defer></script>
   <script src="./ai-call-studio.js?v=27" defer></script>
   <script src="./song-studio.js?v=27" defer></script>
 </body>

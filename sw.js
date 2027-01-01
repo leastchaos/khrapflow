@@ -20,6 +20,8 @@ const RELATIVE_SHELL_ASSETS = [
   './app.js?v=27',
   './ai-call-studio.js?v=27',
   './song-studio.js?v=27',
+  './khrap-connect.css?v=27',
+  './khrap-connect.js?v=27',
   './manifest.json',
   './icon.svg',
   './data/curriculum.json',

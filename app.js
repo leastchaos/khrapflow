@@ -343,6 +343,7 @@
     btnOpenLiveCall: $('#btn-open-live-call'),
     btnOpenSongStudio: $('#btn-open-song-studio'),
     btnStartBlitz: $('#btn-start-blitz'),
+    btnOpenKhrapConnect: $('#btn-open-khrap-connect'),
     toneGymOverlay: $('#tone-gym-overlay'),
     btnCloseToneGym: $('#btn-close-tone-gym'),
     toneGymMasteredPill: $('#tone-gym-mastered-pill'),
@@ -1446,6 +1447,9 @@
         ...(window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.exportState === 'function'
           ? { pedagogy: window.KhrapFlowPedagogy.exportState() }
           : {}),
+        ...(window.KhrapFlowConnect && typeof window.KhrapFlowConnect.exportState === 'function'
+          ? { connect: window.KhrapFlowConnect.exportState() }
+          : {}),
       },
     };
   }
@@ -1708,6 +1712,9 @@
           }
           if (rs.pedagogy && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.mergeRemoteState === 'function') {
             window.KhrapFlowPedagogy.mergeRemoteState(rs.pedagogy);
+          }
+          if (rs.connect && window.KhrapFlowConnect && typeof window.KhrapFlowConnect.mergeRemoteState === 'function') {
+            window.KhrapFlowConnect.mergeRemoteState(rs.connect);
           }
           savePrefs();
         }
@@ -2751,6 +2758,15 @@
       window.KhrapFlowSongStudio.open(songIdOrOpts);
     } else {
       showToast('Song Studio is loading — try again in a moment.', 'info');
+    }
+  }
+
+  function openKhrapConnect(modeOrOpts = 'connect') {
+    if (window.KhrapFlowConnect && typeof window.KhrapFlowConnect.open === 'function') {
+      stopAudio();
+      window.KhrapFlowConnect.open(modeOrOpts || 'connect');
+    } else {
+      showToast('Shower Puzzle is loading — try again in a moment.', 'info');
     }
   }
 
@@ -7510,6 +7526,15 @@
     if (dom.btnMissionsLiveCall) dom.btnMissionsLiveCall.addEventListener('click', () => openLiveCallSheet());
     if (dom.btnOpenSongStudio) dom.btnOpenSongStudio.addEventListener('click', () => openSongStudio());
     if (dom.btnMissionsSongStudio) dom.btnMissionsSongStudio.addEventListener('click', () => openSongStudio());
+    if (dom.btnOpenKhrapConnect) dom.btnOpenKhrapConnect.addEventListener('click', () => openKhrapConnect('connect'));
+    window.addEventListener('khrapflow:connect-state', () => scheduleGistAutoPush());
+    window.addEventListener('khrapflow:connect-closed', () => {
+      try {
+        renderAll();
+      } catch {
+        // non-fatal: HUD refresh only
+      }
+    });
     if (dom.btnStartBlitz) {
       dom.btnStartBlitz.addEventListener('click', () => {
         if (window.KhrapFlowGamify && typeof window.KhrapFlowGamify.openBlitz === 'function') {
@@ -8117,6 +8142,9 @@
       if (window.KhrapFlowSongStudio && typeof window.KhrapFlowSongStudio.isOpen === 'function' && window.KhrapFlowSongStudio.isOpen()) {
         return;
       }
+      if (window.KhrapFlowConnect && typeof window.KhrapFlowConnect.isOpen === 'function' && window.KhrapFlowConnect.isOpen()) {
+        return;
+      }
       if (window.KhrapFlowCallStudio && typeof window.KhrapFlowCallStudio.isOpen === 'function' && window.KhrapFlowCallStudio.isOpen()) {
         if (e.key === 'Escape') closeLiveCallSheet();
         return;
@@ -8226,7 +8254,8 @@
           && ((typeof window.KhrapFlowSongStudio.isOpen === 'function' && window.KhrapFlowSongStudio.isOpen())
             || (typeof window.KhrapFlowSongStudio.isPlaying === 'function' && window.KhrapFlowSongStudio.isPlaying()))
         );
-        if (session || sleepCtx.active || callActive || songActive || toneGym.open) return;
+        const connectActive = Boolean(window.KhrapFlowConnect && typeof window.KhrapFlowConnect.isOpen === 'function' && window.KhrapFlowConnect.isOpen());
+        if (session || sleepCtx.active || callActive || songActive || connectActive || toneGym.open) return;
         swReloading = true;
         window.location.reload();
       });
@@ -8427,6 +8456,7 @@
     scheduleGistAutoPush: () => scheduleGistAutoPush(),
     openCallStudio: (scenarioIdOrOpts = null) => openLiveCallSheet(scenarioIdOrOpts),
     openSongStudio: (songIdOrOpts = null) => openSongStudio(songIdOrOpts),
+    openKhrapConnect: (modeOrOpts = 'connect') => openKhrapConnect(modeOrOpts),
     openSettingsKeyFocus: () => {
       closeLiveCallSheet();
       setTab('settings');
@@ -8469,6 +8499,9 @@
         }
         if (rs.pedagogy && window.KhrapFlowPedagogy && typeof window.KhrapFlowPedagogy.mergeRemoteState === 'function') {
           window.KhrapFlowPedagogy.mergeRemoteState(rs.pedagogy);
+        }
+        if (rs.connect && window.KhrapFlowConnect && typeof window.KhrapFlowConnect.mergeRemoteState === 'function') {
+          window.KhrapFlowConnect.mergeRemoteState(rs.connect);
         }
         savePrefs();
       }
